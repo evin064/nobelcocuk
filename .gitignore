@@ -1,0 +1,9 @@
+# Yedek / kopya site
+/New folder/
+
+# Başvuru yüklemeleri (sunucuda kalır)
+/dosyalar/basvurular/
+
+# Çok büyük medya (GitHub 100MB limiti)
+/sesler/
+*.psd
