@@ -198,3 +198,25 @@ CREATE TABLE is_ortaklari (id INT AUTO_INCREMENT PRIMARY KEY, baslik VARCHAR(100
 INSERT INTO is_ortaklari (baslik, logo) VALUES
 ('APA', 'apa.jpg'), ('DK', 'dk.jpg'), ('Familius', 'familius.jpg'), ('Free Spirit', 'free-spirit.jpg'),
 ('Kalandraka', 'kalandraka.jpg'), ('Magination Press', 'magination-press.jpg'), ('Mango', 'mango.jpg'), ('Wiley', 'wiley.jpg');
+
+
+-- Yazarlar ve çizerler (isimler hayalîdir; kişi fotoğrafı yerine site ikonu kullanılır)
+DROP TABLE IF EXISTS yazarlar;
+CREATE TABLE yazarlar (
+	id INT AUTO_INCREMENT PRIMARY KEY, isim VARCHAR(150), seo VARCHAR(150), gorsel VARCHAR(150) DEFAULT '', aciklama TEXT,
+	yazar TINYINT DEFAULT 0, cizer TINYINT DEFAULT 0, durum TINYINT DEFAULT 1
+) DEFAULT CHARSET=utf8 COLLATE=utf8_turkish_ci;
+INSERT INTO yazarlar (id, isim, seo, gorsel, aciklama, yazar, cizer) VALUES
+(1, 'Örnek Yazar 1', 'ornek-yazar-1', '../../templates/images/nobelcocukIkon.png', '<p>Yerel önizleme için örnek yazar biyografisi.</p>', 1, 0),
+(2, 'Örnek Yazar 2', 'ornek-yazar-2', '../../templates/images/nobelcocukIkon.png', '<p>Yerel önizleme için örnek yazar biyografisi.</p>', 1, 0),
+(3, 'Örnek Yazar-Çizer', 'ornek-yazar-cizer', '../../templates/images/nobelcocukIkon.png', '<p>Hem yazan hem resimleyen örnek kişi.</p>', 1, 1),
+(4, 'Örnek Çizer', 'ornek-cizer', '../../templates/images/nobelcocukIkon.png', '<p>Yerel önizleme için örnek çizer biyografisi.</p>', 0, 1);
+-- Kimlikler ",1," biçiminde tutulur (view/yazar.php böyle arar)
+UPDATE urunler SET yazarlar=CONCAT(',', id % 3 + 1, ','), cizerler=CONCAT(',', id % 2 + 3, ',');
+
+DROP TABLE IF EXISTS markalar;
+CREATE TABLE markalar (
+	id INT AUTO_INCREMENT PRIMARY KEY, marka VARCHAR(100), seoUrl VARCHAR(100), durum TINYINT DEFAULT 1
+) DEFAULT CHARSET=utf8 COLLATE=utf8_turkish_ci;
+INSERT INTO markalar (id, marka, seoUrl) VALUES (1, 'Nobel Çocuk', 'nobel-cocuk'), (2, 'Örnek Marka', 'ornek-marka');
+UPDATE urunler SET marka=IF(id % 4 = 0, 2, 1);
