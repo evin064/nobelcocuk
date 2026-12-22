@@ -118,7 +118,7 @@
     .kitap-detay .row .kitap-icerik{
         display:block;
     }
-    .kitap-fiyat{
+    .kitap-detay .kitap-fiyat{
         margin-top:0px;
     }
     .kitapBilgiler,.kitap-icerik .kitap-özellikleri .kitap-özellik-baslik{

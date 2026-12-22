@@ -124,7 +124,7 @@ $videoId = youtubeId($videoAdres);
 			<div class="kitap-açıklama">
 				<p>If you are a publishing company interested in licensing translation rights for any of our products, please feel free to contact our rights department at <a href="mailto:nobelkids@nobelyayin.com">nobelkids@nobelyayin.com</a>.</p>
 				<p>For the copyright of academic publications, you can contact <a href="mailto:rights@nobelyayin.com">rights@nobelyayin.com</a>.</p>
-				<p><strong>Permissions Department</strong><br>Nobel Akademik Yayıncılık<br>Kültür Mah. Kızılırmak Sok. No:74/1-2 Kocatepe Kültür Merkezi<br>Kızılay - Çankaya / Ankara</p>
+				<p><strong>Permissions Department</strong><br>Nobel Akademik Yayıncılık<br>Kavaklıdere Mahallesi, Konur Sokak No: 52/5<br>Çankaya / Ankara</p>
 			</div>
 		</section>
 	</div>

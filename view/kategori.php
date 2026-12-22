@@ -326,16 +326,7 @@ if($RsFiltre['cins']=="checkbox"){
 	</div>
 							</div>
 
-							<?php $kampanyaMetni = kampanyaOranMetni(); if ($kampanyaMetni !== '') { ?>
-							<div class="nc-kampanya-bant" role="note">
-								<span class="nc-kampanya-bant__oran"><?php echo $kampanyaMetni; ?><small><?php echo _t('campaign_word'); ?></small></span>
-								<span class="nc-kampanya-bant__metin">
-									<strong><?php echo _t('campaign_title'); ?></strong>
-									<span><?php echo _t('campaign_all_books'); ?></span>
-								</span>
-								<i class="fas fa-gift" aria-hidden="true"></i>
-							</div>
-							<?php } ?>
+							<?php $kampanyaMetni = kampanyaOranMetni(); ?>
 
 							<div class="kitaplar-grid">
 							<?php

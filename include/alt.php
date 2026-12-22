@@ -69,7 +69,7 @@
 				<div class="nc-footer__sutun nc-footer__iletisim">
 					<span class="nc-footer__baslik"><?php echo _t('footer_contact'); ?></span>
 					<ul>
-						<li><i class="fas fa-map-marker-alt"></i><span>Mithatpaşa Cad. No:74 Kocatepe Kültür Merkezi Kızılırmak Sokak Girişi 06420 Çankaya / Ankara</span></li>
+						<li><i class="fas fa-map-marker-alt"></i><span>Kavaklıdere Mahallesi, Konur Sokak No: 52/5, Çankaya / Ankara</span></li>
 						<li><i class="fas fa-map-marker-alt"></i><span>Rasimpaşa Mah. Nemlizade Sok. 9 Kadıköy / İstanbul</span></li>
 						<li><i class="fas fa-phone"></i><span><a href="tel:+905350452052">0 535 045 20 52</a> · <a href="tel:+902164182010">0 (216) 418 20 10</a></span></li>
 						<li><i class="fas fa-envelope"></i><a href="mailto:nobelkids@nobelcocuk.com">nobelkids@nobelcocuk.com</a></li>
@@ -87,7 +87,7 @@
 	<script type="text/javascript">var website="<?=$url;?>";var tamWebSite="<?php echo str_replace('///','/',($url.'/'.$_SERVER['REQUEST_URI']));?>";var aramaHataMetni=<?php echo json_encode(_t('search_error'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?>;</script>
 	<script type="text/javascript" src="<?php url();?>js/java.js?v=011"></script>
 <script type="text/javascript" src="<?php echo $url;?>js/sliders.js?v=2"></script>
-<script type="text/javascript" src="<?php echo $url;?>templates/js/tema.js?v=006"></script>
+<script type="text/javascript" src="<?php echo $url;?>templates/js/tema.js?v=009"></script>
 <script type="text/javascript">
 $(document).ready(function(){
    $('#sesVideo').bind('contextmenu',function() { return false; });

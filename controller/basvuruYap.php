@@ -135,7 +135,8 @@ $Kontrol = array(
     eser_dosya_adi,
     tarih,
     ip,
-    tarayici) VALUES ('".$adsoyad."',
+    tarayici,
+    okundu) VALUES ('".$adsoyad."',
     '".$adres."',
     '".$telefon."',
     '".$mail."',
@@ -151,7 +152,8 @@ $Kontrol = array(
     '".$eser_dosya_adi."',
     '".tarih()."',
     '".ipAdres()."',
-    '".tarayiciBul()."')");
+    '".tarayiciBul()."',
+    '1')");
 
     //mailGonder('sema@nobelyayin.com','Yeni Başvuru var','Yeni bir başvuru geldi. Görüntülemek için panel.nobelcocuk.com sayfasını ziyaret edin.');
 sonuc();

@@ -178,12 +178,30 @@ $resimSayisi=mysqli_num_rows($DbResim);
 			<span><?=$baslik;?></span>
 		</nav>
 
+		<?php
+		$galeriVar=$resimSayisi>=2;
+		$videoAdres=trim((string)$Rs['video']);
+		$videoVar=$videoAdres!=='';
+		$videoId=youtubeId($videoAdres);
+		?>
 		<div class="kitap-icerik nc-urun__ust">
 			<div class="nc-urun__galeri">
 				<div class="kitap-resmi nc-urun__kapak">
 					<img src="<?=$ResimUrl;?>" alt="<?=htmlspecialchars($baslik, ENT_QUOTES, 'UTF-8');?>">
 					<span class="nc-urun__buyut" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
 				</div>
+				<?php if($galeriVar){ ?>
+				<div class="kitap-tanitim nc-urun__kucukler">
+					<h2 class="nc-urun__bolum-baslik"><i class="fas fa-images" aria-hidden="true"></i><?php echo _t('product_from_book'); ?></h2>
+					<div class="nc-urun__gorsel-kaydirici">
+						<button type="button" class="nc-urun__gorsel-ok nc-urun__gorsel-ok--sol" aria-label="Önceki görsel"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+						<div class="tadımlık-görüntüler nc-urun__gorsel-liste">
+							<?=$Resimler;?>
+						</div>
+						<button type="button" class="nc-urun__gorsel-ok nc-urun__gorsel-ok--sag" aria-label="Sonraki görsel"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+					</div>
+				</div>
+				<?php } ?>
 			</div>
 
 			<div class="nc-urun__bilgi">
@@ -202,17 +220,18 @@ $resimSayisi=mysqli_num_rows($DbResim);
 				</div>
 				<?php } ?>
 
+				<div class="nc-urun__satin-satir<?php if($videoVar) echo ' nc-urun__satin-satir--cift'; else echo ' nc-urun__satin-satir--tek'; ?>">
 				<?php $kampanyaMetni = kampanyaOranMetni(); ?>
 				<div class="kitap-fiyat nc-urun__satin<?php if($indirimliGosterim || $kampanyaMetni!=='') echo ' nc-urun__satin--indirimli'; ?>">
 					<?php if($kampanyaMetni!==''){ ?>
-					<p class="nc-urun__indirim-rozet nc-urun__indirim-rozet--kampanya" role="note"><i class="fas fa-gift" aria-hidden="true"></i><span><?php echo $kampanyaMetni; ?></span> <?php echo _t('campaign_title'); ?></p>
+					<p class="nc-urun__indirim-rozet nc-urun__indirim-rozet--fiyat-karti" role="note"><?php echo htmlspecialchars($kampanyaMetni.' '._t('product_discount_badge'), ENT_QUOTES, 'UTF-8'); ?></p>
 					<?php } elseif($indirimliGosterim){ ?>
-					<p class="nc-urun__indirim-rozet" role="note"><span>%<?php echo $indirim; ?></span> indirim</p>
+					<p class="nc-urun__indirim-rozet nc-urun__indirim-rozet--fiyat-karti" role="note">%<?php echo (int)$indirim; ?> <?php echo _t('product_discount_badge'); ?></p>
 					<?php } ?>
 					<?php if(round((float)$Rs['satisFiyati'])>0){ ?>
 					<div class="urunFiyatBilgileri">
 						<div class="urunFiyat">
-							<?php if($indirimliGosterim && $listeFiyatHam>$satisHam){ ?>
+							<?php if(($indirimliGosterim || $kampanyaMetni!=='') && $listeFiyatHam>$satisHam){ ?>
 							<font class="ilkFiyat nc-urun__liste-fiyat"><?php echo fiyatBol($fiyat);?></font>
 							<?php } ?>
 							<font class="fiyat"><?php echo fiyatBol($satisFiyati);?></font>
@@ -222,6 +241,18 @@ $resimSayisi=mysqli_num_rows($DbResim);
 					<a class="urunSepeteEkle<?php if(!$satisVar) echo ' urunSepeteEkle--yakinda';?>" id="sepeteEkleXX" href="<?=htmlspecialchars($disLink!=='' ? $disLink : '#', ENT_QUOTES, 'UTF-8');?>"<?=$disHedef;?>>
 						<?php if($satisVar){ ?><i class="fas fa-shopping-cart" aria-hidden="true"></i> <font><?php echo _t('product_buy'); ?></font><?php } else { ?><i class="fas fa-hourglass-half" aria-hidden="true"></i> <font><?php echo _t('product_soon'); ?></font><?php } ?>
 					</a>
+				</div>
+				<?php if($videoVar){
+					$videoIzleAdres = ($videoId !== '') ? 'https://www.youtube.com/watch?v='.rawurlencode($videoId) : $videoAdres;
+				?>
+				<div class="nc-urun__video nc-urun__video--yan-kart">
+					<h2 class="nc-urun__bolum-baslik nc-urun__bolum-baslik--video nc-urun__bolum-baslik--kisa"><i class="fab fa-youtube" aria-hidden="true"></i><?php echo _t('product_video'); ?></h2>
+					<a class="nc-urun__video-kart nc-urun__video-kart--kompakt<?php if($videoId==='') echo ' nc-urun__video-kart--gorselsiz'; ?>" href="<?=htmlspecialchars($videoIzleAdres, ENT_QUOTES, 'UTF-8');?>" target="_blank" rel="noopener noreferrer"<?php if($videoId!=='') echo ' style="background-image:url(\'https://i.ytimg.com/vi/'.htmlspecialchars($videoId, ENT_QUOTES, 'UTF-8').'/mqdefault.jpg\');"'; ?>>
+						<span class="nc-urun__video-oynat" aria-hidden="true"><i class="fas fa-play"></i></span>
+						<span class="sr-only"><?php echo _t('product_watch_yt'); ?></span>
+					</a>
+				</div>
+				<?php } ?>
 				</div>
 
 				<div class="kitap-özellikleri nc-urun__ozellikler">
@@ -236,35 +267,6 @@ $resimSayisi=mysqli_num_rows($DbResim);
 					</ul>
 				</div>
 			</div>
-
-			<?php
-			// Alt sıra: kitabın içinden görseller + kitabın videosu
-			$galeriVar=$resimSayisi>=2;
-			$videoAdres=trim((string)$Rs['video']);
-			$videoVar=$videoAdres!=='';
-			$videoId=youtubeId($videoAdres);
-			if($galeriVar || $videoVar){
-			?>
-			<div class="nc-urun__alt<?php if(!($galeriVar && $videoVar)) echo ' nc-urun__alt--tek'; ?>">
-				<?php if($galeriVar){ ?>
-				<div class="kitap-tanitim nc-urun__kucukler">
-					<h2 class="nc-urun__bolum-baslik"><i class="fas fa-images" aria-hidden="true"></i><?php echo _t('product_from_book'); ?></h2>
-					<div class="tadımlık-görüntüler">
-						<?=$Resimler;?>
-					</div>
-				</div>
-				<?php } ?>
-				<?php if($videoVar){ ?>
-				<div class="nc-urun__video">
-					<h2 class="nc-urun__bolum-baslik nc-urun__bolum-baslik--video"><i class="fab fa-youtube" aria-hidden="true"></i><?php echo _t('product_video'); ?></h2>
-					<a class="nc-urun__video-kart<?php if($videoId==='') echo ' nc-urun__video-kart--gorselsiz'; ?>" href="<?=htmlspecialchars($videoAdres, ENT_QUOTES, 'UTF-8');?>" target="_blank" rel="noopener noreferrer"<?php if($videoId!=='') echo ' style="background-image:url(\'https://i.ytimg.com/vi/'.$videoId.'/hqdefault.jpg\');"'; ?>>
-						<span class="nc-urun__video-oynat" aria-hidden="true"><i class="fas fa-play"></i></span>
-						<span class="nc-urun__video-etiket"><i class="fab fa-youtube" aria-hidden="true"></i><?php echo _t('product_watch_yt'); ?></span>
-					</a>
-				</div>
-				<?php } ?>
-			</div>
-			<?php } ?>
 		</div>
 
 		<section class="nc-urun__hakkinda">
@@ -512,51 +514,83 @@ $(".aciklama").click(function(){
 			$(".urunGorseller ul li").css("opacity","0.5");
 			$(".urunGorseller ul li").eq(urunGorselDefault).css("opacity","1");
 		})
-					function urunDetayGit(Deger,scrollDurum=true){
-				$(".urunIcerik > div").hide();
-				$(".urunIcerik > div").eq(Deger).show();
-				$(".urunDetayTab div").removeClass("urunDetayTabSecili");
-				$(".urunDetayTab > div").eq(Deger).addClass("urunDetayTabSecili");
-						if(scrollDurum==true){
-				var scrollKonum=$('.urunDetayTab').offset().top-20;
-				$("html, body").animate({scrollTop: scrollKonum}, 700);			
-						}
-				
+		function urunDetayGit(Deger,scrollDurum){
+			if(typeof scrollDurum === "undefined") scrollDurum = true;
+			$(".urunIcerik > div").hide();
+			$(".urunIcerik > div").eq(Deger).show();
+			$(".urunDetayTab div").removeClass("urunDetayTabSecili");
+			$(".urunDetayTab > div").eq(Deger).addClass("urunDetayTabSecili");
+			if(scrollDurum === true && $(".urunDetayTab").length){
+				var scrollKonum = $(".urunDetayTab").offset().top - 20;
+				$("html, body").animate({scrollTop: scrollKonum}, 700);
 			}
-		<?php if (empty($aciklama))
-		echo 'urunDetayGit(1,false);';
-		?>
+		}
+		function ncGorselKaydirYon(yon){
+			var $liste = $(".nc-urun .nc-urun__gorsel-liste");
+			if(!$liste.length) return;
+			var adim = 108;
+			$liste[0].scrollLeft += (yon === "sag" ? adim : -adim);
+		}
+		var simdikiGorsel = 0;
+		var $urunKucukGorseller = $(".nc-urun .nc-urun__gorsel-liste img");
+		function ncUrunGorselSec($img){
+			if(!$img || !$img.length) return;
+			simdikiGorsel = $urunKucukGorseller.index($img);
+			if(simdikiGorsel < 0) simdikiGorsel = 0;
+			var src = $img.attr("src");
+			$(".nc-urun .kitap-resmi img").attr("src", src);
+			$(".gorselBuyuk .gorsel").css("background-image", "url(" + src + ")");
+			$urunKucukGorseller.removeClass("is-secili");
+			$img.addClass("is-secili");
+			if($img[0].scrollIntoView){
+				try{ $img[0].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); }catch(e){}
+			}
+		}
+		function ncUrunGorselBuyutAc(){
+			var src = $(".nc-urun .kitap-resmi img").attr("src");
+			if(src) $(".gorselBuyuk .gorsel").css("background-image", "url(" + src + ")");
+			$(".gorselBuyuk").fadeIn();
+		}
+		$(".nc-urun .nc-urun__gorsel-ok--sol").on("click", function(){
+			var adet = $urunKucukGorseller.length;
+			if(adet > 0){
+				var prev = (simdikiGorsel === 0) ? adet - 1 : simdikiGorsel - 1;
+				ncUrunGorselSec($urunKucukGorseller.eq(prev));
+			}
+			ncGorselKaydirYon("sol");
+		});
+		$(".nc-urun .nc-urun__gorsel-ok--sag").on("click", function(){
+			var adet = $urunKucukGorseller.length;
+			if(adet > 0){
+				var next = (simdikiGorsel >= adet - 1) ? 0 : simdikiGorsel + 1;
+				ncUrunGorselSec($urunKucukGorseller.eq(next));
+			}
+			ncGorselKaydirYon("sag");
+		});
+		$urunKucukGorseller.on("click", function(){ ncUrunGorselSec($(this)); });
+		$(".nc-urun .kitap-resmi img, .nc-urun .nc-urun__kapak, .nc-urun .nc-urun__buyut").on("click", function(e){
+			e.preventDefault();
+			ncUrunGorselBuyutAc();
+		});
 		$(".sepeteEkleMobil .miktar select").change(function(){
-			$("#miktar").val($(this).val())
-		})
-		$(".urunBaslikMobil > .urunBaslik").html($(".urunBaslik").html());
+			$("#miktar").val($(this).val());
+		});
+		if($(".urunBaslikMobil > .urunBaslik").length && $(".urunBaslik").length){
+			$(".urunBaslikMobil > .urunBaslik").html($(".urunBaslik").html());
+		}
 		$(".gorselBuyuk .kapat").click(function(){
 			$(".gorselBuyuk").fadeOut();
-		})
-		$(".kitap-resmi img").click(function(){
-			$(".gorselBuyuk").fadeIn();
-		})
-		
-		$(".tadımlık-görüntüler img").click(function(){
-			simdikiGorsel=$(this).index();
-			$(".kitap-resmi img").attr("src",$(this).attr("src"));
-			$(".gorselBuyuk .gorsel").css("background-image","url("+$(this).attr("src")+")");
-			$(".tadımlık-görüntüler img").removeClass("is-secili");
-			$(this).addClass("is-secili");
-		})
-		var simdikiGorsel=0;
+		});
 		$("#gorselBuyukIleri").click(function(){
-			if(simdikiGorsel<$(".tadımlık-görüntüler img").length-1)
-			simdikiGorsel++;
-			else
-			simdikiGorsel=0;
-			$(".tadımlık-görüntüler img").eq(simdikiGorsel).trigger("click");
-		})
+			var adet = $urunKucukGorseller.length;
+			if(adet < 1) return;
+			simdikiGorsel = (simdikiGorsel < adet - 1) ? simdikiGorsel + 1 : 0;
+			ncUrunGorselSec($urunKucukGorseller.eq(simdikiGorsel));
+		});
 		$("#gorselBuyukGeri").click(function(){
-			if(simdikiGorsel==0)
-			simdikiGorsel=$(".tadımlık-görüntüler img").length-1;
-			else
-			simdikiGorsel--;
-			$(".tadımlık-görüntüler img").eq(simdikiGorsel).trigger("click");
-		})
+			var adet = $urunKucukGorseller.length;
+			if(adet < 1) return;
+			simdikiGorsel = (simdikiGorsel === 0) ? adet - 1 : simdikiGorsel - 1;
+			ncUrunGorselSec($urunKucukGorseller.eq(simdikiGorsel));
+		});
 	</script>

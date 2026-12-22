@@ -283,37 +283,6 @@ if ($RsV) {
 </section>
 <?php } ?>
 
-<section class="nc-bolum nc-yarismalar">
-	<div class="nc-kap">
-		<div class="nc-baslik nc-baslik--orta">
-			<h2><span class="nc-yaprak" aria-hidden="true"></span><span class="nc-renkli"><?php echo _t('menu_contests'); ?></span><span class="nc-yaprak nc-yaprak--ters" aria-hidden="true"></span></h2>
-			<p><?php echo _t('home_contests_sub'); ?></p>
-		</div>
-		<ul class="nc-yarisma-liste">
-			<li>
-				<a class="nc-yarisma nc-yarisma--oyku" href="<?=$url;?>hikaye-yarismasi/">
-					<span class="nc-yarisma__gorsel"><img src="<?=$url;?>templates/images/tema/yarisma-oyku.jpg" alt="" width="480" height="360" loading="lazy"></span>
-					<span class="nc-yarisma__govde">
-						<span class="nc-yarisma__etiket"><?php echo _t('home_story_contest_title'); ?></span>
-						<span class="nc-yarisma__metin"><?php echo _t('home_story_contest_text'); ?></span>
-						<span class="nc-yarisma__devam"><?php echo _t('home_contest_details'); ?> <i class="fas fa-arrow-right"></i></span>
-					</span>
-				</a>
-			</li>
-			<li>
-				<a class="nc-yarisma nc-yarisma--resim" href="<?=$url;?>illustrasyon-yarismasi/">
-					<span class="nc-yarisma__gorsel"><img src="<?=$url;?>templates/images/tema/yarisma-resim.jpg" alt="" width="480" height="360" loading="lazy"></span>
-					<span class="nc-yarisma__govde">
-						<span class="nc-yarisma__etiket"><?php echo _t('home_art_contest_title'); ?></span>
-						<span class="nc-yarisma__metin"><?php echo _t('home_art_contest_text'); ?></span>
-						<span class="nc-yarisma__devam"><?php echo _t('home_contest_details'); ?> <i class="fas fa-arrow-right"></i></span>
-					</span>
-				</a>
-			</li>
-		</ul>
-	</div>
-</section>
-
 <?php
 // BLOG
 _dbSorgu2($DB, "select * from blog_yazilar where durum='1' order by id desc LIMIT 4");

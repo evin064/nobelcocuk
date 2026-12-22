@@ -2216,7 +2216,7 @@ background-position:center;
 	{
 		background-color: #7D5E9C;
 	}
-	.kitap-fiyat{
+	.kitap-detay .kitap-fiyat{
 		border: 2px dashed #ab3588;
 		overflow: hidden;
 		padding: 15px;

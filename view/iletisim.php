@@ -12,7 +12,7 @@ if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 			<div class="iletisimSag">
 				<div class="kurumsal-aciklama">
 				<div class="iletisimHarita">
-		<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d350.77030854309794!2d32.8583342848531!3d39.91584121191306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x57e2c05e84020b4b!2sNobel%20Kitap!5e0!3m2!1str!2str!4v1569223858320!5m2!1str!2str" width="100%" height="350" frameborder="0" style="border:0;" allowfullscreen=""></iframe>
+		<iframe src="https://maps.google.com/maps?q=Kavakl%C4%B1dere+Mah.+Konur+Sk.+No+52%2F5+%C3%87ankaya+Ankara&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed" width="100%" height="350" frameborder="0" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 	</div>
 	
 		<div class="iletisimAdresleri">
@@ -21,8 +21,8 @@ if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 				</div>
 				<div>
 				<b>Adres</b>
-				<font>Mithatpaşa Cad. No:74 Kocatepe Kültür Merkezi</br>
-					Kızılırmak Sokak Girişi 06420 </br>Çankaya / Ankara</font>
+				<font>Kavaklıdere Mahallesi, Konur Sokak No: 52/5</br>
+					Çankaya / Ankara</font>
 					<p></p>
 					<font>Rasimpaşa Mah. Nemlizade Sok. 9 </br>Kadıköy / İstanbul</font>
 				</div>

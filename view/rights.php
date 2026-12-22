@@ -58,7 +58,7 @@ _dbSorgu($DB, "select id, seoUrl, baslik, rights_baslik, video from urunler wher
 				<div class="nc-rights__kart nc-rights__kart--turuncu">
 					<span class="nc-rights__ikon" aria-hidden="true"><i class="fas fa-map-marker-alt"></i></span>
 					<strong>Permissions Department</strong>
-					<span>Nobel Akademik Yayıncılık<br>Kültür Mah. Kızılırmak Sok. No:74/1-2<br>Kocatepe Kültür Merkezi<br>Kızılay - Çankaya / Ankara</span>
+					<span>Nobel Akademik Yayıncılık<br>Kavaklıdere Mahallesi, Konur Sokak No: 52/5<br>Çankaya / Ankara</span>
 				</div>
 			</div>
 		</div>
