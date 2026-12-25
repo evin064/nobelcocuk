@@ -228,16 +228,6 @@ function ncUst($baslik, $alt = '', $cizim = '', $renk = 'yesil', $durus = 'tam')
 	echo '<section class="nc-ust nc-ust--'.$renk.'"><div class="nc-ust__ic">'.$yazi.'<img class="nc-ust__cizim nc-ust__cizim--'.$durus.' nc-ust__cizim--'.$ad.'" src="'.$url.'templates/images/tema/cizim/'.$cizim.'" alt="" aria-hidden="true"></div></section>';
 }
 
-// Renkli bandın üst dalgasında duran karakterler.
-// Her öğe: array(dosya, soldan uzaklık, yükseklik px, dalgaya göre aşağı kayma px, mobilde göster)
-function ncYuruyus($figurler){
-	global $url;
-	echo '<div class="nc-yuruyus" aria-hidden="true">';
-	foreach($figurler as $f)
-		echo '<img'.(empty($f[4]) ? ' class="nc-genis"' : '').' style="--x:'.$f[1].';--h:'.$f[2].'px;--d:'.$f[3].'px" src="'.$url.'templates/images/tema/cizim/'.$f[0].'" alt="" loading="lazy">';
-	echo '</div>';
-}
-
 function DBHata($Deger){
 	if(!empty($Deger)){
 		global $Baglan;

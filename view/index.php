@@ -1,6 +1,7 @@
 <?php
-//Ana Sayfa
+//Ana Sayfa: krem ve renkli bölümler sırayla gelir, her renkli bölümde tek çizim vardır
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
+$ncSadeAlt = true; // alt tepelerde koşan çocuk çıkmasın, bu sayfada zaten var (include/alt.php)
 
 function ncE($deger){
 	return htmlspecialchars((string)$deger, ENT_QUOTES, 'UTF-8');
@@ -63,9 +64,6 @@ function ncKategoriSimgesi($ad, $sira){
 	return $yedek[$sira % count($yedek)];
 }
 
-$ucakSvg = '<svg viewBox="0 0 120 60" aria-hidden="true"><path d="M2 50c20-4 40-22 70-18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5" fill="none"/><path d="M78 30l38-18-14 34-9-11-15-5z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M93 35l23-23" stroke="currentColor" stroke-width="2"/></svg>';
-
-$bulutSvg = '<svg viewBox="0 0 200 100"><g fill="#fff"><circle cx="62" cy="60" r="30"/><circle cx="102" cy="44" r="38"/><circle cx="146" cy="62" r="27"/><rect x="34" y="58" width="140" height="32" rx="16"/></g></svg>';
 ?>
 
 <?php
@@ -94,9 +92,6 @@ if (mysqli_num_rows($DbGorsel) > 0) {
 		<a class="nc-ok nc-ok--sag" href="#" uk-slider-item="next" aria-label="Sonraki"><i class="fas fa-chevron-right"></i></a>
 		<ul class="uk-slider-nav uk-dotnav nc-noktalar"></ul>
 	</div>
-	<svg class="nc-dalga nc-dalga--alt" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30c180 30 360 30 540 10s360-30 540-10 270 25 360 20v10H0z" fill="currentColor"/></svg>
-	<span class="nc-hero__bulut nc-hero__bulut--sol" aria-hidden="true"><?php echo $bulutSvg; ?></span>
-	<span class="nc-hero__bulut nc-hero__bulut--sag" aria-hidden="true"><?php echo $bulutSvg; ?></span>
 </section>
 <?php } ?>
 
@@ -119,7 +114,6 @@ usort($kategoriListesi, function ($a, $b) {
 });
 if (count($kategoriListesi) > 0) {
 ?>
-<?php $ncMahalle = true; // alt tepelerin arkasındaki mahalle (include/alt.php) ?>
 <section class="nc-bolum nc-kategoriler nc-yol">
 	<div class="nc-kap">
 		<div class="nc-baslik nc-baslik--orta">
@@ -146,14 +140,12 @@ _dbSorgu($Db, ncKitapSorgusu("yeni='1'", 20));
 if (mysqli_num_rows($Db) > 0) {
 ?>
 <section class="nc-bolum nc-bant nc-vitrin">
-	<?php ncYuruyus(array(array('ev.png', 'calc(100% - var(--h) * 1.042 * var(--olcek))', 165, 24, 0))); ?>
 	<div class="nc-kap nc-vitrin__ic">
 		<div class="nc-vitrin__giris">
 			<span class="nc-etiket"><?php echo _t('home_new_releases'); ?></span>
-			<span class="nc-ucak nc-ucak--kucuk" aria-hidden="true"><?php echo $ucakSvg; ?></span>
 			<h2 class="nc-renkli"><?php echo _t('home_new_title'); ?></h2>
 			<p><?php echo _t('home_new_text'); ?></p>
-			<a class="nc-dugme nc-dugme--cerceve" href="<?=$url;?>kitaplar/"><?php echo _t('home_all_books'); ?> <i class="fas fa-arrow-right"></i></a>
+			<a class="nc-dugme" href="<?=$url;?>kitaplar/"><?php echo _t('home_all_books'); ?> <i class="fas fa-arrow-right"></i></a>
 			<img class="nc-vitrin__cizim" src="<?=$url;?>templates/images/tema/cizim/top.png" alt="" width="385" height="270" loading="lazy">
 		</div>
 		<div class="nc-vitrin__kaydirici" uk-slider="finite: true">
@@ -179,12 +171,9 @@ if (mysqli_num_rows($Db) > 0) {
 ?>
 <section class="nc-bolum nc-oneri">
 	<div class="nc-kap">
-		<div class="nc-baslik nc-baslik--yan">
-			<div>
-				<span class="nc-el-yazisi"><?php echo _t('home_editors_tag'); ?></span>
-				<h2 class="nc-renkli"><?php echo _t('home_editors_title'); ?></h2>
-			</div>
-			<a class="nc-dugme nc-dugme--kucuk nc-dugme--cerceve" href="<?=$url;?>kitaplar/"><?php echo _t('home_all_books'); ?> <i class="fas fa-arrow-right"></i></a>
+		<div class="nc-baslik nc-baslik--orta">
+			<span class="nc-etiket"><?php echo _t('home_editors_tag'); ?></span>
+			<h2><span class="nc-renkli"><?php echo _t('home_editors_title'); ?></span></h2>
 		</div>
 		<div uk-slider="finite: true">
 			<div class="uk-slider-container">
@@ -196,6 +185,7 @@ if (mysqli_num_rows($Db) > 0) {
 			</div>
 			<ul class="uk-slider-nav uk-dotnav nc-noktalar"></ul>
 		</div>
+		<p class="nc-oneri__tumu"><a class="nc-dugme" href="<?=$url;?>kitaplar/"><?php echo _t('home_all_books'); ?> <i class="fas fa-arrow-right"></i></a></p>
 	</div>
 </section>
 <?php } ?>
@@ -205,10 +195,10 @@ if (mysqli_num_rows($Db) > 0) {
 _dbSorgu($Db, ncKitapSorgusu("yakinda='1'", 20));
 if (mysqli_num_rows($Db) > 0) {
 ?>
-<section class="nc-bolum nc-bant nc-vitrin nc-vitrin--ters">
+<section class="nc-bolum nc-bant nc-vitrin nc-vitrin--ters<?php if (mysqli_num_rows($Db) < 3) echo ' nc-vitrin--az'; ?>">
 	<div class="nc-kap nc-vitrin__ic">
 		<div class="nc-vitrin__giris">
-			<span class="nc-etiket nc-etiket--turuncu"><?php echo _t('home_coming_soon'); ?></span>
+			<span class="nc-etiket"><?php echo _t('home_coming_soon'); ?></span>
 			<h2 class="nc-renkli"><?php echo _t('home_coming_title'); ?></h2>
 			<p><?php echo _t('home_coming_text'); ?></p>
 			<img class="nc-vitrin__cizim nc-vitrin__cizim--genis" src="<?=$url;?>templates/images/tema/cizim/ruzgar.png" alt="" width="737" height="509" loading="lazy">
@@ -230,40 +220,11 @@ if (mysqli_num_rows($Db) > 0) {
 <?php } ?>
 
 <?php
-// VİDEO
-_dbSorgu($DBV, "Select * from video where id='1'");
-$RsV = mysqli_fetch_assoc($DBV);
-if ($RsV) {
-	if ($RsV['gorsel'] == "." || empty($RsV['gorsel'])) {
-		$Ylink = str_replace("https://www.youtube.com/watch?v=", "", $RsV['adres']);
-		$youtubeGorsel = 'https://i.ytimg.com/vi/'.$Ylink.'/hqdefault.jpg';
-	} else {
-		$youtubeGorsel = $url.'images/video/'.$RsV['gorsel'];
-	}
-?>
-<section class="nc-bolum nc-bant nc-video">
-	<div class="nc-kap nc-video__ic">
-		<a class="nc-video__gorsel" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer" style="background-image:url('<?php echo ncE($youtubeGorsel); ?>');">
-			<span class="nc-video__oynat" aria-hidden="true"><i class="fas fa-play"></i></span>
-		</a>
-		<div class="nc-video__metin">
-			<span class="nc-etiket nc-etiket--mor"><?php echo _t('home_story_tag'); ?></span>
-			<h2 class="nc-renkli"><?php echo ncE($RsV['baslik']); ?></h2>
-			<p><?php echo ncE(ncDuzMetin($RsV['aciklama'], 220)); ?></p>
-			<a class="nc-dugme" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer"><?php echo _t('home_watch_video'); ?> <i class="fas fa-arrow-right"></i></a>
-		</div>
-		<img class="nc-video__cizim" src="<?=$url;?>templates/images/tema/cizim/lizzy.jpg" alt="" aria-hidden="true" loading="lazy">
-	</div>
-</section>
-<?php } ?>
-
-<?php
 // BLOG
 _dbSorgu2($DB, "select * from blog_yazilar where durum='1' order by id desc LIMIT 4");
 if (mysqli_num_rows($DB) > 0) {
 ?>
 <section class="nc-bolum nc-blog">
-	<img class="nc-tek-boynuz" src="<?=$url;?>templates/images/tema/cizim/tek-boynuz.png" alt="" aria-hidden="true" loading="lazy">
 	<div class="nc-kap">
 		<div class="nc-baslik nc-baslik--orta">
 			<h2><span class="nc-yaprak" aria-hidden="true"></span><span class="nc-renkli"><?php echo _t('home_blog_title'); ?></span><span class="nc-yaprak nc-yaprak--ters" aria-hidden="true"></span></h2>
@@ -289,6 +250,34 @@ if (mysqli_num_rows($DB) > 0) {
 				<?php } ?>
 			</ul>
 		</div>
+	</div>
+</section>
+<?php } ?>
+
+<?php
+// VİDEO
+_dbSorgu($DBV, "Select * from video where id='1'");
+$RsV = mysqli_fetch_assoc($DBV);
+if ($RsV) {
+	if ($RsV['gorsel'] == "." || empty($RsV['gorsel'])) {
+		$Ylink = str_replace("https://www.youtube.com/watch?v=", "", $RsV['adres']);
+		$youtubeGorsel = 'https://i.ytimg.com/vi/'.$Ylink.'/hqdefault.jpg';
+	} else {
+		$youtubeGorsel = $url.'images/video/'.$RsV['gorsel'];
+	}
+?>
+<section class="nc-bolum nc-bant nc-video">
+	<div class="nc-kap nc-video__ic">
+		<a class="nc-video__gorsel" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer" style="background-image:url('<?php echo ncE($youtubeGorsel); ?>');">
+			<span class="nc-video__oynat" aria-hidden="true"><i class="fas fa-play"></i></span>
+		</a>
+		<div class="nc-video__metin">
+			<span class="nc-etiket"><?php echo _t('home_story_tag'); ?></span>
+			<h2 class="nc-renkli"><?php echo ncE($RsV['baslik']); ?></h2>
+			<p><?php echo ncE(ncDuzMetin($RsV['aciklama'], 220)); ?></p>
+			<a class="nc-dugme" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer"><?php echo _t('home_watch_video'); ?> <i class="fas fa-arrow-right"></i></a>
+		</div>
+		<img class="nc-video__cizim" src="<?=$url;?>templates/images/tema/cizim/lizzy.jpg" alt="" aria-hidden="true" loading="lazy">
 	</div>
 </section>
 <?php } ?>

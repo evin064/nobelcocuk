@@ -1,7 +1,7 @@
 <?php if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');?>
 	<footer class="nc-footer">
-		<div class="nc-footer__tepeler<?=!empty($ncMahalle) ? ' nc-footer__tepeler--mahalle' : ' nc-footer__tepeler--kosu';?>" aria-hidden="true">
-			<?php if(!empty($ncMahalle)){ ?><img class="nc-footer__mahalle" src="<?=$url;?>templates/images/tema/cizim/mahalle.png" alt="" loading="lazy"><?php } else { ?><img class="nc-footer__kosu" src="<?=$url;?>templates/images/tema/cizim/top.png" alt="" loading="lazy"><?php } ?>
+		<div class="nc-footer__tepeler<?=empty($ncSadeAlt) ? ' nc-footer__tepeler--kosu' : '';?>" aria-hidden="true">
+			<?php if(empty($ncSadeAlt)){ ?><img class="nc-footer__kosu" src="<?=$url;?>templates/images/tema/cizim/top.png" alt="" loading="lazy"><?php } ?>
 			<svg viewBox="0 0 1440 140" preserveAspectRatio="none">
 				<path d="M0 72c150-40 300-52 470-28s300 44 470 14 330-56 500-30v112H0z" fill="#d3dfc3"/>
 				<path d="M0 90c120-50 260-70 400-40s260 60 420 20 300-70 420-40 160 40 200 40v70H0z" fill="#9db99b"/>
@@ -13,7 +13,6 @@
 			<?php } ?>
 		</div>
 		<div class="nc-footer__govde">
-			<img class="nc-footer__balina" src="<?=$url;?>templates/images/tema/cizim/balina.jpg" alt="" width="462" height="566" loading="lazy">
 			<div class="nc-kap nc-footer__ic">
 				<div class="nc-footer__marka">
 					<a href="<?=$url;?>" class="nc-footer__logo"><img src="<?=$url;?>templates/images/logo-tema.png" alt="<?php echo htmlspecialchars($site, ENT_QUOTES, 'UTF-8'); ?>" width="92" height="100" loading="lazy"></a>

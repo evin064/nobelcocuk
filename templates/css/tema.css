@@ -922,18 +922,10 @@ body.nc-tema .aramaSonucBos{ padding: 18px 12px; text-align: center; color: var(
 
 .nc-dalga{ position: absolute; left: 0; width: 100%; height: 50px; display: block; z-index: 3; pointer-events: none; }
 .nc-dalga--alt{ bottom: -1px; color: var(--nc-krem); }
-.nc-hero__bulut{
-	position: absolute;
-	z-index: 4;
-	bottom: -38px;
-	width: 190px;
-	pointer-events: none;
-	filter: drop-shadow(0 6px 10px rgba(93, 179, 228, .25));
-	animation: nc-suruklen 7s ease-in-out infinite alternate;
-}
-.nc-hero__bulut svg{ display: block; width: 100%; height: auto; }
-.nc-hero__bulut--sol{ left: 3%; }
-.nc-hero__bulut--sag{ right: 4%; width: 150px; bottom: -30px; animation-delay: -3s; }
+
+
+
+
 
 /* =========================================================
    SAYFA ZEMİNİ VE FİLİGRAN İLLÜSTRASYONLAR
@@ -2278,10 +2270,7 @@ body.nc-tema footer.nc-footer{
 .nc-footer__govde{
 	position: relative;
 	z-index: 2;
-	background:
-		radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .16) 0, transparent 45%),
-		radial-gradient(ellipse at 90% 100%, rgba(255, 212, 94, .14) 0, transparent 40%),
-		linear-gradient(180deg, #47775f 0%, #2c6a72 45%, #17495f 100%);
+	background: #47775f;
 	color: #fff;
 	padding: 22px 0 34px;
 	text-shadow: 0 1px 1px rgba(0, 0, 0, .12);
@@ -2511,10 +2500,6 @@ body.nc-tema .devaminiOku{ color: var(--nc-mor); font-family: var(--nc-baslik-fo
 	.nc-footer__blog ul{ max-width: 360px; margin: 0 auto; text-align: left; }
 }
 
-@media (max-width: 900px){
-	.nc-hero__bulut{ width: 110px; bottom: -22px; }
-	.nc-hero__bulut--sag{ width: 90px; bottom: -18px; }
-}
 @media (max-width: 1199px){
 	body.nc-tema .kitaplarımız .kitaplar-grid{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -3713,47 +3698,13 @@ body.nc-tema .nc-urun__yol{ width: fit-content; max-width: 100%; box-sizing: bor
 	body.nc-tema .nc-urun__yol{ border-radius: 16px; }
 }
 
-/* Dalgaların üstünde duran karakterler */
-.nc-yuruyus{ --olcek: 1; position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 2; pointer-events: none; }
-.nc-yuruyus img{
-	position: absolute;
-	left: var(--x);
-	bottom: calc(var(--d) * -1);
-	height: calc(var(--h) * var(--olcek));
-	width: auto;
-	max-width: none;
-}
-@media (max-width: 1500px){
-	.nc-yuruyus{ --olcek: .82; }
-}
-@media (max-width: 900px){
-	.nc-yuruyus{ --olcek: .62; display: flex; justify-content: space-evenly; align-items: flex-end; }
-	.nc-yuruyus img{ position: relative; left: auto; flex: none; }
-}
-@media (max-width: 560px){
-	.nc-yuruyus{ --olcek: .43; }
-}
 
 .nc-bolum.nc-bant.nc-vitrin{ overflow: visible; }
 
-/* Gökkuşağı sayfanın sağ kenarından gelir */
-.nc-tek-boynuz{ position: absolute; top: 14px; right: 0; width: min(18vw, 290px); height: auto; pointer-events: none; }
 @media (min-width: 901px){
 	/* At, kartların üstündeki boşlukta başlıkla aynı hizada durur */
 	.nc-bolum.nc-blog{ padding-top: 84px; }
 }
-@media (max-width: 900px){
-	.nc-tek-boynuz{ position: static; display: block; margin: 0 0 10px auto; width: 230px; }
-}
-
-/* Alt tepelerin arkasından bakan mahalle */
-.nc-footer__tepeler--mahalle{ margin-top: 170px; }
-.nc-footer__mahalle{ position: absolute; right: 0; bottom: 40px; height: 250px; width: auto; }
-@media (max-width: 900px){
-	.nc-footer__tepeler--mahalle{ margin-top: 110px; }
-	.nc-footer__mahalle{ height: 180px; }
-}
-
 /* Renkli bantlar: üst ve alt kenarı dalgalı */
 .nc-bant{ padding: 96px 0; }
 .nc-bant:before{
@@ -3786,26 +3737,6 @@ body.nc-tema .nc-urun__yol{ width: fit-content; max-width: 100%; box-sizing: bor
 
 /* Video: deniz altı sahnesi */
 
-/* Footer: tepelerden denize */
-.nc-footer__balina{ display: none; }
-@media (min-width: 1700px){
-	.nc-footer__balina{
-		display: block;
-		position: absolute;
-		right: 0;
-		bottom: 0;
-		width: calc((100vw - 1200px) / 2);
-		height: 100%;
-		object-fit: cover;
-		object-position: 50% 70%;
-		opacity: .75;
-		-webkit-mask-image: linear-gradient(to left, #000 45%, transparent), linear-gradient(to top, #000 55%, transparent);
-		mask-image: linear-gradient(to left, #000 45%, transparent), linear-gradient(to top, #000 55%, transparent);
-		-webkit-mask-composite: source-in;
-		mask-composite: intersect;
-	}
-}
-
 /* Kitaplar filtresi ve yazar başlıkları: eski parlak maviler yerine petrol */
 body.nc-tema .kitaplarımız .filtreler strong,
 body.nc-tema .icerikDis.kategoriler .filtreler strong,
@@ -3819,10 +3750,7 @@ body.nc-tema .icerikDis.kategoriler .filtreler li a{ color: var(--nc-metin) !imp
 	-webkit-mask-image: linear-gradient(to right, transparent, #000 28%);
 	mask-image: linear-gradient(to right, transparent, #000 28%);
 }
-.nc-footer__mahalle{
-	-webkit-mask-image: linear-gradient(to right, transparent, #000 9%);
-	mask-image: linear-gradient(to right, transparent, #000 9%);
-}
+
 
 /* =========================================================
    KİTAP KATEGORİLERİ: kutusuz, boyama lekesi üstünde duran karakterler
@@ -3877,10 +3805,6 @@ body.nc-tema .icerikDis.kategoriler .filtreler li a{ color: var(--nc-metin) !imp
 }
 .nc-bolum.nc-yol{ padding-bottom: 90px; }
 /* Köşedeki ev yalnızca kategorilerin yanında yer varsa görünür */
-@media (max-width: 1599px){
-	.nc-yuruyus .nc-genis{ display: none; }
-}
-
 /* =========================================================
    KİTAP KARTLARI: sitenin her yerinde aynı kart. Kapak alanı
    hep aynı boyda; kapak sığmadığı yerde boşluğu kapağın kendi
@@ -4159,3 +4083,45 @@ body.nc-tema .kitap-detay .urunSepeteEkle{ padding: 12px 24px; font-size: 15px; 
 }
 @media (min-width: 2300px){ .nc-rights-sahne{ height: 480px; background-size: auto 462px; } }
 @media (max-width: 900px){ .nc-rights-sahne{ height: 300px; background-size: auto 282px; } }
+
+/* =========================================================
+   ANA SAYFA BÜTÜNLÜĞÜ: krem ve düz renkli bölümler sırayla,
+   tek etiket, tek düğme, tek başlık boyu.
+   ========================================================= */
+.nc-hero{ margin-bottom: 40px; }
+.nc-hero .uk-slider-container{ border-radius: 0 0 40px 40px; }
+.nc-hero .nc-noktalar{ bottom: -32px; }
+.nc-hero .nc-noktalar > * > *{ background: #cfc3d8; }
+.nc-etiket{
+	margin: 0 0 14px;
+	padding: 9px 18px;
+	border-radius: 99px;
+	clip-path: none;
+	transform: none;
+	animation: none;
+	background: var(--nc-mor);
+	box-shadow: none;
+	color: #fff;
+	font: 700 15px/1 var(--nc-baslik-font);
+}
+.nc-etiket:after{ display: none; }
+.nc-bant.nc-vitrin--ters{ --bant: #eedfc9; }
+.nc-kitap__yas{ color: var(--nc-mor); }
+.nc-oneri__tumu{ margin: 28px 0 0; text-align: center; }
+.nc-video .nc-video__gorsel,
+.nc-video .nc-video__gorsel:hover{ border: 0; border-radius: 26px; box-shadow: 0 14px 34px rgba(60, 50, 90, .16); }
+.nc-video .nc-video__gorsel:hover{ transform: scale(1.02); }
+@media (min-width: 640px){
+	.nc-vitrin--az .uk-slider-items{ justify-content: center; }
+}
+@media (min-width: 901px){
+	.nc-bolum.nc-kategoriler, .nc-bolum.nc-oneri, .nc-bolum.nc-blog, .nc-bolum.nc-ortaklar{ padding: 66px 0; }
+	.nc-bant, .nc-bant.nc-vitrin{ padding: 92px 0; }
+	.nc-baslik h2, .nc-vitrin__giris h2, .nc-video .nc-video__metin h2{ font-size: 42px; line-height: 1.15; }
+	.nc-vitrin__giris .nc-vitrin__cizim{ position: static; width: auto; max-width: 100%; height: 230px; object-fit: contain; object-position: 0 50%; margin: 26px 0 0; }
+}
+@media (max-width: 900px){
+	.nc-hero .uk-slider-container{ border-radius: 0 0 22px 22px; }
+	.nc-hero .nc-noktalar{ bottom: -28px; }
+	.nc-etiket{ font-size: 14px; }
+}
