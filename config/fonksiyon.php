@@ -213,15 +213,31 @@ function ucretsizKargoLimit($Deger){
 	else
 		return $kargoUcreti;
 }
-// Sayfa kenarlarına kitaplardan çizimler yerleştirir (templates/images/tema/cizim/).
-// Her öğe: array(dosya adı, 'sol' | 'sag', üstten uzaklık, eğim derecesi)
+// Kitaplardan çizimler (templates/images/tema/cizim/).
+// .jpg dosyaları dolu sahnedir: sayfa kenarından başlar, suluboya gibi zemine karışır.
+// .png dosyaları zemini silinmiş karakterlerdir.
+
+// Sayfa kenarları. Her öğe: array(dosya, 'sol' | 'sag', üstten uzaklık)
 function ncCizimler($cizimler){
 	global $url;
 	echo '<div class="nc-cizimler" aria-hidden="true">';
-	foreach($cizimler as $c)
-		echo '<span class="nc-cizim nc-cizim--'.$c[1].' nc-cizim--'.$c[0].'" style="--ust:'.$c[2].';--egim:'.$c[3].'deg"><img src="'.$url.'templates/images/tema/cizim/'.$c[0].'.jpg" alt="" loading="lazy"></span>';
+	foreach($cizimler as $c){
+		$tur = substr($c[0], -4) == '.jpg' ? 'sahne' : 'figur';
+		echo '<img class="nc-cizim nc-cizim--'.$tur.' nc-cizim--'.$c[1].'" style="--ust:'.$c[2].'" src="'.$url.'templates/images/tema/cizim/'.$c[0].'" alt="" loading="lazy">';
+	}
 	echo '</div>';
 }
+
+// Renkli bandın üst dalgasında duran karakterler.
+// Her öğe: array(dosya, soldan uzaklık, yükseklik px, dalgaya göre aşağı kayma px, mobilde göster)
+function ncYuruyus($figurler){
+	global $url;
+	echo '<div class="nc-yuruyus" aria-hidden="true">';
+	foreach($figurler as $f)
+		echo '<img'.(empty($f[4]) ? ' class="nc-genis"' : '').' style="--x:'.$f[1].';--h:'.$f[2].'px;--d:'.$f[3].'px" src="'.$url.'templates/images/tema/cizim/'.$f[0].'" alt="" loading="lazy">';
+	echo '</div>';
+}
+
 function DBHata($Deger){
 	if(!empty($Deger)){
 		global $Baglan;

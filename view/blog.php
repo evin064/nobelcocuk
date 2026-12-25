@@ -41,7 +41,7 @@ $vitrinOne = $etiketFiltre === '' ? array_slice($vitrin, 0, 4) : array();
 ?>
 
 <div class="nc-sayfa nc-blog-sayfa">
-	<?php ncCizimler(array(array('cadir', 'sol', '12%', -4), array('yaprak', 'sag', '20%', 4), array('mahalle', 'sol', '58%', 3), array('durbun', 'sag', '66%', -3))); ?>
+	<?php ncCizimler(array(array('cadir.jpg', 'sol', '8%'), array('uyku.jpg', 'sag', '17%'), array('yolculuk.jpg', 'sol', '50%'), array('kar.jpg', 'sag', '60%'))); ?>
 
 	<section class="nc-bolum nc-blog-sayfa__baslik">
 		<div class="nc-kap">

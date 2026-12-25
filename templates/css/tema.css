@@ -3647,46 +3647,74 @@ body.nc-tema .nc-urun__benzer-liste .row.yazar-kitap{ width: auto; margin: 0; fl
 
 /* =========================================================
    KİTAPLARDAN ÇİZİMLER
-   Kenardaki resimler: ncCizimler() (config/fonksiyon.php)
+   ncCizimler() ve ncYuruyus() (config/fonksiyon.php)
    ========================================================= */
-.nc-cizimler{ position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.nc-cizim{
-	--yan: calc((100vw - 1200px) / 2);
-	--en: clamp(150px, calc(var(--yan) - 70px), 270px);
-	position: absolute;
-	top: var(--ust, 20%);
-	width: var(--en);
-	padding: 9px;
-	box-sizing: border-box;
-	background: #fffdf8;
-	box-shadow: 0 8px 22px rgba(70, 52, 34, .16);
-	transform: rotate(var(--egim, 0deg));
+.nc-cizimler{ position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.nc-cizim{ --yan: calc((100vw - 1200px) / 2); position: absolute; top: var(--ust, 20%); display: block; height: auto; }
+/* Dolu sahneler: sayfa kenarına yaslanır, içe doğru suluboya gibi erir */
+.nc-cizim--sahne{
+	width: calc(var(--yan) + 10px);
+	mix-blend-mode: multiply;
+	-webkit-mask: url(../images/tema/cizim/maske-sol.png) center / 100% 100% no-repeat;
+	mask: url(../images/tema/cizim/maske-sol.png) center / 100% 100% no-repeat;
 }
-.nc-cizim--sol{ left: calc((var(--yan) - var(--en)) / 2 - 8px); }
-.nc-cizim--sag{ right: calc((var(--yan) - var(--en)) / 2 - 8px); }
-.nc-cizim img{ display: block; width: 100%; height: auto; }
-.nc-cizim:before{
-	content: '';
-	position: absolute;
-	top: -12px;
-	left: 50%;
-	width: 84px;
-	height: 24px;
-	margin-left: -42px;
-	background: rgba(222, 205, 172, .8);
-	transform: rotate(-3deg);
+.nc-cizim--sahne.nc-cizim--sag{
+	-webkit-mask-image: url(../images/tema/cizim/maske-sag.png);
+	mask-image: url(../images/tema/cizim/maske-sag.png);
 }
-/* Zemini kâğıt rengi olan çizimler çerçevesiz, doğrudan sayfaya karışır */
-.nc-cizim--ev, .nc-cizim--harita{ padding: 0; background: none; box-shadow: none; mix-blend-mode: multiply; }
-.nc-cizim--ev:before, .nc-cizim--harita:before{ display: none; }
-.nc-cizim--ev{
-	-webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 10%, #000 88%, transparent);
-	mask-image: linear-gradient(to bottom, #000 82%, transparent), linear-gradient(to right, transparent, #000 10%, #000 88%, transparent);
-	-webkit-mask-composite: source-in;
-	mask-composite: intersect;
-}
+.nc-cizim--sahne.nc-cizim--sol{ left: 0; }
+.nc-cizim--sahne.nc-cizim--sag{ right: 0; }
+/* Zeminsiz karakterler: kenar boşluğunun ortasında */
+.nc-cizim--figur{ width: calc(var(--yan) - 80px); max-width: 290px; }
+.nc-cizim--figur.nc-cizim--sol{ left: 30px; }
+.nc-cizim--figur.nc-cizim--sag{ right: 30px; }
 @media (max-width: 1599px){
 	.nc-cizimler{ display: none; }
+}
+
+/* Dalgaların üstünde duran karakterler */
+.nc-yuruyus{ --olcek: 1; position: absolute; top: 0; left: 0; right: 0; height: 0; z-index: 2; pointer-events: none; }
+.nc-yuruyus img{
+	position: absolute;
+	left: var(--x);
+	bottom: calc(var(--d) * -1);
+	height: calc(var(--h) * var(--olcek));
+	width: auto;
+	max-width: none;
+}
+.nc-bolum.nc-yol, .nc-bolum.nc-bant.nc-yol{ padding-bottom: 260px; overflow: visible; }
+@media (max-width: 1500px){
+	.nc-yuruyus{ --olcek: .82; }
+	.nc-bolum.nc-yol, .nc-bolum.nc-bant.nc-yol{ padding-bottom: 225px; }
+}
+@media (max-width: 900px){
+	.nc-yuruyus{ --olcek: .62; display: flex; justify-content: space-evenly; align-items: flex-end; }
+	.nc-yuruyus img{ position: relative; left: auto; flex: none; }
+	.nc-yuruyus .nc-genis{ display: none; }
+	.nc-bolum.nc-yol, .nc-bolum.nc-bant.nc-yol{ padding-bottom: 170px; }
+}
+@media (max-width: 560px){
+	.nc-yuruyus{ --olcek: .43; }
+	.nc-bolum.nc-yol, .nc-bolum.nc-bant.nc-yol{ padding-bottom: 135px; }
+}
+
+.nc-bolum.nc-bant.nc-vitrin{ overflow: visible; }
+@media (min-width: 901px){
+	.nc-bolum.nc-bant.nc-yol{ padding-bottom: 240px; }
+}
+
+/* Gökkuşağı sayfanın sağ kenarından gelir */
+.nc-tek-boynuz{ position: absolute; top: 0; right: 0; width: min(24vw, 416px); height: auto; pointer-events: none; }
+@media (max-width: 900px){
+	.nc-tek-boynuz{ position: static; display: block; margin: 0 0 10px auto; width: 230px; }
+}
+
+/* Alt tepelerin arkasından bakan mahalle */
+.nc-footer__tepeler{ margin-top: 170px; }
+.nc-footer__mahalle{ position: absolute; right: 0; bottom: 40px; height: 250px; width: auto; }
+@media (max-width: 900px){
+	.nc-footer__tepeler{ margin-top: 110px; }
+	.nc-footer__mahalle{ height: 180px; }
 }
 
 /* Renkli bantlar: üst ve alt kenarı dalgalı */
@@ -3709,11 +3737,8 @@ body.nc-tema .nc-urun__benzer-liste .row.yazar-kitap{ width: auto; margin: 0; fl
 	width: 100%;
 	height: auto;
 	margin-top: 26px;
-	-webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
-	mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent), linear-gradient(to bottom, transparent, #000 9%, #000 91%, transparent);
-	-webkit-mask-composite: source-in;
-	mask-composite: intersect;
 }
+.nc-vitrin__cizim:not(.nc-vitrin__cizim--genis){ max-width: 320px; }
 @media (min-width: 1300px){
 	.nc-vitrin__cizim--genis{ width: calc(100% + min(150px, (100vw - 1200px) / 2)); max-width: none; }
 }
@@ -3753,3 +3778,13 @@ body.nc-tema .icerikDis.kategoriler .baslik strong{ color: #2c6a72 !important; }
 body.nc-tema .icerikDis.kategoriler .filtreler label,
 body.nc-tema .icerikDis.kategoriler .filtreler li,
 body.nc-tema .icerikDis.kategoriler .filtreler li a{ color: var(--nc-metin) !important; }
+
+/* Çizimin kâğıtta kesilen yan kenarlarını yumuşat */
+.nc-vitrin__cizim--genis{
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 28%);
+	mask-image: linear-gradient(to right, transparent, #000 28%);
+}
+.nc-footer__mahalle{
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 9%);
+	mask-image: linear-gradient(to right, transparent, #000 9%);
+}

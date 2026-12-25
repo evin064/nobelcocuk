@@ -90,7 +90,7 @@ px
 }
 </style>
 <div class="kurumsal">
-<?php ncCizimler(array(array('dev', 'sol', '70px', -4), array('harita', 'sag', '190px', 4))); ?>
+<?php ncCizimler(array(array('dev.jpg', 'sol', '50px'), array('ressam.jpg', 'sag', '150px'))); ?>
 	<div class="container">
 		<div class="row">
 			<div class="col">
