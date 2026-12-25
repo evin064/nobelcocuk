@@ -156,7 +156,7 @@ $resimSayisi=mysqli_num_rows($DbResim);
 
 </div>
 <div class="kitap-detay nc-urun">
-	<div class="nc-ust nc-ust--manzara nc-urun__manzara" aria-hidden="true"></div>
+	<div class="nc-ust nc-ust--yesil nc-urun__manzara" aria-hidden="true"></div>
 	<div class="nc-urun__kap">
 		<nav class="nc-urun__yol" aria-label="breadcrumb">
 			<a href="<?=$url;?>"><i class="fas fa-home" aria-hidden="true"></i> <?php echo _t('menu_home'); ?></a>
