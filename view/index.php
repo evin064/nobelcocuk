@@ -50,27 +50,18 @@ function ncKitapKarti($Rs, $sira){
 }
 
 function ncKategoriSimgesi($ad, $sira){
-	if (preg_match('/(\d+)\s*\+/u', $ad, $m)) {
+	// Kitaplardaki karakterler: templates/images/tema/cizim/
+	if (preg_match('/(\d+)\s*(\+|-)/u', $ad, $m)) {
 		$yas = (int)$m[1];
-		if ($yas >= 8) return 'kat-tavsan.png';
-		if ($yas >= 5) return 'kat-panda.png';
-		if ($yas == 4) return 'kat-tilki.png';
-		return 'kat-fil.png';
+		if ($yas >= 8) return 'kedi.png';
+		if ($yas >= 5) return 'dans.png';
+		if ($yas == 4) return 'at.png';
+		if ($yas == 3) return 'kopuk.png';
+		return 'zurafa.png';
 	}
-	$eslesmeler = array(
-		'/masal/iu' => 'yildiz',
-		'/(bilim|doğa|doga)/iu' => 'agac',
-		'/macera/iu' => 'roket',
-		'/(duygu|değer|deger)/iu' => 'kalp',
-		'/(eğitic|egitic|etkinlik|okul)/iu' => 'canta',
-		'/(hikaye|öykü|oyku)/iu' => 'aslan',
-	);
-	foreach ($eslesmeler as $desen => $simge) {
-		if (preg_match($desen, $ad))
-			return $simge.'.jpg';
-	}
-	$yedek = array('aslan', 'agac', 'yildiz', 'roket', 'kalp', 'canta');
-	return $yedek[$sira % count($yedek)].'.jpg';
+	if (preg_match('/gen(ç|c)/iu', $ad)) return 'yuruyen.png';
+	$yedek = array('inek.png', 'tek-boynuz.png', 'demlik.png', 'top.png', 'araba.png', 'ruzgar.png');
+	return $yedek[$sira % count($yedek)];
 }
 
 $ucakSvg = '<svg viewBox="0 0 120 60" aria-hidden="true"><path d="M2 50c20-4 40-22 70-18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5" fill="none"/><path d="M78 30l38-18-14 34-9-11-15-5z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M93 35l23-23" stroke="currentColor" stroke-width="2"/></svg>';
@@ -140,7 +131,7 @@ if (count($kategoriListesi) > 0) {
 			<?php foreach ($kategoriListesi as $k => $RsKat) { ?>
 			<li>
 				<a href="<?php echo ncE($url.$RsKat['seoUrl'].'/'); ?>" class="nc-kategori nc-kategori--<?php echo $k % 8; ?>" style="--k:<?php echo $k; ?>">
-					<span class="nc-kategori__simge" aria-hidden="true"><img src="<?=$url;?>templates/images/tema/kategori/<?php echo ncKategoriSimgesi($RsKat['kategori'], $k); ?>" alt="" width="120" height="120" loading="lazy"></span>
+					<span class="nc-kategori__simge" aria-hidden="true"><img src="<?=$url;?>templates/images/tema/cizim/<?php echo ncKategoriSimgesi($RsKat['kategori'], $k); ?>" alt="" loading="lazy"></span>
 					<span class="nc-kategori__ad"><?php echo ncE($RsKat['kategori']); ?></span>
 				</a>
 			</li>
@@ -156,7 +147,7 @@ _dbSorgu($Db, ncKitapSorgusu("yeni='1'", 20));
 if (mysqli_num_rows($Db) > 0) {
 ?>
 <section class="nc-bolum nc-bant nc-vitrin">
-	<?php ncYuruyus(array(array('ev.png', 'calc(100% - var(--h) * 1.042 * var(--olcek))', 320, 26, 0), array('araba.png', '17%', 165, 13, 1), array('arkadas.png', '46%', 195, 24, 1))); ?>
+	<?php ncYuruyus(array(array('ev.png', 'calc(100% - var(--h) * 1.042 * var(--olcek))', 320, 26, 0))); ?>
 	<div class="nc-kap nc-vitrin__ic">
 		<div class="nc-vitrin__giris">
 			<span class="nc-etiket"><?php echo _t('home_new_releases'); ?></span>
