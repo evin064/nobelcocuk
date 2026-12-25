@@ -3786,8 +3786,6 @@ body.nc-tema .nc-urun__yol{ width: fit-content; max-width: 100%; box-sizing: bor
 }
 
 /* Video: deniz altı sahnesi */
-.nc-bant.nc-video{ --bant: linear-gradient(90deg, rgba(23, 84, 98, 0) 0%, rgba(23, 84, 98, .72) 55%, rgba(23, 84, 98, .55) 100%), url(../images/tema/cizim/derin-deniz.jpg) center / cover #1f6676; }
-.nc-video .nc-video__metin h2, .nc-video .nc-video__metin p, .nc-video .nc-not--video, .nc-video .nc-ucak{ color: #fff; }
 
 /* Footer: tepelerden denize */
 .nc-footer__balina{ display: none; }
@@ -4053,108 +4051,10 @@ body.nc-tema .nc-rights__kart em{ box-shadow: none; }
 	.nc-footer__kosu{ left: auto; right: 4%; height: 105px; bottom: 80px; }
 }
 
-/* =========================================================
-   MENÜLER: kutusuz yazılar, seçili sayfa boya lekesi üstünde.
-   Üst menünün alt kenarı bölümlerle aynı dalgayla biter.
-   ========================================================= */
-.nc-header{ background: var(--nc-krem); border-radius: 0 !important; box-shadow: none !important; filter: drop-shadow(0 3px 7px rgba(67, 41, 90, .1)); }
-.nc-header:after{
-	content: '';
-	position: absolute;
-	top: calc(100% - 1px);
-	left: 0;
-	right: 0;
-	height: 20px;
-	background: var(--nc-krem);
-	pointer-events: none;
-	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v14c-200 28-440 34-720 14S220 2 0 26z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 40' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v14c-200 28-440 34-720 14S220 2 0 26z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
-}
-body.nc-tema .nc-menu > ul > li > a,
-body.nc-tema .nc-menu > ul > li > a:hover,
-body.nc-tema .nc-menu > ul > li > a:focus-visible,
-body.nc-tema .nc-menu > ul > li.is-active > a,
-body.nc-tema .nc-menu > ul > li.is-active > a:hover,
-body.nc-tema .nc-menu > ul > li.is-active > a:focus-visible,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li > a,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li > a:hover,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li > a:active,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li > a:focus-visible,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li.is-active > a,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li.is-active > a:hover,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li.is-active > a:focus-visible{
-	position: relative;
-	isolation: isolate;
-	border: 0;
-	background: none;
-	box-shadow: none;
-	color: var(--nc-mor-koyu) !important;
-}
-body.nc-tema .nc-menu > ul > li > a{ gap: 7px; padding: 12px 13px; font-size: 16px; }
-@media (min-width: 1100px){
-	.nc-menu > ul{ gap: clamp(0px, .3vw, 6px); }
-	.nc-arama{ width: clamp(140px, 11vw, 200px); }
-}
-body.nc-tema .nc-menu > ul > li > a:before,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li > a:before{
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	background: #c3d6bd;
-	border-radius: 58% 42% 46% 54% / 62% 56% 44% 38%;
-	opacity: 0;
-	transform: scale(.86);
-	transition: opacity .2s ease, transform .3s ease;
-}
-body.nc-tema .nc-menu > ul > li:nth-child(even) > a:before{ border-radius: 44% 56% 55% 45% / 56% 64% 36% 44%; }
-body.nc-tema .nc-menu > ul > li > a:hover:before,
-body.nc-tema .nc-menu > ul > li > a:focus-visible:before{ background: #ebe0d0; opacity: 1; transform: none; }
-body.nc-tema .nc-menu > ul > li.is-active > a:before,
-body.nc-tema .nc-menu > ul > li.is-active > a:hover:before,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li.is-active > a:before{ background: #c3d6bd; opacity: 1; transform: none; }
-body.nc-tema .nc-menu > ul > li > a > i:first-child,
-body.nc-tema .nc-menu > ul > li.is-active > a > i:first-child,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li > a > i,
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li.is-active > a > i{
-	width: 20px;
-	height: 20px;
-	background: none;
-	color: var(--nc-yesil-koyu);
-	font-size: 15px;
-}
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu ul{ gap: 2px; }
-body.nc-tema .mobilMenuIcerik .nc-cekmece__menu li > a{ padding: 13px 18px; font-size: 17px; }
-.nc-arama__kutu{ border: 0; box-shadow: none; background: #f1e8d9; }
-.nc-arama__kutu:focus-within{ box-shadow: 0 0 0 2px #9db99b; }
-.nc-arama__kutu i{ background: none; color: var(--nc-yesil-koyu); }
-.nc-arama__kutu i:hover{ background: #c3d6bd; color: var(--nc-mor-koyu); }
-body.nc-tema .nc-header .nc-header__ikon{ border: 0; background: #ebe0d0; color: var(--nc-mor-koyu); box-shadow: none; border-radius: 58% 42% 46% 54% / 62% 56% 44% 38%; }
-body.nc-tema .dilSecici{ background: none; box-shadow: none; border: 0; }
-body.nc-tema .dilSecici .dilSecici__btn{ background: none; box-shadow: none; color: var(--nc-metin-acik); }
-body.nc-tema .dilSecici .dilSecici__btn.is-active{ background: #c3d6bd; color: var(--nc-mor-koyu); border-radius: 44% 56% 55% 45% / 56% 64% 36% 44%; }
-body.nc-tema .nc-cekmece__dil{ border: 0; border-radius: 16px; background: #f1e8d9; }
-
-/* Yan menüler: kitap kartlarıyla aynı kutu, seçili satır aynı yeşil */
-body.nc-tema .kurumsalMenu,
-body.nc-tema .kurumsal .row .col .kurumsal-link,
+/* Kurumsal sayfalardaki kutular */
 body.nc-tema .kurumsal .kurumsal-aciklama,
-body.nc-tema .kurumsal .row .col .kurumsal-aciklama,
-body.nc-tema .kitaplarımız .listeFiltre{ border: 0; border-radius: 16px; box-shadow: 0 1px 2px rgba(67, 41, 90, .08), 0 6px 18px rgba(67, 41, 90, .07); }
-body.nc-tema .kurumsalMenu a.is-active,
-body.nc-tema .kurumsal-link a.is-active{ background: #d9e5d4; box-shadow: none; }
-body.nc-tema .kurumsalMenu a,
-body.nc-tema .kurumsal-link a{ border-radius: 12px; }
-
-/* Telefonda dalga afişin yazısını kapatmasın */
-@media (max-width: 1099px){
-	.nc-header:after{ height: 12px; }
-	.nc-hero{ margin-top: 10px; }
-}
-body.nc-tema .mobilMenuIcerik{ background: var(--nc-krem); }
-body.nc-tema .mobilMenuKapat{ background: #ebe0d0; color: var(--nc-mor-koyu); }
+body.nc-tema .kurumsal .row .col .kurumsal-aciklama{ border: 0; border-radius: 16px; box-shadow: 0 1px 2px rgba(67, 41, 90, .08), 0 6px 18px rgba(67, 41, 90, .07); }
 body.nc-tema .kurumsal .row{ min-width: 0; max-width: min(1200px, 100%); }
-body.nc-tema .nc-cekmece__ust{ background: var(--nc-krem); }
 
 /* Ev, kategorilerdeki gibi yeşil bir lekenin üstünde durur */
 .nc-yuruyus:after{
@@ -4168,3 +4068,60 @@ body.nc-tema .nc-cekmece__ust{ background: var(--nc-krem); }
 	border-radius: 58% 42% 46% 54% / 62% 56% 44% 38%;
 }
 body.nc-tema .kurumsal > *{ max-width: 100%; box-sizing: border-box; }
+
+/* =========================================================
+   LİZZY VE BULUT ÇİZİMLERİ: bölümün zemini resmin kendi
+   zemin rengidir, resmin kenarları bu renge karışır.
+   ========================================================= */
+.nc-ust--gok{ --bant: linear-gradient(#cfeaf8, #d5e9ee 45%, #dfdfd9 75%, #e1ded7); }
+.nc-ust--gok .nc-ust__ic{ height: 400px; }
+.nc-ust--duvar{ --bant: linear-gradient(#dccb91, #e0ce96 72%, #cfc6a4 84%, #c9c5b3 90%); }
+.nc-ust__cizim--bulut-hayvanlar,
+.nc-ust__cizim--aile{
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+	mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent);
+}
+.nc-ust__cizim--bulut-hayvanlar{ height: 400px; }
+.nc-ust__cizim--aile{
+	height: 330px;
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 14%, #000 72%, transparent), linear-gradient(transparent, #000 26%);
+	mask-image: linear-gradient(to right, transparent, #000 14%, #000 72%, transparent), linear-gradient(transparent, #000 26%);
+	-webkit-mask-composite: source-in;
+	mask-composite: intersect;
+}
+.nc-ust--sis{ --bant: linear-gradient(#f4f1ec, #ebe6df 60%, #dcd5cc); }
+.nc-ust--sis .nc-ust__ic{ height: 380px; }
+.nc-ust__cizim--bulut-kiz{ height: 350px; margin: 0 40px 22px 0; }
+
+.nc-bant.nc-video{ --bant: #d6e9e9; }
+.nc-video .nc-video__metin h2{ color: var(--nc-mor-koyu); }
+.nc-video .nc-video__metin p{ color: var(--nc-metin); }
+.nc-video .nc-kap{ position: relative; }
+.nc-video .nc-video__ic{ grid-template-columns: minmax(0, 11fr) minmax(0, 8fr) minmax(0, 8fr); gap: 44px; }
+.nc-video__cizim{
+	display: block;
+	justify-self: center;
+	width: auto;
+	height: 440px;
+	max-width: none;
+	margin: -10px -30px;
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 88%, transparent), linear-gradient(transparent, #000 5%, #000 94%, transparent);
+	mask-image: linear-gradient(to right, transparent, #000 10%, #000 88%, transparent), linear-gradient(transparent, #000 5%, #000 94%, transparent);
+	-webkit-mask-composite: source-in;
+	mask-composite: intersect;
+}
+@media (max-width: 1199px){
+	.nc-video .nc-video__ic{ grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+	.nc-video__gorsel{ grid-column: 1 / -1; width: 100%; max-width: 620px; justify-self: center; box-sizing: border-box; }
+	.nc-video__cizim{ height: 340px; margin: 0; }
+}
+@media (max-width: 900px){
+	.nc-ust--gok .nc-ust__ic, .nc-ust--sis .nc-ust__ic{ height: auto; }
+	.nc-ust__cizim--bulut-hayvanlar{ height: 300px; }
+	.nc-ust__cizim--aile{ height: 220px; }
+	.nc-ust__cizim--bulut-kiz{ height: 230px; margin: 0 0 24px; }
+}
+@media (max-width: 760px){
+	.nc-video .nc-video__ic{ grid-template-columns: minmax(0, 1fr); gap: 24px; }
+	.nc-video__cizim{ height: 300px; }
+}

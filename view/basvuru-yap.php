@@ -89,7 +89,7 @@ px
     display: none;
 }
 </style>
-<?php ncUst(_t('menu_application'), 'Hikâyenizi ya da çizimlerinizi bizimle paylaşın', 'yuruyen.png', 'kum'); ?>
+<?php ncUst(_t('menu_application'), 'Hikâyenizi ya da çizimlerinizi bizimle paylaşın', 'bulut-hayvanlar.jpg', 'gok', 'kesik'); ?>
 <div class="kurumsal">
 	<div class="container">
 		<div class="row">

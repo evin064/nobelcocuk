@@ -253,10 +253,7 @@ if ($RsV) {
 			<p><?php echo ncE(ncDuzMetin($RsV['aciklama'], 220)); ?></p>
 			<a class="nc-dugme" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer"><?php echo _t('home_watch_video'); ?> <i class="fas fa-arrow-right"></i></a>
 		</div>
-		<div class="nc-not nc-not--video" aria-hidden="true">
-			<span class="nc-ucak nc-ucak--kucuk"><?php echo $ucakSvg; ?></span>
-			<?php echo _t('home_note_dream'); ?>
-		</div>
+		<img class="nc-video__cizim" src="<?=$url;?>templates/images/tema/cizim/lizzy.jpg" alt="" aria-hidden="true" loading="lazy">
 	</div>
 </section>
 <?php } ?>
