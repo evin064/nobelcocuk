@@ -85,13 +85,12 @@ if(!empty($Rs['cizerler'])){
 			$favoriDurum="true";
 	}
 	
-	$ResimListe=array();
 	_dbSorgu($DbResim,"select * from urun_resimler where durum='1' and urun='".$Rs['id']."' order by sira");
 	while($RsResim=mysqli_fetch_assoc($DbResim)){
 		if(empty($ResimUrl))
 		$ResimUrl=$url.'images/mega/'.$RsResim['resim'].'.jpg';
 		$ResimUrlMini=$url.'images/mini/'.$RsResim['resim'].'.jpg';
-		$ResimListe[]=$url.'images/mega/'.$RsResim['resim'].'.jpg';
+		$Resimler.='<img src="'.$url.'images/mega/'.$RsResim['resim'].'.jpg" alt="" loading="lazy"'.(empty($Resimler)?' class="is-secili"':'').'>';
 	}
 	
 
@@ -145,6 +144,7 @@ if(!empty($Rs['kategori'])){
 }
 $satisVar=!($Rs['yakinda']==1 || round((float)$Rs['satisFiyati'])==0);
 $disLink=trim((string)$Rs['disLink']);
+$disHedef=($disLink!=='' && $disLink!=='#') ? ' target="_blank" rel="noopener"' : '';
 $resimSayisi=mysqli_num_rows($DbResim);
 ?>
 
@@ -181,9 +181,24 @@ $resimSayisi=mysqli_num_rows($DbResim);
 					<img src="<?=$ResimUrl;?>" alt="<?=htmlspecialchars($baslik, ENT_QUOTES, 'UTF-8');?>">
 					<span class="nc-urun__buyut" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
 				</div>
+				<?php if($galeriVar){ ?>
+				<div class="kitap-tanitim nc-urun__kucukler">
+					<h2 class="nc-urun__bolum-baslik"><i class="fas fa-images" aria-hidden="true"></i><?php echo _t('product_from_book'); ?></h2>
+					<div class="nc-urun__gorsel-kaydirici">
+						<button type="button" class="nc-urun__gorsel-ok nc-urun__gorsel-ok--sol" aria-label="Önceki görsel"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+						<div class="tadımlık-görüntüler nc-urun__gorsel-liste">
+							<?=$Resimler;?>
+						</div>
+						<button type="button" class="nc-urun__gorsel-ok nc-urun__gorsel-ok--sag" aria-label="Sonraki görsel"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+					</div>
+				</div>
+				<?php } ?>
 			</div>
 
 			<div class="nc-urun__bilgi">
+				<?php if($kategoriAdi!==''){ ?>
+				<span class="nc-urun__rozet"><?=htmlspecialchars($kategoriAdi, ENT_QUOTES, 'UTF-8');?></span>
+				<?php } ?>
 				<h1 class="nc-urun__baslik"><?=$baslik;?></h1>
 
 				<?php if(!empty($yazarlar) || !empty($cizerler)){ ?>
@@ -195,12 +210,6 @@ $resimSayisi=mysqli_num_rows($DbResim);
 					<?php } ?>
 				</div>
 				<?php } ?>
-
-				<ul class="nc-urun__ozet">
-					<?php if($kategoriAdi!==''){ ?><li><i class="fas fa-child" aria-hidden="true"></i><span><?php echo _t('product_age'); ?><strong><?=htmlspecialchars($kategoriAdi, ENT_QUOTES, 'UTF-8');?></strong></span></li><?php } ?>
-					<?php if(!empty($temaEtiketleri)){ ?><li><i class="fas fa-tags" aria-hidden="true"></i><span><?php echo htmlspecialchars(ozellikEtiket('Tema'), ENT_QUOTES, 'UTF-8'); ?><strong><?=htmlspecialchars(implode(', ', array_slice($temaEtiketleri, 0, 2)), ENT_QUOTES, 'UTF-8');?></strong></span></li><?php } ?>
-					<li><i class="fas fa-headphones" aria-hidden="true"></i><span><?php echo _t('product_audiobook'); ?><strong><?=$sesliKitap;?></strong></span></li>
-				</ul>
 
 				<div class="nc-urun__satin-satir<?php if($videoVar) echo ' nc-urun__satin-satir--cift'; else echo ' nc-urun__satin-satir--tek'; ?>">
 				<?php $kampanyaMetni = kampanyaOranMetni(); ?>
@@ -220,9 +229,9 @@ $resimSayisi=mysqli_num_rows($DbResim);
 						</div>
 					</div>
 					<?php } ?>
-					<?php if($satisVar) echo nobelKitapDugme($disLink); else { ?>
-					<span class="nc-dugme nc-dugme--yakinda"><i class="fas fa-hourglass-half" aria-hidden="true"></i> <?php echo _t('product_soon'); ?></span>
-					<?php } ?>
+					<a class="urunSepeteEkle<?php if(!$satisVar) echo ' urunSepeteEkle--yakinda';?>" id="sepeteEkleXX" href="<?=htmlspecialchars($disLink!=='' ? $disLink : '#', ENT_QUOTES, 'UTF-8');?>"<?=$disHedef;?>>
+						<?php if($satisVar){ ?><i class="fas fa-shopping-cart" aria-hidden="true"></i> <font><?php echo _t('product_buy'); ?></font><?php } else { ?><i class="fas fa-hourglass-half" aria-hidden="true"></i> <font><?php echo _t('product_soon'); ?></font><?php } ?>
+					</a>
 				</div>
 				<?php if($videoVar){
 					$videoIzleAdres = ($videoId !== '') ? 'https://www.youtube.com/watch?v='.rawurlencode($videoId) : $videoAdres;
@@ -236,55 +245,39 @@ $resimSayisi=mysqli_num_rows($DbResim);
 				</div>
 				<?php } ?>
 				</div>
-			</div>
-		</div>
 
+				<div class="kitap-özellikleri nc-urun__ozellikler">
+					<ul class="kitapBilgiler">
+						<?php
+						echo ncUrunBilgi('fa-barcode', _t('product_barcode'), htmlspecialchars((string)$Rs['barkod'], ENT_QUOTES, 'UTF-8'));
+						if($kategoriAdi!=='')
+							echo ncUrunBilgi('fa-child', _t('product_age'), htmlspecialchars($kategoriAdi, ENT_QUOTES, 'UTF-8'));
+						echo $ozellikx;
+						echo ncUrunBilgi('fa-headphones', _t('product_audiobook'), $sesliKitap);
+						?>
+					</ul>
+				</div>
 
-		<div class="nc-urun__alt-satir">
-			<section class="nc-urun__hakkinda">
-				<div class="kitap-aciklamasi">
-					<div class="row">
-						<div class="col aciklama"><h2 class="nc-urun__bolum-baslik nc-urun__bolum-baslik--hakkinda"><i class="fas fa-book-open" aria-hidden="true"></i><?php echo _t('product_description'); ?></h2></div>
-						<div class="col dugmeKitaptan" style="display:none;">
-							<div><?php echo _t('product_from_book'); ?></div>
+				<section class="nc-urun__hakkinda">
+					<div class="kitap-aciklamasi">
+						<div class="row">
+							<div class="col aciklama"><h2 class="nc-urun__bolum-baslik nc-urun__bolum-baslik--hakkinda"><i class="fas fa-book-open" aria-hidden="true"></i><?php echo _t('product_description'); ?></h2></div>
+							<div class="col dugmeKitaptan" style="display:none;">
+								<div><?php echo _t('product_from_book'); ?></div>
+							</div>
 						</div>
 					</div>
-				</div>
-				<div class="kitap-açıklama">
-					<?=$aciklama?>
-				</div>
-				<?php if(!empty($Rs['kitaptan'])){ ?>
-				<div class="kitaptan" style="display:none;">
-					<iframe src="https://docs.google.com/viewer?url=<?=$url?>/pdf/kitaptan/<?=$Rs['id']?>.pdf&amp;embedded=true" frameborder="0"></iframe>
-				</div>
-				<?php } ?>
-			</section>
-			<aside class="kitap-özellikleri nc-urun__ozellikler">
-				<h2><?php echo _t('product_details'); ?></h2>
-				<ul class="kitapBilgiler">
-					<?php
-					echo ncUrunBilgi('fa-barcode', _t('product_barcode'), htmlspecialchars((string)$Rs['barkod'], ENT_QUOTES, 'UTF-8'));
-					echo $ozellikx;
-					?>
-				</ul>
-			</aside>
-		</div>
-
-		<?php if($galeriVar){ ?>
-		<section class="nc-ic-sayfalar">
-			<h2><?php echo _t('product_inside'); ?></h2>
-			<p><?php echo _t('product_inside_sub'); ?></p>
-			<div class="nc-ic-sayfalar__dis">
-				<button type="button" class="nc-ok nc-ok--sol" aria-label="Önceki"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-				<div class="nc-ic-sayfalar__liste">
-					<?php foreach($ResimListe as $sira=>$r) if($sira>0){ ?>
-					<button type="button" data-sira="<?=$sira;?>" aria-label="<?php echo _t('product_inside'); ?> <?=$sira;?>"><img src="<?=htmlspecialchars($r, ENT_QUOTES, 'UTF-8');?>" alt="" loading="lazy"></button>
+					<div class="kitap-açıklama">
+						<?=$aciklama?>
+					</div>
+					<?php if(!empty($Rs['kitaptan'])){ ?>
+					<div class="kitaptan" style="display:none;">
+						<iframe src="https://docs.google.com/viewer?url=<?=$url?>/pdf/kitaptan/<?=$Rs['id']?>.pdf&amp;embedded=true" frameborder="0"></iframe>
+					</div>
 					<?php } ?>
-				</div>
-				<button type="button" class="nc-ok nc-ok--sag" aria-label="Sonraki"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+				</section>
 			</div>
-		</section>
-		<?php } ?>
+		</div>
 
 		<?php
 		$yazarlar=explode(",",$Rs['yazarlar']);
@@ -523,32 +516,52 @@ $(".aciklama").click(function(){
 				$("html, body").animate({scrollTop: scrollKonum}, 700);
 			}
 		}
-		// Kitabın görselleri: kapak (0) ve iç sayfalar büyük pencerede açılır
-		var kitapGorselleri = <?php echo json_encode(isset($ResimListe) ? $ResimListe : array(), JSON_UNESCAPED_SLASHES | JSON_HEX_TAG); ?>;
+		function ncGorselKaydirYon(yon){
+			var $liste = $(".nc-urun .nc-urun__gorsel-liste");
+			if(!$liste.length) return;
+			var adim = 108;
+			$liste[0].scrollLeft += (yon === "sag" ? adim : -adim);
+		}
 		var simdikiGorsel = 0;
-		function ncGorselGoster(sira){
-			var adet = kitapGorselleri.length;
-			if(!adet) return;
-			simdikiGorsel = (sira + adet) % adet;
-			$(".gorselBuyuk .gorsel").css("background-image", "url(" + kitapGorselleri[simdikiGorsel] + ")");
+		var $urunKucukGorseller = $(".nc-urun .nc-urun__gorsel-liste img");
+		function ncUrunGorselSec($img){
+			if(!$img || !$img.length) return;
+			simdikiGorsel = $urunKucukGorseller.index($img);
+			if(simdikiGorsel < 0) simdikiGorsel = 0;
+			var src = $img.attr("src");
+			$(".nc-urun .kitap-resmi img").attr("src", src);
+			$(".gorselBuyuk .gorsel").css("background-image", "url(" + src + ")");
+			$urunKucukGorseller.removeClass("is-secili");
+			$img.addClass("is-secili");
+			if($img[0].scrollIntoView){
+				try{ $img[0].scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" }); }catch(e){}
+			}
 		}
-		$(".nc-urun .nc-urun__kapak").on("click", function(){ ncGorselGoster(0); $(".gorselBuyuk").fadeIn(); });
-		$(".nc-ic-sayfalar__liste button").on("click", function(){ ncGorselGoster(parseInt($(this).attr("data-sira"), 10)); $(".gorselBuyuk").fadeIn(); });
-		$(".nc-ic-sayfalar .nc-ok").on("click", function(){
-			var liste = $(".nc-ic-sayfalar__liste")[0];
-			liste.scrollBy({ left: ($(this).hasClass("nc-ok--sag") ? 1 : -1) * liste.clientWidth * .8, behavior: "smooth" });
+		function ncUrunGorselBuyutAc(){
+			var src = $(".nc-urun .kitap-resmi img").attr("src");
+			if(src) $(".gorselBuyuk .gorsel").css("background-image", "url(" + src + ")");
+			$(".gorselBuyuk").fadeIn();
+		}
+		$(".nc-urun .nc-urun__gorsel-ok--sol").on("click", function(){
+			var adet = $urunKucukGorseller.length;
+			if(adet > 0){
+				var prev = (simdikiGorsel === 0) ? adet - 1 : simdikiGorsel - 1;
+				ncUrunGorselSec($urunKucukGorseller.eq(prev));
+			}
+			ncGorselKaydirYon("sol");
 		});
-		// Sayfaların hepsi sığıyorsa oklara gerek yok
-		function ncOkGuncelle(){
-			var liste = $(".nc-ic-sayfalar__liste")[0];
-			if(liste) $(".nc-ic-sayfalar .nc-ok").toggle(liste.scrollWidth > liste.clientWidth + 4);
-		}
-		$(window).on("load resize", ncOkGuncelle);
-		$(document).on("keydown", function(e){
-			if(!$(".gorselBuyuk").is(":visible")) return;
-			if(e.key === "Escape") $(".gorselBuyuk").fadeOut();
-			if(e.key === "ArrowRight") ncGorselGoster(simdikiGorsel + 1);
-			if(e.key === "ArrowLeft") ncGorselGoster(simdikiGorsel - 1);
+		$(".nc-urun .nc-urun__gorsel-ok--sag").on("click", function(){
+			var adet = $urunKucukGorseller.length;
+			if(adet > 0){
+				var next = (simdikiGorsel >= adet - 1) ? 0 : simdikiGorsel + 1;
+				ncUrunGorselSec($urunKucukGorseller.eq(next));
+			}
+			ncGorselKaydirYon("sag");
+		});
+		$urunKucukGorseller.on("click", function(){ ncUrunGorselSec($(this)); });
+		$(".nc-urun .kitap-resmi img, .nc-urun .nc-urun__kapak, .nc-urun .nc-urun__buyut").on("click", function(e){
+			e.preventDefault();
+			ncUrunGorselBuyutAc();
 		});
 		$(".sepeteEkleMobil .miktar select").change(function(){
 			$("#miktar").val($(this).val());
@@ -559,6 +572,16 @@ $(".aciklama").click(function(){
 		$(".gorselBuyuk .kapat").click(function(){
 			$(".gorselBuyuk").fadeOut();
 		});
-		$("#gorselBuyukIleri").click(function(){ ncGorselGoster(simdikiGorsel + 1); });
-		$("#gorselBuyukGeri").click(function(){ ncGorselGoster(simdikiGorsel - 1); });
+		$("#gorselBuyukIleri").click(function(){
+			var adet = $urunKucukGorseller.length;
+			if(adet < 1) return;
+			simdikiGorsel = (simdikiGorsel < adet - 1) ? simdikiGorsel + 1 : 0;
+			ncUrunGorselSec($urunKucukGorseller.eq(simdikiGorsel));
+		});
+		$("#gorselBuyukGeri").click(function(){
+			var adet = $urunKucukGorseller.length;
+			if(adet < 1) return;
+			simdikiGorsel = (simdikiGorsel === 0) ? adet - 1 : simdikiGorsel - 1;
+			ncUrunGorselSec($urunKucukGorseller.eq(simdikiGorsel));
+		});
 	</script>

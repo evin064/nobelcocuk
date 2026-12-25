@@ -577,16 +577,6 @@ function youtubeId($adres){
 	return '';
 }
 
-// Nobel Kitap'a (satış sitesi) giden bütün düğmeler buradan çıkar: aynı renk, aynı simge, yeni sekme.
-// $disLink boşsa Nobel Kitap'taki Nobel Çocuk sayfasına gider; başka bir mağazaya gidiyorsa yazısı "Satın Al" olur.
-define('NOBEL_KITAP_ADRES', 'https://nobelkitap.com/nobel-yayin-grubu?yayin=nobel-cocuk');
-function nobelKitapDugme($disLink = '', $satin = true, $ekSinif = ''){
-	$disLink = trim((string)$disLink);
-	if ($disLink === '' || $disLink === '#') $disLink = NOBEL_KITAP_ADRES;
-	$yazi = !$satin ? 'store_visit' : (stripos($disLink, 'nobelkitap') !== false ? 'store_buy' : 'store_other');
-	return '<a class="nc-dugme nc-dugme--magaza'.($ekSinif !== '' ? ' '.$ekSinif : '').'" href="'.htmlspecialchars($disLink, ENT_QUOTES, 'UTF-8').'" target="_blank" rel="noopener"><i class="fas fa-shopping-bag" aria-hidden="true"></i> '._t($yazi).'</a>';
-}
-
 function kitapYoutubeIkon($video){
 	$video = trim((string)$video);
 	if ($video === '') {
