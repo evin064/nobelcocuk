@@ -27,13 +27,13 @@ $sayfaYolu=$id;
 <!--<li><i class="far fa-check-square"></i>Degerler1</li>-->
 <div class="icerikDis kategoriler">
 <?php
-// Başlık bandı: seçili yaş grubu varsa onun adı, yoksa "Kitaplar"
+// Ekranda görünmeyen başlık (arama motorları için): seçili yaş grubu varsa onun adı, yoksa "Kitaplar"
 $ncBaslik = _t('menu_books');
 if((int)$id > 1){
 	_dbSorgu($DBBaslik,"select kategori from kategoriler where id='".(int)$id."' limit 1");
 	if($RsBaslik=mysqli_fetch_assoc($DBBaslik)) $ncBaslik=$RsBaslik['kategori'];
 }
-ncUst($ncBaslik, _t('home_categories_sub'), 'gecit.png', 'yesil');
+echo '<div class="nc-ust__yazi"><h1>'.htmlspecialchars($ncBaslik, ENT_QUOTES, 'UTF-8').'</h1></div>';
 ?>
 <?php
 if (!empty($RsMarkaListe['marka']) && $RsMarkaListe['indirim'] > 0){ echo '
