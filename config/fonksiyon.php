@@ -216,13 +216,16 @@ function ucretsizKargoLimit($Deger){
 // Kitaplardan çizimler: templates/images/tema/cizim/ (.png dosyalarının zemini silinmiştir)
 
 // Sayfa başlığı bandı: ortada kitaplardan bir çizim; başlık yazısı ekranda gizli, HTML'de durur.
+// $cizim verilmezse bant hiç çıkmaz, yalnız gizli başlık yazılır.
 // $renk: yesil | kum | gece | gok | duvar | sis   $durus: tam (ayakları görünen) | kesik (alttan bandın dalgası keser)
-function ncUst($baslik, $alt, $cizim, $renk = 'yesil', $durus = 'tam'){
+function ncUst($baslik, $alt = '', $cizim = '', $renk = 'yesil', $durus = 'tam'){
 	global $url;
+	$yazi = '<div class="nc-ust__yazi"><h1>'.htmlspecialchars($baslik, ENT_QUOTES, 'UTF-8').'</h1>';
+	if ($alt !== '') $yazi .= '<p>'.htmlspecialchars($alt, ENT_QUOTES, 'UTF-8').'</p>';
+	$yazi .= '</div>';
+	if ($cizim === '') { echo $yazi; return; }
 	$ad = substr($cizim, 0, strrpos($cizim, '.'));
-	echo '<section class="nc-ust nc-ust--'.$renk.'"><div class="nc-ust__ic"><div class="nc-ust__yazi"><h1>'.htmlspecialchars($baslik, ENT_QUOTES, 'UTF-8').'</h1>';
-	if ($alt !== '') echo '<p>'.htmlspecialchars($alt, ENT_QUOTES, 'UTF-8').'</p>';
-	echo '</div><img class="nc-ust__cizim nc-ust__cizim--'.$durus.' nc-ust__cizim--'.$ad.'" src="'.$url.'templates/images/tema/cizim/'.$cizim.'" alt="" aria-hidden="true"></div></section>';
+	echo '<section class="nc-ust nc-ust--'.$renk.'"><div class="nc-ust__ic">'.$yazi.'<img class="nc-ust__cizim nc-ust__cizim--'.$durus.' nc-ust__cizim--'.$ad.'" src="'.$url.'templates/images/tema/cizim/'.$cizim.'" alt="" aria-hidden="true"></div></section>';
 }
 
 // Renkli bandın üst dalgasında duran karakterler.

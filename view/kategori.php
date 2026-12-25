@@ -33,7 +33,7 @@ if((int)$id > 1){
 	_dbSorgu($DBBaslik,"select kategori from kategoriler where id='".(int)$id."' limit 1");
 	if($RsBaslik=mysqli_fetch_assoc($DBBaslik)) $ncBaslik=$RsBaslik['kategori'];
 }
-echo '<div class="nc-ust__yazi"><h1>'.htmlspecialchars($ncBaslik, ENT_QUOTES, 'UTF-8').'</h1></div>';
+ncUst($ncBaslik);
 ?>
 <?php
 if (!empty($RsMarkaListe['marka']) && $RsMarkaListe['indirim'] > 0){ echo '

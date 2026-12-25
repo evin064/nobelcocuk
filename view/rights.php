@@ -28,7 +28,8 @@ if ($sayfaNo > $toplamSayfa) $sayfaNo = $toplamSayfa;
 _dbSorgu($DB, "select id, seoUrl, baslik, rights_baslik, video from urunler where ".$kosul." order by coalesce(nullif(rights_baslik, ''), baslik) LIMIT ".(($sayfaNo - 1) * $sayfaBoyu).",".$sayfaBoyu);
 ?>
 <div class="nc-sayfa nc-rights-sayfa">
-	<?php ncUst('Rights', 'If you are a publishing company interested in licensing translation rights for any of our products, please feel free to contact our rights department.', 'harita.png', 'kum'); ?>
+	<?php ncUst('Rights', 'If you are a publishing company interested in licensing translation rights for any of our products, please feel free to contact our rights department.'); ?>
+	<div class="nc-rights-sahne" aria-hidden="true"></div>
 
 	<section class="nc-bolum nc-rights__ust">
 		<div class="nc-kap">
