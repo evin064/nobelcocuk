@@ -258,27 +258,27 @@ $resimSayisi=mysqli_num_rows($DbResim);
 						?>
 					</ul>
 				</div>
+
+				<section class="nc-urun__hakkinda">
+					<div class="kitap-aciklamasi">
+						<div class="row">
+							<div class="col aciklama"><h2 class="nc-urun__bolum-baslik nc-urun__bolum-baslik--hakkinda"><i class="fas fa-book-open" aria-hidden="true"></i><?php echo _t('product_description'); ?></h2></div>
+							<div class="col dugmeKitaptan" style="display:none;">
+								<div><?php echo _t('product_from_book'); ?></div>
+							</div>
+						</div>
+					</div>
+					<div class="kitap-açıklama">
+						<?=$aciklama?>
+					</div>
+					<?php if(!empty($Rs['kitaptan'])){ ?>
+					<div class="kitaptan" style="display:none;">
+						<iframe src="https://docs.google.com/viewer?url=<?=$url?>/pdf/kitaptan/<?=$Rs['id']?>.pdf&amp;embedded=true" frameborder="0"></iframe>
+					</div>
+					<?php } ?>
+				</section>
 			</div>
 		</div>
-
-		<section class="nc-urun__hakkinda">
-			<div class="kitap-aciklamasi">
-				<div class="row">
-					<div class="col aciklama"><h2 class="nc-urun__bolum-baslik nc-urun__bolum-baslik--hakkinda"><i class="fas fa-book-open" aria-hidden="true"></i><?php echo _t('product_description'); ?></h2></div>
-					<div class="col dugmeKitaptan" style="display:none;">
-						<div><?php echo _t('product_from_book'); ?></div>
-					</div>
-				</div>
-			</div>
-			<div class="kitap-açıklama">
-				<?=$aciklama?>
-			</div>
-			<?php if(!empty($Rs['kitaptan'])){ ?>
-			<div class="kitaptan" style="display:none;">
-				<iframe src="https://docs.google.com/viewer?url=<?=$url?>/pdf/kitaptan/<?=$Rs['id']?>.pdf&amp;embedded=true" frameborder="0"></iframe>
-			</div>
-			<?php } ?>
-		</section>
 
 		<?php
 		$yazarlar=explode(",",$Rs['yazarlar']);

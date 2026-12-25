@@ -3710,8 +3710,8 @@ body.nc-tema .icerikDis.kategoriler > .kitaplarımız{ margin-top: 34px; }
 	.nc-ust__cizim--cadir{ height: 200px; object-fit: cover; }
 }
 
-/* Kitap detayı: kartın arkasında, Kitaplar sayfasıyla aynı tepe manzarası */
-.nc-urun__manzara{ position: absolute; top: 0; left: 0; right: 0; height: 330px; z-index: 0; pointer-events: none; }
+/* Kitap detayı: kapağın ve başlığın arkasında, Kitaplar sayfasıyla aynı tepe manzarası */
+.nc-urun__manzara{ position: absolute; top: 0; left: 0; right: 0; height: 428px; z-index: 0; pointer-events: none; }
 body.nc-tema .nc-urun__yol{ width: fit-content; max-width: 100%; box-sizing: border-box; padding: 8px 18px; border-radius: 999px; background: rgba(255, 255, 255, .92); }
 @media (max-width: 900px){
 	.nc-urun__manzara{ height: 260px; }
@@ -3885,43 +3885,63 @@ body.nc-tema .icerikDis.kategoriler .filtreler li a{ color: var(--nc-metin) !imp
 }
 
 /* =========================================================
-   KİTAP KARTLARI: tek parça kart. Üst şeritte rozetler,
-   altında rafta duran kapak, en altta ad ve fiyat.
+   KİTAP KARTLARI: kutu yok. Kapak yumuşak bir boya lekesinin
+   üstünde durur; altında rozet, ad ve fiyat.
    ========================================================= */
 .nc-kitap,
 body.nc-tema .row.yazar-kitap,
-body.nc-tema .kitaplarımız .kitaplar-grid .row.yazar-kitap{
-	position: relative;
-	padding: 0;
-	border: 0;
-	border-radius: 16px;
-	background: #fff;
-	box-shadow: 0 1px 2px rgba(67, 41, 90, .08), 0 6px 18px rgba(67, 41, 90, .07);
-	overflow: hidden;
-	transition: transform .25s ease, box-shadow .25s ease;
-}
-.nc-kitap{ rotate: 0deg; }
-.nc-kitap:before{ content: none; }
+body.nc-tema .kitaplarımız .kitaplar-grid .row.yazar-kitap,
 .nc-kitap:hover,
 body.nc-tema .row.yazar-kitap:hover,
 body.nc-tema .kitaplarımız .kitaplar-grid .row.yazar-kitap:hover{
-	transform: translateY(-4px);
-	box-shadow: 0 2px 4px rgba(67, 41, 90, .08), 0 14px 28px rgba(67, 41, 90, .13);
+	position: relative;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	overflow: visible;
+	transform: none;
 }
+.nc-kitap{ display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); rotate: 0deg; }
+.nc-kitap:before{ content: none; }
 body.nc-tema .row.yazar-kitap > .col{ padding: 0; margin: 0; }
 .nc-kitap__kapak,
 body.nc-tema .row.yazar-kitap .yazar-kitap-resim{
 	position: relative;
+	isolation: isolate;
 	display: flex;
 	align-items: flex-end;
 	justify-content: center;
-	aspect-ratio: 1 / 1.16;
+	aspect-ratio: 1 / 1.24;
+	min-height: 0;
 	margin: 0;
-	padding: 48px 22px 6px;
+	padding: 6px 12px 44px;
 	border-radius: 0;
-	background: #fff;
-	overflow: hidden;
+	background: none;
+	overflow: visible;
 }
+.nc-kitap__kapak{ grid-area: 1 / 1; }
+/* Kapağın arkasındaki boya lekesi */
+.nc-kitap__kapak:before,
+body.nc-tema .row.yazar-kitap .yazar-kitap-resim:before{
+	content: '';
+	position: absolute;
+	z-index: -1;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 58%;
+	background: var(--nc-leke, #d5e2cd);
+	border-radius: 58% 42% 46% 54% / 62% 56% 44% 38%;
+	transition: transform .3s ease;
+}
+li:nth-child(3n+2) > .nc-kitap .nc-kitap__kapak:before,
+body.nc-tema .row.yazar-kitap:nth-child(3n+2) .yazar-kitap-resim:before{ background: var(--nc-leke, #eee1cf); border-radius: 44% 56% 55% 45% / 56% 64% 36% 44%; }
+li:nth-child(3n) > .nc-kitap .nc-kitap__kapak:before,
+body.nc-tema .row.yazar-kitap:nth-child(3n) .yazar-kitap-resim:before{ background: var(--nc-leke, #d3e2e2); border-radius: 52% 48% 40% 60% / 66% 52% 48% 34%; }
+.nc-kitap:hover .nc-kitap__kapak:before,
+body.nc-tema .row.yazar-kitap:hover .yazar-kitap-resim:before{ transform: scale(1.04); }
 body.nc-tema .row.yazar-kitap .kitap-kapak-sarmal,
 body.nc-tema .row.yazar-kitap .yazar-kitap-gorsel-link{
 	position: static;
@@ -3938,23 +3958,23 @@ body.nc-tema .row.yazar-kitap .yazar-kitap-resim img{
 	max-width: 100%;
 	max-height: 100%;
 	margin: 0;
-	border-radius: 5px;
-	box-shadow: 0 1px 3px rgba(67, 41, 90, .2), 0 4px 10px rgba(67, 41, 90, .12);
+	border-radius: 8px;
+	box-shadow: 0 6px 16px rgba(67, 41, 90, .18);
 }
 .nc-kitap:hover .nc-kitap__kapak img,
-body.nc-tema .row.yazar-kitap:hover .yazar-kitap-resim img{ translate: none; }
+body.nc-tema .row.yazar-kitap:hover .yazar-kitap-resim img{ translate: 0 -5px; }
 .nc-kitap__govde,
-body.nc-tema .row.yazar-kitap .yazar-kitap-aciklama{ min-height: 70px; padding: 12px 14px 14px; box-sizing: border-box; }
-body.nc-tema .kitaplarımız .kitaplar-grid .yazar-kitap-aciklama{ gap: 6px; padding-bottom: 16px; }
+body.nc-tema .row.yazar-kitap .yazar-kitap-aciklama{ align-items: flex-start; min-height: 0; padding: 12px 8px 4px; box-sizing: border-box; }
+body.nc-tema .kitaplarımız .kitaplar-grid .yazar-kitap-aciklama{ align-items: center; gap: 6px; padding-bottom: 10px; }
 body.nc-tema .kitaplarımız .kitaplar-grid .yazar-kitap-aciklama span.kitap-fiyat--indirimli{ flex-direction: row; justify-content: center; align-items: baseline; gap: 8px; color: var(--nc-pembe); }
-/* Rozetler kapağın üstüne binmez, üst şeritte durur */
+/* Rozetler kapağın altında, lekenin üstünde durur */
 .nc-kitap__kapak .nc-rozet,
 .nc-kampanya-rozet{
 	position: absolute;
-	top: 12px;
-	left: 12px;
+	top: auto;
+	left: 50%;
 	right: auto;
-	bottom: auto;
+	bottom: 9px;
 	display: flex;
 	flex-direction: row;
 	align-items: center;
@@ -3969,29 +3989,43 @@ body.nc-tema .kitaplarımız .kitaplar-grid .yazar-kitap-aciklama span.kitap-fiy
 	color: #fff;
 	font-size: 13px;
 	line-height: 1;
+	white-space: nowrap;
 	box-shadow: none;
-	transform: none;
+	transform: translateX(-50%);
 	rotate: 0deg;
 	animation: none !important;
 }
 .nc-kampanya-rozet{ background: var(--nc-pembe); }
 .nc-kampanya-rozet small{ margin: 0; font-size: 11px; letter-spacing: 0; }
 body.nc-tema .nc-kitap .kitap-youtube-ikon,
-body.nc-tema .row.yazar-kitap .kitap-youtube-ikon{ top: 10px; right: 10px; left: auto; bottom: auto; width: 30px; height: 30px; font-size: 15px; box-shadow: none; }
+body.nc-tema .row.yazar-kitap .kitap-youtube-ikon{ top: auto; right: 10%; left: auto; bottom: 7px; width: 30px; height: 30px; font-size: 15px; box-shadow: none; }
+body.nc-tema .nc-kitap .kitap-youtube-ikon{ position: relative; z-index: 3; grid-area: 1 / 1; align-self: end; justify-self: end; }
 @media (max-width: 640px){
 	.nc-kitap__kapak,
-	body.nc-tema .row.yazar-kitap .yazar-kitap-resim{ padding: 44px 14px 6px; }
-	.nc-kitap__kapak .nc-rozet, .nc-kampanya-rozet{ top: 9px; left: 9px; height: 24px; padding: 0 9px; font-size: 12px; }
+	body.nc-tema .row.yazar-kitap .yazar-kitap-resim{ padding: 4px 8px 38px; }
+	.nc-kitap__kapak .nc-rozet, .nc-kampanya-rozet{ bottom: 8px; height: 23px; padding: 0 9px; font-size: 12px; }
 	body.nc-tema .nc-kitap .kitap-youtube-ikon,
-	body.nc-tema .row.yazar-kitap .kitap-youtube-ikon{ top: 7px; right: 7px; }
+	body.nc-tema .row.yazar-kitap .kitap-youtube-ikon{ right: 4%; bottom: 5px; }
 }
 
-/* Kitap detayı: kutu içinde kutu yok */
+/* Kitap detayı: beyaz kutu yok; kapak ve başlık manzaranın içinde, kalanı sayfada */
+body.nc-tema .kitap-detay .nc-urun__ust{ grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: 28px 64px; padding: 14px 0 0; background: none; border-radius: 0; box-shadow: none; }
 body.nc-tema .kitap-detay .nc-urun__kapak{ padding: 0; background: none; border-radius: 0; overflow: visible; }
-body.nc-tema .kitap-detay .nc-urun__kapak img{ border-radius: 6px; box-shadow: 0 2px 6px rgba(67, 41, 90, .16), 0 16px 32px rgba(67, 41, 90, .16); }
+body.nc-tema .kitap-detay .nc-urun__kapak img{ border-radius: 10px; box-shadow: 0 14px 34px rgba(67, 41, 90, .26); }
 body.nc-tema .kitap-detay .nc-urun__rozet{ align-self: flex-start; width: fit-content; background: var(--nc-mor); color: #fff; }
-body.nc-tema .nc-urun__satin-satir{ background: var(--nc-krem) !important; border-color: #ece2d2 !important; }
+body.nc-tema .kitap-detay .nc-urun__baslik{ font-size: clamp(28px, 3vw, 46px); line-height: 1.12; }
+body.nc-tema .nc-urun__kisiler{ color: var(--nc-metin); }
+body.nc-tema .nc-urun__satin-satir{ max-width: 500px; padding: 20px 24px; border-radius: 22px; background: var(--nc-krem) !important; border: 0; box-shadow: 0 8px 24px rgba(67, 41, 90, .1); }
 body.nc-tema .kitap-detay .nc-urun__satin-satir .nc-urun__satin{ background: none; }
+body.nc-tema .nc-urun__satin-satir .nc-urun__video--yan-kart{ border-left: 0; }
+body.nc-tema .nc-urun__hakkinda{ margin: 26px 0 0; padding: 0; background: none; border-radius: 0; box-shadow: none; }
+@media (min-width: 901px){
+	body.nc-tema .kitap-detay .nc-urun__ozellikler .kitapBilgiler{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
+}
+@media (max-width: 900px){
+	body.nc-tema .kitap-detay .nc-urun__ust{ grid-template-columns: minmax(0, 1fr); padding: 6px 0 0; }
+	body.nc-tema .nc-urun__satin-satir{ max-width: none; padding: 16px; }
+}
 
 /* Kitaplar: başlık üst bantta olduğu için liste başlığı tekrar edilmez */
 body.nc-tema .kitaplarımız .kitaplar-liste-baslik{ display: none; }
