@@ -26,7 +26,7 @@ $sayfaYolu=$id;
 ?>
 <!--<li><i class="far fa-check-square"></i>Degerler1</li>-->
 <div class="icerikDis kategoriler">
-<?php ncCizimler(array(array('sandik.jpg', 'sol', '4%'), array('carpisan.jpg', 'sag', '11%'), array('dev.jpg', 'sol', '36%'), array('kar.jpg', 'sag', '40%'), array('sincap.jpg', 'sol', '74%'), array('kopuk.png', 'sag', '74%'))); ?>
+<?php ncCizimler(array(array('sandik.jpg', 'sol', '4%'), array('kar.jpg', 'sag', '45%'))); ?>
 <?php
 if (!empty($RsMarkaListe['marka']) && $RsMarkaListe['indirim'] > 0){ echo '
 	<div class="indirimBaslik">

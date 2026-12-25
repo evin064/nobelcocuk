@@ -2,7 +2,7 @@
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
 <div class="kurumsal">
-<?php ncCizimler(array(array('sehir.jpg', 'sol', '50px'), array('harita.jpg', 'sag', '150px'))); ?>
+<?php ncCizimler(array(array('harita.jpg', 'sag', '90px'))); ?>
 	<div class="container">
 		<div class="row">
 			<div class="col">

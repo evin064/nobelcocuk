@@ -3685,7 +3685,7 @@ body.nc-tema .nc-urun__benzer-liste .row.yazar-kitap{ width: auto; margin: 0; fl
 .nc-bolum.nc-yol, .nc-bolum.nc-bant.nc-yol{ padding-bottom: 260px; overflow: visible; }
 @media (max-width: 1500px){
 	.nc-yuruyus{ --olcek: .82; }
-	.nc-bolum.nc-yol, .nc-bolum.nc-bant.nc-yol{ padding-bottom: 225px; }
+	.nc-bolum.nc-yol, .nc-bolum.nc-bant.nc-yol{ padding-bottom: 275px; }
 }
 @media (max-width: 900px){
 	.nc-yuruyus{ --olcek: .62; display: flex; justify-content: space-evenly; align-items: flex-end; }
@@ -3699,9 +3699,6 @@ body.nc-tema .nc-urun__benzer-liste .row.yazar-kitap{ width: auto; margin: 0; fl
 }
 
 .nc-bolum.nc-bant.nc-vitrin{ overflow: visible; }
-@media (min-width: 901px){
-	.nc-bolum.nc-bant.nc-yol{ padding-bottom: 240px; }
-}
 
 /* Gökkuşağı sayfanın sağ kenarından gelir */
 .nc-tek-boynuz{ position: absolute; top: 0; right: 0; width: min(24vw, 416px); height: auto; pointer-events: none; }
@@ -3710,10 +3707,10 @@ body.nc-tema .nc-urun__benzer-liste .row.yazar-kitap{ width: auto; margin: 0; fl
 }
 
 /* Alt tepelerin arkasından bakan mahalle */
-.nc-footer__tepeler{ margin-top: 170px; }
+.nc-footer__tepeler--mahalle{ margin-top: 170px; }
 .nc-footer__mahalle{ position: absolute; right: 0; bottom: 40px; height: 250px; width: auto; }
 @media (max-width: 900px){
-	.nc-footer__tepeler{ margin-top: 110px; }
+	.nc-footer__tepeler--mahalle{ margin-top: 110px; }
 	.nc-footer__mahalle{ height: 180px; }
 }
 

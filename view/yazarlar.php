@@ -3,7 +3,7 @@
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
 <div class="icerikDis kategoriler">
-<?php ncCizimler(array(array('bahce.jpg', 'sol', '50px'), array('ressam.jpg', 'sag', '90px'))); ?>
+<?php ncCizimler(array(array('ressam.jpg', 'sag', '90px'))); ?>
 <?php
 
 	_dbSorgu($DBToplam,"select * from yazarlar where durum='1' order by isim");

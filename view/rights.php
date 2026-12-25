@@ -28,7 +28,7 @@ if ($sayfaNo > $toplamSayfa) $sayfaNo = $toplamSayfa;
 _dbSorgu($DB, "select id, seoUrl, baslik, rights_baslik, video from urunler where ".$kosul." order by coalesce(nullif(rights_baslik, ''), baslik) LIMIT ".(($sayfaNo - 1) * $sayfaBoyu).",".$sayfaBoyu);
 ?>
 <div class="nc-sayfa nc-rights-sayfa">
-	<?php ncCizimler(array(array('sehir.jpg', 'sol', '9%'), array('harita.jpg', 'sag', '27%'), array('selam.jpg', 'sol', '56%'), array('dans.png', 'sag', '66%'))); ?>
+	<?php ncCizimler(array(array('harita.jpg', 'sag', '9%'), array('selam.jpg', 'sol', '52%'))); ?>
 
 	<section class="nc-bolum nc-rights__ust">
 		<div class="nc-kap">
