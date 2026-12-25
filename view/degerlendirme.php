@@ -1,6 +1,7 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst('Değerlendirme', '', 'at.png', 'kum'); ?>
 <div class="kurumsal">
 	<div class="container">
 		<div class="row">

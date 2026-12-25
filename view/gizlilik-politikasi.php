@@ -1,6 +1,7 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst('Gizlilik Politikası', '', 'ev.png', 'yesil', 'kesik'); ?>
 <div class="kurumsal">
 	<div class="container">
 		<div class="row">

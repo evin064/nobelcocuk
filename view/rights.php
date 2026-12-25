@@ -28,19 +28,10 @@ if ($sayfaNo > $toplamSayfa) $sayfaNo = $toplamSayfa;
 _dbSorgu($DB, "select id, seoUrl, baslik, rights_baslik, video from urunler where ".$kosul." order by coalesce(nullif(rights_baslik, ''), baslik) LIMIT ".(($sayfaNo - 1) * $sayfaBoyu).",".$sayfaBoyu);
 ?>
 <div class="nc-sayfa nc-rights-sayfa">
-	<div class="nc-arkaplan" aria-hidden="true">
-		<img class="nc-arkaplan__resim nc-arkaplan__resim--sol-ust" src="<?=$url;?>templates/images/tema/cocuk-kedi.jpg" alt="">
-		<img class="nc-arkaplan__resim nc-arkaplan__resim--sag-ust" src="<?=$url;?>templates/images/tema/kiz-fil.jpg" alt="">
-		<img class="nc-arkaplan__resim nc-arkaplan__resim--sol-alt" src="<?=$url;?>templates/images/tema/sato.jpg" alt="" loading="lazy">
-		<img class="nc-arkaplan__resim nc-arkaplan__resim--sag-alt" src="<?=$url;?>templates/images/tema/zurafa.jpg" alt="" loading="lazy">
-	</div>
+	<?php ncUst('Rights', 'If you are a publishing company interested in licensing translation rights for any of our products, please feel free to contact our rights department.', 'harita.png', 'kum'); ?>
 
 	<section class="nc-bolum nc-rights__ust">
 		<div class="nc-kap">
-			<div class="nc-baslik nc-baslik--orta">
-				<h1><span class="nc-yaprak" aria-hidden="true"></span><span class="nc-renkli">Rights</span><span class="nc-yaprak nc-yaprak--ters" aria-hidden="true"></span></h1>
-				<p>If you are a publishing company interested in licensing translation rights for any of our products, please feel free to contact our rights department.</p>
-			</div>
 
 			<div class="nc-rights__kartlar">
 				<a class="nc-rights__kart nc-rights__kart--mor" href="mailto:nobelkids@nobelyayin.com">

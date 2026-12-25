@@ -27,6 +27,15 @@ $sayfaYolu=$id;
 <!--<li><i class="far fa-check-square"></i>Degerler1</li>-->
 <div class="icerikDis kategoriler">
 <?php
+// Başlık bandı: seçili yaş grubu varsa onun adı, yoksa "Kitaplar"
+$ncBaslik = _t('menu_books');
+if((int)$id > 1){
+	_dbSorgu($DBBaslik,"select kategori from kategoriler where id='".(int)$id."' limit 1");
+	if($RsBaslik=mysqli_fetch_assoc($DBBaslik)) $ncBaslik=$RsBaslik['kategori'];
+}
+ncUst($ncBaslik, _t('home_categories_sub'), 'arkadas.png', 'yesil');
+?>
+<?php
 if (!empty($RsMarkaListe['marka']) && $RsMarkaListe['indirim'] > 0){ echo '
 	<div class="indirimBaslik">
 	Tüm "'.$RsMarkaListe['marka'].'" markalı ürünlerde <font>%'.$RsMarkaListe['indirim'].' indirim</font></div>';

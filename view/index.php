@@ -50,36 +50,23 @@ function ncKitapKarti($Rs, $sira){
 }
 
 function ncKategoriSimgesi($ad, $sira){
-	if (preg_match('/(\d+)\s*\+/u', $ad, $m)) {
+	// Kitaplardaki karakterler: templates/images/tema/cizim/
+	if (preg_match('/(\d+)\s*(\+|-)/u', $ad, $m)) {
 		$yas = (int)$m[1];
-		if ($yas >= 8) return 'kat-tavsan.png';
-		if ($yas >= 5) return 'kat-panda.png';
-		if ($yas == 4) return 'kat-tilki.png';
-		return 'kat-fil.png';
+		if ($yas >= 8) return 'kedi.png';
+		if ($yas >= 5) return 'dans.png';
+		if ($yas == 4) return 'at.png';
+		if ($yas == 3) return 'kopuk.png';
+		return 'zurafa.png';
 	}
-	$eslesmeler = array(
-		'/masal/iu' => 'yildiz',
-		'/(bilim|doğa|doga)/iu' => 'agac',
-		'/macera/iu' => 'roket',
-		'/(duygu|değer|deger)/iu' => 'kalp',
-		'/(eğitic|egitic|etkinlik|okul)/iu' => 'canta',
-		'/(hikaye|öykü|oyku)/iu' => 'aslan',
-	);
-	foreach ($eslesmeler as $desen => $simge) {
-		if (preg_match($desen, $ad))
-			return $simge.'.jpg';
-	}
-	$yedek = array('aslan', 'agac', 'yildiz', 'roket', 'kalp', 'canta');
-	return $yedek[$sira % count($yedek)].'.jpg';
+	if (preg_match('/gen(ç|c)/iu', $ad)) return 'yuruyen.png';
+	$yedek = array('inek.png', 'tek-boynuz.png', 'demlik.png', 'top.png', 'araba.png', 'ruzgar.png');
+	return $yedek[$sira % count($yedek)];
 }
 
 $ucakSvg = '<svg viewBox="0 0 120 60" aria-hidden="true"><path d="M2 50c20-4 40-22 70-18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5" fill="none"/><path d="M78 30l38-18-14 34-9-11-15-5z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M93 35l23-23" stroke="currentColor" stroke-width="2"/></svg>';
 
 $bulutSvg = '<svg viewBox="0 0 200 100"><g fill="#fff"><circle cx="62" cy="60" r="30"/><circle cx="102" cy="44" r="38"/><circle cx="146" cy="62" r="27"/><rect x="34" y="58" width="140" height="32" rx="16"/></g></svg>';
-$yildizSvg = '<svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5 10.5 12 12-7 1.5-11 5.5-12 12-1-6.5-5-10.5-12-12 7-1.5 11-5.5 12-12z" fill="currentColor"/></svg>';
-$balonResim = '<img src="'.ncE($url.'templates/images/tema/balon.png').'" alt="" loading="lazy">';
-$kelebekResim = '<img src="'.ncE($url.'templates/images/tema/kelebek.png').'" alt="" loading="lazy">';
-$kagitUcakSvg = '<svg viewBox="0 0 64 40"><path d="M2 21L62 3 42 37 31 25z" fill="#fff" stroke="#6b3fa0" stroke-width="2" stroke-linejoin="round"/><path d="M31 25L62 3" stroke="#6b3fa0" stroke-width="2"/><path d="M31 25l3 10 8 2" fill="#e8dcf6" stroke="#6b3fa0" stroke-width="2" stroke-linejoin="round"/></svg>';
 ?>
 
 <?php
@@ -115,19 +102,6 @@ if (mysqli_num_rows($DbGorsel) > 0) {
 <?php } ?>
 
 <div class="nc-sayfa">
-<div class="nc-arkaplan" aria-hidden="true">
-	<img class="nc-arkaplan__resim nc-arkaplan__resim--sol-ust" src="<?=$url;?>templates/images/tema/cocuk-kedi.jpg" alt="">
-	<img class="nc-arkaplan__resim nc-arkaplan__resim--sag-ust" src="<?=$url;?>templates/images/tema/kiz-fil.jpg" alt="">
-	<img class="nc-arkaplan__resim nc-arkaplan__resim--sol-alt" src="<?=$url;?>templates/images/tema/sato.jpg" alt="" loading="lazy">
-	<img class="nc-arkaplan__resim nc-arkaplan__resim--sag-alt" src="<?=$url;?>templates/images/tema/zurafa.jpg" alt="" loading="lazy">
-</div>
-<div class="nc-sihir" aria-hidden="true">
-	<?php for ($b = 1; $b <= 6; $b++) { ?><span class="nc-sihir__bulut nc-sihir__bulut--<?php echo $b; ?>"><?php echo $bulutSvg; ?></span><?php } ?>
-	<?php for ($y = 1; $y <= 16; $y++) { ?><span class="nc-sihir__yildiz nc-sihir__yildiz--<?php echo $y; ?>"><?php echo $yildizSvg; ?></span><?php } ?>
-	<?php for ($b = 1; $b <= 3; $b++) { ?><span class="nc-sihir__balon nc-sihir__balon--<?php echo $b; ?>"><?php echo $balonResim; ?></span><?php } ?>
-	<?php for ($k = 1; $k <= 2; $k++) { ?><span class="nc-sihir__kelebek nc-sihir__kelebek--<?php echo $k; ?>"><span><?php echo $kelebekResim; ?></span></span><?php } ?>
-	<span class="nc-sihir__ucus"><span class="nc-sihir__ucak"><?php echo $kagitUcakSvg; ?></span></span>
-</div>
 
 <?php
 // KATEGORİLER
@@ -146,7 +120,8 @@ usort($kategoriListesi, function ($a, $b) {
 });
 if (count($kategoriListesi) > 0) {
 ?>
-<section class="nc-bolum nc-kategoriler">
+<?php $ncMahalle = true; // alt tepelerin arkasındaki mahalle (include/alt.php) ?>
+<section class="nc-bolum nc-kategoriler nc-yol">
 	<div class="nc-kap">
 		<div class="nc-baslik nc-baslik--orta">
 			<h2><span class="nc-yaprak" aria-hidden="true"></span><span class="nc-renkli"><?php echo _t('home_categories'); ?></span><span class="nc-yaprak nc-yaprak--ters" aria-hidden="true"></span></h2>
@@ -156,7 +131,7 @@ if (count($kategoriListesi) > 0) {
 			<?php foreach ($kategoriListesi as $k => $RsKat) { ?>
 			<li>
 				<a href="<?php echo ncE($url.$RsKat['seoUrl'].'/'); ?>" class="nc-kategori nc-kategori--<?php echo $k % 8; ?>" style="--k:<?php echo $k; ?>">
-					<span class="nc-kategori__simge" aria-hidden="true"><img src="<?=$url;?>templates/images/tema/kategori/<?php echo ncKategoriSimgesi($RsKat['kategori'], $k); ?>" alt="" width="120" height="120" loading="lazy"></span>
+					<span class="nc-kategori__simge" aria-hidden="true"><img src="<?=$url;?>templates/images/tema/cizim/<?php echo ncKategoriSimgesi($RsKat['kategori'], $k); ?>" alt="" loading="lazy"></span>
 					<span class="nc-kategori__ad"><?php echo ncE($RsKat['kategori']); ?></span>
 				</a>
 			</li>
@@ -171,7 +146,8 @@ if (count($kategoriListesi) > 0) {
 _dbSorgu($Db, ncKitapSorgusu("yeni='1'", 20));
 if (mysqli_num_rows($Db) > 0) {
 ?>
-<section class="nc-bolum nc-vitrin">
+<section class="nc-bolum nc-bant nc-vitrin">
+	<?php ncYuruyus(array(array('ev.png', 'calc(100% - var(--h) * 1.042 * var(--olcek))', 320, 26, 0))); ?>
 	<div class="nc-kap nc-vitrin__ic">
 		<div class="nc-vitrin__giris">
 			<span class="nc-etiket"><?php echo _t('home_new_releases'); ?></span>
@@ -179,6 +155,7 @@ if (mysqli_num_rows($Db) > 0) {
 			<h2 class="nc-renkli"><?php echo _t('home_new_title'); ?></h2>
 			<p><?php echo _t('home_new_text'); ?></p>
 			<a class="nc-dugme nc-dugme--cerceve" href="<?=$url;?>kitaplar/"><?php echo _t('home_all_books'); ?> <i class="fas fa-arrow-right"></i></a>
+			<img class="nc-vitrin__cizim" src="<?=$url;?>templates/images/tema/cizim/top.png" alt="" width="385" height="270" loading="lazy">
 		</div>
 		<div class="nc-vitrin__kaydirici" uk-slider="finite: true">
 			<div class="uk-slider-container">
@@ -229,12 +206,13 @@ if (mysqli_num_rows($Db) > 0) {
 _dbSorgu($Db, ncKitapSorgusu("yakinda='1'", 20));
 if (mysqli_num_rows($Db) > 0) {
 ?>
-<section class="nc-bolum nc-vitrin nc-vitrin--ters">
+<section class="nc-bolum nc-bant nc-vitrin nc-vitrin--ters">
 	<div class="nc-kap nc-vitrin__ic">
 		<div class="nc-vitrin__giris">
 			<span class="nc-etiket nc-etiket--turuncu"><?php echo _t('home_coming_soon'); ?></span>
 			<h2 class="nc-renkli"><?php echo _t('home_coming_title'); ?></h2>
 			<p><?php echo _t('home_coming_text'); ?></p>
+			<img class="nc-vitrin__cizim nc-vitrin__cizim--genis" src="<?=$url;?>templates/images/tema/cizim/ruzgar.png" alt="" width="737" height="509" loading="lazy">
 		</div>
 		<div class="nc-vitrin__kaydirici" uk-slider="finite: true">
 			<div class="uk-slider-container">
@@ -264,7 +242,7 @@ if ($RsV) {
 		$youtubeGorsel = $url.'images/video/'.$RsV['gorsel'];
 	}
 ?>
-<section class="nc-bolum nc-video">
+<section class="nc-bolum nc-bant nc-video">
 	<div class="nc-kap nc-video__ic">
 		<a class="nc-video__gorsel" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer" style="background-image:url('<?php echo ncE($youtubeGorsel); ?>');">
 			<span class="nc-video__oynat" aria-hidden="true"><i class="fas fa-play"></i></span>
@@ -289,6 +267,7 @@ _dbSorgu2($DB, "select * from blog_yazilar where durum='1' order by id desc LIMI
 if (mysqli_num_rows($DB) > 0) {
 ?>
 <section class="nc-bolum nc-blog">
+	<img class="nc-tek-boynuz" src="<?=$url;?>templates/images/tema/cizim/tek-boynuz.png" alt="" aria-hidden="true" loading="lazy">
 	<div class="nc-kap">
 		<div class="nc-baslik nc-baslik--orta">
 			<h2><span class="nc-yaprak" aria-hidden="true"></span><span class="nc-renkli"><?php echo _t('home_blog_title'); ?></span><span class="nc-yaprak nc-yaprak--ters" aria-hidden="true"></span></h2>

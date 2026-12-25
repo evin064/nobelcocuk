@@ -11,6 +11,7 @@ if(mysqli_num_rows($DB)==0){
 ?>
 <div class="icerikDis kategoriler">
 
+
 <div class="kitaplarımız" id="yazar">
         <div class="container">
         	<div class="row">

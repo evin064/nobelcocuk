@@ -1,6 +1,7 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst('Kurumsal', 'Kitaplarımızın arkasındaki ekip', 'ev.png', 'kum', 'kesik'); ?>
 <div class="kurumsal">
 	<div class="container">
 		<div class="row">

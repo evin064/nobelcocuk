@@ -156,15 +156,7 @@ $resimSayisi=mysqli_num_rows($DbResim);
 
 </div>
 <div class="kitap-detay nc-urun">
-	<div class="nc-urun__susler" aria-hidden="true">
-		<img class="nc-sus nc-sus--balon-sol" src="<?=$url;?>templates/images/tema/balon.png" alt="">
-		<img class="nc-sus nc-sus--cocuk" src="<?=$url;?>templates/images/tema/cocuk-kedi.png" alt="">
-		<img class="nc-sus nc-sus--fil-gozluk" src="<?=$url;?>templates/images/tema/kategori/kat-fil.png" alt="">
-		<img class="nc-sus nc-sus--kelebek-sag" src="<?=$url;?>templates/images/tema/kelebek.png" alt="">
-		<img class="nc-sus nc-sus--kiz" src="<?=$url;?>templates/images/tema/kiz-fil.png" alt="">
-		<img class="nc-sus nc-sus--tavsan" src="<?=$url;?>templates/images/tema/kategori/kat-tavsan.png" alt="">
-	</div>
-
+	<div class="nc-urun__manzara" aria-hidden="true"></div>
 	<div class="nc-urun__kap">
 		<nav class="nc-urun__yol" aria-label="breadcrumb">
 			<a href="<?=$url;?>"><i class="fas fa-home" aria-hidden="true"></i> <?php echo _t('menu_home'); ?></a>

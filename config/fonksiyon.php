@@ -213,6 +213,28 @@ function ucretsizKargoLimit($Deger){
 	else
 		return $kargoUcreti;
 }
+// Kitaplardan çizimler: templates/images/tema/cizim/ (.png dosyalarının zemini silinmiştir)
+
+// Sayfa başlığı bandı: solda başlık, sağda kitaplardan bir çizim.
+// $renk: yesil | kum | deniz | gece   $durus: tam (ayakları görünen) | kesik (alttan bandın dalgası keser)
+function ncUst($baslik, $alt, $cizim, $renk = 'yesil', $durus = 'tam'){
+	global $url;
+	$ad = substr($cizim, 0, strrpos($cizim, '.'));
+	echo '<section class="nc-ust nc-ust--'.$renk.'"><div class="nc-ust__ic"><div class="nc-ust__yazi"><h1>'.htmlspecialchars($baslik, ENT_QUOTES, 'UTF-8').'</h1>';
+	if ($alt !== '') echo '<p>'.htmlspecialchars($alt, ENT_QUOTES, 'UTF-8').'</p>';
+	echo '</div><img class="nc-ust__cizim nc-ust__cizim--'.$durus.' nc-ust__cizim--'.$ad.'" src="'.$url.'templates/images/tema/cizim/'.$cizim.'" alt="" aria-hidden="true"></div></section>';
+}
+
+// Renkli bandın üst dalgasında duran karakterler.
+// Her öğe: array(dosya, soldan uzaklık, yükseklik px, dalgaya göre aşağı kayma px, mobilde göster)
+function ncYuruyus($figurler){
+	global $url;
+	echo '<div class="nc-yuruyus" aria-hidden="true">';
+	foreach($figurler as $f)
+		echo '<img'.(empty($f[4]) ? ' class="nc-genis"' : '').' style="--x:'.$f[1].';--h:'.$f[2].'px;--d:'.$f[3].'px" src="'.$url.'templates/images/tema/cizim/'.$f[0].'" alt="" loading="lazy">';
+	echo '</div>';
+}
+
 function DBHata($Deger){
 	if(!empty($Deger)){
 		global $Baglan;

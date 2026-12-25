@@ -1,6 +1,7 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst(_t('menu_illustration_contest'), '', 'kopuk.png', 'kum'); ?>
 <div class="kurumsal">
 	<div class="container">
 		<div class="row">

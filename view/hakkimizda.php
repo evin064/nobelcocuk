@@ -1,6 +1,7 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst(_t('menu_about'), 'Nobel Çocuk Yayınları', 'mahalle.png', 'yesil', 'kesik'); ?>
 <div class="kurumsal">
 	<div class="container">
 		<div class="row">
