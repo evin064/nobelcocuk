@@ -42,18 +42,17 @@ if(mysqli_num_rows($DB)==0){
                                     _dbSorgu($DBGorsel,"select * from urun_resimler where urun='$urunId'");
                                         $RsGorsel=mysqli_fetch_assoc($DBGorsel);
                                     ?>
-                                        <div class="row yazar-kitap" style="height:245px;">
+                                        <div class="row yazar-kitap">
                                                         <div class="col">
-                                                            <div class="yazar-kitap-resim">
-                                                                <?php $kapakResim = htmlspecialchars(urunResim($Rs['seoUrl'],$Rs['id'],true,'default'), ENT_QUOTES, 'UTF-8'); ?>
+                                                            <?php $kapakResim = htmlspecialchars(urunResim($Rs['seoUrl'],$Rs['id'],true,'default'), ENT_QUOTES, 'UTF-8'); ?>
+                                                            <div class="yazar-kitap-resim" style="--kapak:url('<?php echo $kapakResim; ?>')">
                                                                 <?php echo kitapYoutubeIkon($Rs['video']); ?>
                                                                 <a class="nc-kapak-link" href="<?php echo $url;?><?php echo $Rs['seoUrl'].'_'.$Rs['id'];?>.html">
                                                                 <img src="<?php echo $kapakResim; ?>">
                                                                 </a>
                                                             </div>
                                                             <div class="yazar-kitap-aciklama">
-                                                          <!--      <b><a href="<?php echo $url;?><?php echo $Rs['seoUrl'].'_'.$Rs['id'];?>.html"><?php echo $Rs['baslik'];?></a></b>
-                                                                <span><?php echo number_format($Rs['satisFiyati'],2,',','0');?>₺</span>-->
+                                                          <b><a href="<?php echo $url.$Rs['seoUrl'].'_'.$Rs['id'];?>.html"><?php echo htmlspecialchars(urunBaslik($Rs), ENT_QUOTES, 'UTF-8'); ?></a></b>
                                                             </div>
                                                         </div>
                                     </div>

@@ -33,16 +33,15 @@ function ncKitapKarti($Rs, $sira){
 	$link = $url.$Rs['seoUrl'].'_'.$Rs['id'].'.html';
 	$baslik = urunBaslik($Rs);
 	$yas = ncYasRozeti($Rs['kategoriAdi']);
-	$renkler = array('yesil', 'turuncu', 'mor', 'pembe', 'mavi');
 	$resim = urunResim($Rs['seoUrl'], $Rs['id'], true);
 	?>
 	<div class="nc-kitap">
 		<?php echo kitapYoutubeIkon($Rs['video']); ?>
-		<a class="nc-kitap__kapak" href="<?php echo ncE($link); ?>">
+		<a class="nc-kitap__kapak" href="<?php echo ncE($link); ?>" style="--kapak:url('<?php echo ncE($resim); ?>')">
 			<img src="<?php echo ncE($resim); ?>" alt="<?php echo ncE($baslik); ?>" loading="lazy">
-			<?php if ($yas !== '') { ?><span class="nc-rozet nc-rozet--<?php echo $renkler[$sira % count($renkler)]; ?>"><?php echo ncE($yas); ?></span><?php } ?>
 		</a>
 		<div class="nc-kitap__govde">
+			<span class="nc-kitap__yas"><?php echo $yas !== '' ? ncE($Rs['kategoriAdi']) : '&nbsp;'; ?></span>
 			<a class="nc-kitap__baslik" href="<?php echo ncE($link); ?>"><?php echo ncE($baslik); ?></a>
 		</div>
 	</div>

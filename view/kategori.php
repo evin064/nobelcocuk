@@ -373,19 +373,19 @@ if($RsFiltre['cins']=="checkbox"){
 			?>
 				<div class="row yazar-kitap">
 								<div class="col">
-									<div class="yazar-kitap-resim">
-										<?php $kapakResim = htmlspecialchars(urunResim("",$Rs['id'],true,'default'), ENT_QUOTES, 'UTF-8'); ?>
+									<?php $kapakResim = htmlspecialchars(urunResim("",$Rs['id'],true,'default'), ENT_QUOTES, 'UTF-8'); ?>
+									<div class="yazar-kitap-resim" style="--kapak:url('<?php echo $kapakResim; ?>')">
 										<div class="kitap-kapak-sarmal">
 										<a href="<?php echo $url.$Rs['seoUrl'].'_'.$Rs['id'];?>.html" class="yazar-kitap-gorsel-link" title="<?php echo htmlspecialchars(urunBaslik($Rs), ENT_QUOTES, 'UTF-8'); ?>">
 										<img src="<?php echo $kapakResim; ?>" alt="<?php echo htmlspecialchars(urunBaslik($Rs), ENT_QUOTES, 'UTF-8'); ?>">
 										</a>
 										<?php echo kitapYoutubeIkon($Rs['video']); ?>
 										</div>
-										<?php if ($kampanyaMetni !== '') { ?><span class="nc-kampanya-rozet" aria-hidden="true"><?php echo $kampanyaMetni; ?><small><?php echo _t('campaign_word'); ?></small></span><?php } ?>
+										
 									</div>
 									<div class="yazar-kitap-aciklama">
 										<b><a href="<?php echo $url;?><?php echo $Rs['seoUrl'].'_'.$Rs['id'];?>.html"><?php echo htmlspecialchars(urunBaslik($Rs), ENT_QUOTES, 'UTF-8'); ?></a></b>
-										<?php if($Rs['satisFiyati']>0){ $kartFiyat = kitapFiyatlari($Rs); ?><span class="kitap-fiyat<?php if($kartFiyat['indirimli']) echo ' kitap-fiyat--indirimli'; ?>"><?php if($kartFiyat['indirimli']){ ?><del><?php echo number_format($kartFiyat['liste'],2,',','.');?>₺</del><?php } ?><?php echo number_format($kartFiyat['satis'],2,',','.');?>₺</span><?php } ?>
+										<?php if($Rs['satisFiyati']>0){ $kartFiyat = kitapFiyatlari($Rs); ?><span class="kitap-fiyat<?php if($kartFiyat['indirimli']) echo ' kitap-fiyat--indirimli'; ?>"><?php if($kartFiyat['indirimli']){ ?><del><?php echo number_format($kartFiyat['liste'],2,',','.');?>₺</del><?php } ?><?php echo number_format($kartFiyat['satis'],2,',','.');?>₺<?php if ($kampanyaMetni !== '') { ?><small class="nc-kampanya-rozet"><?php echo $kampanyaMetni; ?></small><?php } ?></span><?php } ?>
 									</div>
 								</div>
 							</div>

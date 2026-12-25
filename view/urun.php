@@ -156,7 +156,6 @@ $resimSayisi=mysqli_num_rows($DbResim);
 
 </div>
 <div class="kitap-detay nc-urun">
-	<div class="nc-ust nc-ust--yesil nc-urun__manzara" aria-hidden="true"></div>
 	<div class="nc-urun__kap">
 		<nav class="nc-urun__yol" aria-label="breadcrumb">
 			<a href="<?=$url;?>"><i class="fas fa-home" aria-hidden="true"></i> <?php echo _t('menu_home'); ?></a>
@@ -334,7 +333,7 @@ $resimSayisi=mysqli_num_rows($DbResim);
 			?>
 				<div class="row yazar-kitap">
 					<div class="col">
-						<div class="yazar-kitap-resim">
+						<div class="yazar-kitap-resim" style="--kapak:url('<?php echo $kapakResim; ?>')">
 							<div class="kitap-kapak-sarmal">
 								<a href="<?php echo $benzerKitapUrl; ?>" class="yazar-kitap-gorsel-link" title="<?php echo $benzerBaslik; ?>">
 									<img src="<?php echo $kapakResim; ?>" alt="<?php echo $benzerBaslik; ?>">
