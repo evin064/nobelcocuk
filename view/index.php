@@ -288,7 +288,6 @@ if (mysqli_num_rows($DB) > 0) {
 				</li>
 				<?php } ?>
 			</ul>
-			<div class="nc-not nc-not--bulut" aria-hidden="true"><?php echo _t('home_note_world'); ?> <i class="far fa-heart"></i></div>
 		</div>
 	</div>
 </section>

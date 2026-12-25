@@ -1498,9 +1498,7 @@ body.nc-tema .icerikDis.kategoriler > .kitaplarımız{ position: relative; z-ind
 .nc-blog{ background: linear-gradient(180deg, var(--nc-krem) 0%, var(--nc-krem-koyu) 100%); }
 .nc-blog__ic{
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) 170px;
-	gap: 24px;
-	align-items: center;
+	grid-template-columns: minmax(0, 1fr);
 }
 .nc-blog-liste{
 	display: grid;
@@ -3739,7 +3737,7 @@ body.nc-tema .nc-urun__yol{ width: fit-content; max-width: 100%; box-sizing: bor
 .nc-bolum.nc-bant.nc-vitrin{ overflow: visible; }
 
 /* Gökkuşağı sayfanın sağ kenarından gelir */
-.nc-tek-boynuz{ position: absolute; top: 0; right: 0; width: min(24vw, 416px); height: auto; pointer-events: none; }
+.nc-tek-boynuz{ position: absolute; top: 0; right: 0; width: min(20vw, 400px); height: auto; pointer-events: none; }
 @media (max-width: 900px){
 	.nc-tek-boynuz{ position: static; display: block; margin: 0 0 10px auto; width: 230px; }
 }
