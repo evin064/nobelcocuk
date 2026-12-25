@@ -215,7 +215,7 @@ function ucretsizKargoLimit($Deger){
 }
 // Kitaplardan çizimler: templates/images/tema/cizim/ (.png dosyalarının zemini silinmiştir)
 
-// Sayfa başlığı bandı: solda başlık, sağda kitaplardan bir çizim.
+// Sayfa başlığı bandı: ortada kitaplardan bir çizim; başlık yazısı ekranda gizli, HTML'de durur.
 // $renk: yesil | kum | gece | gok | duvar | sis   $durus: tam (ayakları görünen) | kesik (alttan bandın dalgası keser)
 function ncUst($baslik, $alt, $cizim, $renk = 'yesil', $durus = 'tam'){
 	global $url;

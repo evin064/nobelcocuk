@@ -3661,9 +3661,9 @@ body.nc-tema .nc-urun__benzer-liste .row.yazar-kitap{ width: auto; margin: 0; fl
 	-webkit-mask: var(--dalga-alt) bottom / 100% 40px no-repeat, linear-gradient(#000, #000) top / 100% calc(100% - 39px) no-repeat;
 	mask: var(--dalga-alt) bottom / 100% 40px no-repeat, linear-gradient(#000, #000) top / 100% calc(100% - 39px) no-repeat;
 }
-.nc-ust--yesil{ --bant: url(../images/tema/cizim/manzara.jpg) center bottom / auto 100% repeat-x #a8c39e; }
-.nc-ust--kum{ --bant: url(../images/tema/cizim/manzara-kum.jpg) center bottom / auto 100% repeat-x #e2d5c6; }
-.nc-ust--gece{ --bant: url(../images/tema/cizim/manzara-gece.jpg) center bottom / auto 100% repeat-x #6268a6; }
+.nc-ust--yesil{ --bant: #9cb99b; }
+.nc-ust--kum{ --bant: #e2d7cc; }
+.nc-ust--gece{ --bant: #6268a6; }
 .nc-ust__ic{
 	position: relative;
 	display: flex;
@@ -4012,7 +4012,7 @@ body.nc-tema .nc-urun__satin-satir{ max-width: 500px; padding: 20px 24px; border
 body.nc-tema .kitap-detay .nc-urun__satin-satir .nc-urun__satin{ background: none; }
 body.nc-tema .nc-urun__satin-satir .nc-urun__video--yan-kart{ border-left: 0; }
 body.nc-tema .nc-urun__hakkinda{ margin: 26px 0 0; padding: 0; background: none; border-radius: 0; box-shadow: none; }
-@media (min-width: 901px){
+@media (min-width: 1200px){
 	body.nc-tema .kitap-detay .nc-urun__ozellikler .kitapBilgiler{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 36px; }
 }
 @media (max-width: 900px){
@@ -4108,4 +4108,40 @@ body.nc-tema .kurumsal > *{ max-width: 100%; box-sizing: border-box; }
 @media (max-width: 760px){
 	.nc-video .nc-video__ic{ grid-template-columns: minmax(0, 1fr); gap: 24px; }
 	.nc-video__cizim{ height: 300px; }
+}
+
+/* =========================================================
+   BAŞLIK BANTLARI: yazı görünmez (ekran okuyucu ve arama
+   motorları için HTML'de durur), çizim düz rengin ortasında.
+   ========================================================= */
+.nc-ust__yazi{ position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nc-ust .nc-ust__ic{ justify-content: center; height: 290px; padding: 0 20px; }
+.nc-ust .nc-ust__cizim{ margin-left: 0; margin-right: 0; }
+.nc-ust--gok .nc-ust__ic{ height: 380px; }
+.nc-ust--sis .nc-ust__ic{ height: 360px; }
+@media (max-width: 900px){
+	.nc-ust .nc-ust__ic{ height: auto; padding-top: 20px; }
+}
+
+/* Kitap detayı fiyat kutusu: içeriği kadar geniş, TL işareti rakamla aynı satırda */
+body.nc-tema .nc-urun__satin-satir{ width: fit-content; max-width: 100%; gap: 0 40px; }
+body.nc-tema .nc-urun__satin-satir--tek{ min-width: 260px; }
+body.nc-tema .kitap-detay .nc-urun__satin{ gap: 8px; }
+body.nc-tema .nc-urun__satin .urunFiyat{ display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+body.nc-tema .nc-urun__satin .nc-urun__liste-fiyat,
+body.nc-tema .nc-urun__satin .ilkFiyat{ order: 2; margin: 0; white-space: nowrap; }
+body.nc-tema .nc-urun__satin .fiyat{ font-size: 36px; white-space: nowrap; }
+body.nc-tema .nc-urun__satin .fiyat label{ font-size: .6em; }
+body.nc-tema .nc-urun__satin .ilkFiyat:after{ font-size: 1em; margin-left: 1px; }
+body.nc-tema .nc-urun__satin .fiyat:after{ font-size: .7em; margin-left: 3px; }
+body.nc-tema .nc-urun__indirim-rozet--fiyat-karti{ font-size: 13px; }
+body.nc-tema .kitap-detay .urunSepeteEkle{ padding: 12px 24px; font-size: 15px; box-shadow: none; }
+@media (max-width: 900px){
+	body.nc-tema .nc-urun__satin-satir{ width: 100%; box-sizing: border-box; }
+	body.nc-tema .kitap-detay .nc-urun__satin{ padding: 0; }
+}
+@media (min-width: 901px){
+	body.nc-tema .nc-urun__satin-satir--cift{ flex-wrap: nowrap; align-items: center; }
+	body.nc-tema .kitap-detay .nc-urun__satin-satir--cift .nc-urun__satin{ flex: none; width: auto; max-width: none; padding-right: 0; }
+	body.nc-tema .kitap-detay .nc-urun__satin-satir--cift .nc-urun__video--yan-kart{ margin-left: 0; padding-left: 0; }
 }
