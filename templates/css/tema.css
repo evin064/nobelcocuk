@@ -3664,6 +3664,7 @@ body.nc-tema .nc-urun__benzer-liste .row.yazar-kitap{ width: auto; margin: 0; fl
 .nc-ust--yesil{ --bant: #9cb99b; }
 .nc-ust--kum{ --bant: #e2d7cc; }
 .nc-ust--gece{ --bant: #6268a6; }
+.nc-ust--manzara{ --bant: url(../images/tema/cizim/manzara.jpg) center bottom / auto 100% repeat-x #a8c39e; }
 .nc-ust__ic{
 	position: relative;
 	display: flex;
@@ -3710,22 +3711,11 @@ body.nc-tema .icerikDis.kategoriler > .kitaplarımız{ margin-top: 34px; }
 	.nc-ust__cizim--cadir{ height: 200px; object-fit: cover; }
 }
 
-/* Kitap detayı: üstte tepe manzarası, sayfa zeminine doğru erir */
-.nc-urun__manzara{
-	position: absolute;
-	top: -30px;
-	left: 0;
-	right: 0;
-	height: 498px;
-	z-index: 0;
-	pointer-events: none;
-	background: url(../images/tema/cizim/manzara.jpg) center top / 2200px 498px repeat-x;
-	-webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent);
-	mask-image: linear-gradient(to bottom, #000 58%, transparent);
-}
+/* Kitap detayı: kartın arkasında, Kitaplar sayfasıyla aynı tepe manzarası */
+.nc-urun__manzara{ position: absolute; top: 0; left: 0; right: 0; height: 330px; z-index: 0; pointer-events: none; }
 body.nc-tema .nc-urun__yol{ width: fit-content; max-width: 100%; box-sizing: border-box; padding: 8px 18px; border-radius: 999px; background: rgba(255, 255, 255, .92); }
 @media (max-width: 900px){
-	.nc-urun__manzara{ height: 340px; background-size: 1500px 340px; }
+	.nc-urun__manzara{ height: 260px; }
 	body.nc-tema .nc-urun__yol{ border-radius: 16px; }
 }
 

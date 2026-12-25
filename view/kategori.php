@@ -33,7 +33,7 @@ if((int)$id > 1){
 	_dbSorgu($DBBaslik,"select kategori from kategoriler where id='".(int)$id."' limit 1");
 	if($RsBaslik=mysqli_fetch_assoc($DBBaslik)) $ncBaslik=$RsBaslik['kategori'];
 }
-ncUst($ncBaslik, _t('home_categories_sub'), 'arkadas.png', 'yesil');
+ncUst($ncBaslik, _t('home_categories_sub'), 'arkadas.png', 'manzara');
 ?>
 <?php
 if (!empty($RsMarkaListe['marka']) && $RsMarkaListe['indirim'] > 0){ echo '
