@@ -2,6 +2,7 @@
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
 <div class="kurumsal">
+<?php ncCizimler(array(array('sehir', 'sol', '70px', -4), array('mahalle', 'sag', '190px', 4))); ?>
 	<div class="container">
 		<div class="row">
 			<div class="col">

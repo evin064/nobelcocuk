@@ -10,6 +10,7 @@ if(mysqli_num_rows($DB)==0){
 }
 ?>
 <div class="icerikDis kategoriler">
+<?php ncCizimler(array(array('mahalle', 'sol', '60px', -3), array('boy', 'sag', '120px', 3))); ?>
 
 <div class="kitaplarımız" id="yazar">
         <div class="container">

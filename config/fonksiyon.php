@@ -213,6 +213,15 @@ function ucretsizKargoLimit($Deger){
 	else
 		return $kargoUcreti;
 }
+// Sayfa kenarlarına kitaplardan çizimler yerleştirir (templates/images/tema/cizim/).
+// Her öğe: array(dosya adı, 'sol' | 'sag', üstten uzaklık, eğim derecesi)
+function ncCizimler($cizimler){
+	global $url;
+	echo '<div class="nc-cizimler" aria-hidden="true">';
+	foreach($cizimler as $c)
+		echo '<span class="nc-cizim nc-cizim--'.$c[1].' nc-cizim--'.$c[0].'" style="--ust:'.$c[2].';--egim:'.$c[3].'deg"><img src="'.$url.'templates/images/tema/cizim/'.$c[0].'.jpg" alt="" loading="lazy"></span>';
+	echo '</div>';
+}
 function DBHata($Deger){
 	if(!empty($Deger)){
 		global $Baglan;

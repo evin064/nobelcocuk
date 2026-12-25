@@ -156,6 +156,7 @@ $resimSayisi=mysqli_num_rows($DbResim);
 
 </div>
 <div class="kitap-detay nc-urun">
+	<?php ncCizimler(array(array('yaprak', 'sol', '9%', -4), array('durbun', 'sag', '16%', 4), array('kopuk', 'sol', '66%', 3), array('hediye', 'sag', '72%', -3))); ?>
 	<div class="nc-urun__kap">
 		<nav class="nc-urun__yol" aria-label="breadcrumb">
 			<a href="<?=$url;?>"><i class="fas fa-home" aria-hidden="true"></i> <?php echo _t('menu_home'); ?></a>

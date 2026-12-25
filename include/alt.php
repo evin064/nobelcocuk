@@ -2,9 +2,9 @@
 	<footer class="nc-footer">
 		<div class="nc-footer__tepeler" aria-hidden="true">
 			<svg viewBox="0 0 1440 140" preserveAspectRatio="none">
-				<path d="M0 72c150-40 300-52 470-28s300 44 470 14 330-56 500-30v112H0z" fill="#c5ec9b"/>
-				<path d="M0 90c120-50 260-70 400-40s260 60 420 20 300-70 420-40 160 40 200 40v70H0z" fill="#8ad35c"/>
-				<path d="M0 110c160-40 300-40 460-10s300 30 460 0 320-40 520 0v40H0z" fill="#4caf47"/>
+				<path d="M0 72c150-40 300-52 470-28s300 44 470 14 330-56 500-30v112H0z" fill="#d3dfc3"/>
+				<path d="M0 90c120-50 260-70 400-40s260 60 420 20 300-70 420-40 160 40 200 40v70H0z" fill="#9db99b"/>
+				<path d="M0 110c160-40 300-40 460-10s300 30 460 0 320-40 520 0v40H0z" fill="#47775f"/>
 			</svg>
 			<div class="nc-tabela nc-tabela--footer"><span><?php echo _t('home_badge'); ?></span></div>
 			<div class="nc-not nc-not--footer"><?php echo _t('home_note_world'); ?></div>
@@ -13,6 +13,7 @@
 			<?php } ?>
 		</div>
 		<div class="nc-footer__govde">
+			<img class="nc-footer__balina" src="<?=$url;?>templates/images/tema/cizim/balina.jpg" alt="" width="462" height="566" loading="lazy">
 			<div class="nc-kap nc-footer__ic">
 				<div class="nc-footer__marka">
 					<a href="<?=$url;?>" class="nc-footer__logo"><img src="<?=$url;?>templates/images/logo-tema.png" alt="<?php echo htmlspecialchars($site, ENT_QUOTES, 'UTF-8'); ?>" width="92" height="100" loading="lazy"></a>

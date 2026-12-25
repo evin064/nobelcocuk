@@ -12,7 +12,6 @@ function ncBlogOzet($html, $uzunluk){
 	return kisalt($metin, $uzunluk);
 }
 
-$bulutSvg = '<svg viewBox="0 0 200 100"><g fill="#fff"><circle cx="62" cy="60" r="30"/><circle cx="102" cy="44" r="38"/><circle cx="146" cy="62" r="27"/><rect x="34" y="58" width="140" height="32" rx="16"/></g></svg>';
 
 // Etiket filtresi (/blog/?etiket=Sanat): yazının anahtar kelimelerinde arar
 $etiketFiltre = isset($_GET['etiket']) ? trim(strip_tags((string)$_GET['etiket'])) : '';
@@ -42,9 +41,7 @@ $vitrinOne = $etiketFiltre === '' ? array_slice($vitrin, 0, 4) : array();
 ?>
 
 <div class="nc-sayfa nc-blog-sayfa">
-	<div class="nc-sihir nc-sihir--blog" aria-hidden="true">
-		<?php for ($b = 1; $b <= 4; $b++) { ?><span class="nc-sihir__bulut nc-sihir__bulut--<?php echo $b; ?>"><?php echo $bulutSvg; ?></span><?php } ?>
-	</div>
+	<?php ncCizimler(array(array('cadir', 'sol', '12%', -4), array('yaprak', 'sag', '20%', 4), array('mahalle', 'sol', '58%', 3), array('durbun', 'sag', '66%', -3))); ?>
 
 	<section class="nc-bolum nc-blog-sayfa__baslik">
 		<div class="nc-kap">
