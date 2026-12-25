@@ -76,10 +76,6 @@ function ncKategoriSimgesi($ad, $sira){
 $ucakSvg = '<svg viewBox="0 0 120 60" aria-hidden="true"><path d="M2 50c20-4 40-22 70-18" stroke="currentColor" stroke-width="1.6" stroke-dasharray="4 5" fill="none"/><path d="M78 30l38-18-14 34-9-11-15-5z" fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M93 35l23-23" stroke="currentColor" stroke-width="2"/></svg>';
 
 $bulutSvg = '<svg viewBox="0 0 200 100"><g fill="#fff"><circle cx="62" cy="60" r="30"/><circle cx="102" cy="44" r="38"/><circle cx="146" cy="62" r="27"/><rect x="34" y="58" width="140" height="32" rx="16"/></g></svg>';
-$yildizSvg = '<svg viewBox="0 0 24 24"><path d="M12 0c1 6.5 5 10.5 12 12-7 1.5-11 5.5-12 12-1-6.5-5-10.5-12-12 7-1.5 11-5.5 12-12z" fill="currentColor"/></svg>';
-$balonResim = '<img src="'.ncE($url.'templates/images/tema/balon.png').'" alt="" loading="lazy">';
-$kelebekResim = '<img src="'.ncE($url.'templates/images/tema/kelebek.png').'" alt="" loading="lazy">';
-$kagitUcakSvg = '<svg viewBox="0 0 64 40"><path d="M2 21L62 3 42 37 31 25z" fill="#fff" stroke="#6b3fa0" stroke-width="2" stroke-linejoin="round"/><path d="M31 25L62 3" stroke="#6b3fa0" stroke-width="2"/><path d="M31 25l3 10 8 2" fill="#e8dcf6" stroke="#6b3fa0" stroke-width="2" stroke-linejoin="round"/></svg>';
 ?>
 
 <?php
@@ -115,18 +111,8 @@ if (mysqli_num_rows($DbGorsel) > 0) {
 <?php } ?>
 
 <div class="nc-sayfa">
-<div class="nc-arkaplan" aria-hidden="true">
-	<img class="nc-arkaplan__resim nc-arkaplan__resim--sol-ust" src="<?=$url;?>templates/images/tema/cocuk-kedi.jpg" alt="">
-	<img class="nc-arkaplan__resim nc-arkaplan__resim--sag-ust" src="<?=$url;?>templates/images/tema/kiz-fil.jpg" alt="">
-	<img class="nc-arkaplan__resim nc-arkaplan__resim--sol-alt" src="<?=$url;?>templates/images/tema/sato.jpg" alt="" loading="lazy">
-	<img class="nc-arkaplan__resim nc-arkaplan__resim--sag-alt" src="<?=$url;?>templates/images/tema/zurafa.jpg" alt="" loading="lazy">
-</div>
 <div class="nc-sihir" aria-hidden="true">
 	<?php for ($b = 1; $b <= 6; $b++) { ?><span class="nc-sihir__bulut nc-sihir__bulut--<?php echo $b; ?>"><?php echo $bulutSvg; ?></span><?php } ?>
-	<?php for ($y = 1; $y <= 16; $y++) { ?><span class="nc-sihir__yildiz nc-sihir__yildiz--<?php echo $y; ?>"><?php echo $yildizSvg; ?></span><?php } ?>
-	<?php for ($b = 1; $b <= 3; $b++) { ?><span class="nc-sihir__balon nc-sihir__balon--<?php echo $b; ?>"><?php echo $balonResim; ?></span><?php } ?>
-	<?php for ($k = 1; $k <= 2; $k++) { ?><span class="nc-sihir__kelebek nc-sihir__kelebek--<?php echo $k; ?>"><span><?php echo $kelebekResim; ?></span></span><?php } ?>
-	<span class="nc-sihir__ucus"><span class="nc-sihir__ucak"><?php echo $kagitUcakSvg; ?></span></span>
 </div>
 
 <?php

@@ -28,12 +28,6 @@ if ($sayfaNo > $toplamSayfa) $sayfaNo = $toplamSayfa;
 _dbSorgu($DB, "select id, seoUrl, baslik, rights_baslik, video from urunler where ".$kosul." order by coalesce(nullif(rights_baslik, ''), baslik) LIMIT ".(($sayfaNo - 1) * $sayfaBoyu).",".$sayfaBoyu);
 ?>
 <div class="nc-sayfa nc-rights-sayfa">
-	<div class="nc-arkaplan" aria-hidden="true">
-		<img class="nc-arkaplan__resim nc-arkaplan__resim--sol-ust" src="<?=$url;?>templates/images/tema/cocuk-kedi.jpg" alt="">
-		<img class="nc-arkaplan__resim nc-arkaplan__resim--sag-ust" src="<?=$url;?>templates/images/tema/kiz-fil.jpg" alt="">
-		<img class="nc-arkaplan__resim nc-arkaplan__resim--sol-alt" src="<?=$url;?>templates/images/tema/sato.jpg" alt="" loading="lazy">
-		<img class="nc-arkaplan__resim nc-arkaplan__resim--sag-alt" src="<?=$url;?>templates/images/tema/zurafa.jpg" alt="" loading="lazy">
-	</div>
 
 	<section class="nc-bolum nc-rights__ust">
 		<div class="nc-kap">
