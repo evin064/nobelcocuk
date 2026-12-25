@@ -25,7 +25,7 @@
 
 
 	// Kaydırdıkça beliren içerik
-	var hedefler = document.querySelectorAll('.nc-anasayfa .nc-baslik, .nc-anasayfa .nc-kategori, .nc-vitrin__giris, .nc-kitap, .nc-video__gorsel, .nc-video__metin, .nc-blog-kart, .nc-ortak');
+	var hedefler = document.querySelectorAll('.nc-anasayfa .nc-baslik, .nc-anasayfa .nc-kategori, .nc-vitrin__giris, .nc-kitap, .nc-oneri__buyuk, .nc-oneri__diger, .nc-hikaye__metin, .nc-hikaye__video, .nc-blog-kart');
 	if (!azHareket && 'IntersectionObserver' in window) {
 		var gozcu = new IntersectionObserver(function (girdiler) {
 			girdiler.forEach(function (g) {

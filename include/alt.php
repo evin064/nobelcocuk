@@ -16,7 +16,18 @@
 			<div class="nc-kap nc-footer__ic">
 				<div class="nc-footer__marka">
 					<a href="<?=$url;?>" class="nc-footer__logo"><img src="<?=$url;?>templates/images/logo-tema.png" alt="<?php echo htmlspecialchars($site, ENT_QUOTES, 'UTF-8'); ?>" width="92" height="100" loading="lazy"></a>
-					<p>&copy; <?php echo date('Y'); ?> <?php echo htmlspecialchars(_t('footer_rights'), ENT_QUOTES, 'UTF-8'); ?></p>
+					<div>
+						<p><?php echo _t('footer_slogan'); ?></p>
+						<?php echo nobelKitapDugme('', false); ?>
+					</div>
+				</div>
+				<div class="nc-footer__sutun">
+					<span class="nc-footer__baslik"><?php echo _t('footer_explore'); ?></span>
+					<ul>
+						<li><a href="<?=$url;?>kitaplar/"><?php echo _t('menu_books'); ?></a></li>
+						<li><a href="<?=$url;?>blog/"><?php echo _t('menu_blog'); ?></a></li>
+						<li><a href="<?=$url;?>rights/"><?php echo _t('menu_rights'); ?></a></li>
+					</ul>
 				</div>
 				<div class="nc-footer__sutun">
 					<span class="nc-footer__baslik"><?php echo _t('footer_corporate'); ?></span>
@@ -24,54 +35,12 @@
 						<li><a href="<?=$url;?>hakkimizda/"><?php echo _t('footer_about'); ?></a></li>
 						<li><a href="<?=$url;?>basvuru/"><?php echo _t('footer_application'); ?></a></li>
 						<li><a href="<?=$url;?>iletisim/"><?php echo _t('footer_contact_link'); ?></a></li>
-						<li><a href="<?=$url;?>gizlilik-politikasi/"><?php echo _t('footer_privacy'); ?></a></li>
 					</ul>
 				</div>
-				<div class="nc-footer__sutun">
-					<span class="nc-footer__baslik"><?php echo _t('footer_categories'); ?></span>
-					<ul>
-						<li><a href="<?=$url;?>kitaplar/"><?php echo _t('menu_books'); ?></a></li>
-						<li><a href="<?=$url;?>blog/"><?php echo _t('menu_blog'); ?></a></li>
-						<li><a href="<?=$url;?>hikaye-yarismasi/"><?php echo _t('menu_story_contest'); ?></a></li>
-						<li><a href="<?=$url;?>illustrasyon-yarismasi/"><?php echo _t('menu_illustration_contest'); ?></a></li>
-						<li><a href="<?=$url;?>rights/"><?php echo _t('menu_rights'); ?></a></li>
-					</ul>
-				</div>
-				<?php
-				// Son blog yazıları
-				_dbSorgu2($DBFooterBlog, "select id, baslik, seoUrl from blog_yazilar where durum='1' order by id desc LIMIT 2");
-				if (mysqli_num_rows($DBFooterBlog) > 0) {
-				?>
-				<div class="nc-footer__sutun nc-footer__blog">
-					<div class="nc-footer__baslik-satir">
-						<span class="nc-footer__baslik"><?php echo _t('footer_blog'); ?></span>
-						<a class="nc-footer__tumu" href="<?=$url;?>blog/"><?php echo _t('footer_see_all'); ?></a>
-					</div>
-					<ul>
-						<?php while ($RsFooterBlog = mysqli_fetch_assoc($DBFooterBlog)) {
-							_dbSorgu2($DBFooterBlogGorsel, "select kod from blog_resim where blogId='".(int)$RsFooterBlog['id']."' LIMIT 1");
-							$RsFooterBlogGorsel = mysqli_fetch_assoc($DBFooterBlogGorsel);
-							$footerBlogGorsel = !empty($RsFooterBlogGorsel['kod']) ? ' style="background-image:url(\''.$url.'images/blog/small/'.htmlspecialchars($RsFooterBlogGorsel['kod'], ENT_QUOTES, 'UTF-8').'.jpg\');"' : '';
-						?>
-						<li>
-							<a class="nc-footer__yazi" href="<?php echo htmlspecialchars($url.'blog/'.$RsFooterBlog['seoUrl'].'.html', ENT_QUOTES, 'UTF-8'); ?>">
-								<span class="nc-footer__yazi-gorsel"<?php echo $footerBlogGorsel; ?>></span>
-								<span class="nc-footer__yazi-govde">
-									<strong><?php echo htmlspecialchars($RsFooterBlog['baslik'], ENT_QUOTES, 'UTF-8'); ?></strong>
-									<em><?php echo _t('footer_read_post'); ?> <i class="fas fa-arrow-right" aria-hidden="true"></i></em>
-								</span>
-							</a>
-						</li>
-						<?php } ?>
-					</ul>
-				</div>
-				<?php } ?>
 				<div class="nc-footer__sutun nc-footer__iletisim">
 					<span class="nc-footer__baslik"><?php echo _t('footer_contact'); ?></span>
 					<ul>
-						<li><i class="fas fa-map-marker-alt"></i><span>Kavaklıdere Mahallesi, Konur Sokak No: 52/5, Çankaya / Ankara</span></li>
-						<li><i class="fas fa-map-marker-alt"></i><span>Rasimpaşa Mah. Nemlizade Sok. 9 Kadıköy / İstanbul</span></li>
-						<li><i class="fas fa-phone"></i><span><a href="tel:+905350452052">0 535 045 20 52</a> · <a href="tel:+902164182010">0 (216) 418 20 10</a></span></li>
+						<li><i class="fas fa-phone"></i><span><a href="tel:+905350452052">0 535 045 20 52</a></span></li>
 						<li><i class="fas fa-envelope"></i><a href="mailto:nobelkids@nobelcocuk.com">nobelkids@nobelcocuk.com</a></li>
 					</ul>
 					<div class="nc-sosyal nc-sosyal--footer">
@@ -82,12 +51,16 @@
 					</div>
 				</div>
 			</div>
+			<div class="nc-kap nc-footer__son">
+				<span>&copy; <?php echo date('Y'); ?> <?php echo htmlspecialchars(_t('footer_rights'), ENT_QUOTES, 'UTF-8'); ?></span>
+				<a href="<?=$url;?>gizlilik-politikasi/"><?php echo _t('footer_privacy'); ?></a>
+			</div>
 		</div>
 	</footer>
 	<script type="text/javascript">var website="<?=$url;?>";var tamWebSite="<?php echo str_replace('///','/',($url.'/'.$_SERVER['REQUEST_URI']));?>";var aramaHataMetni=<?php echo json_encode(_t('search_error'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?>;</script>
 	<script type="text/javascript" src="<?php url();?>js/java.js?v=011"></script>
 <script type="text/javascript" src="<?php echo $url;?>js/sliders.js?v=2"></script>
-<script type="text/javascript" src="<?php echo $url;?>templates/js/tema.js?v=009"></script>
+<script type="text/javascript" src="<?php echo $url;?>templates/js/tema.js?v=010"></script>
 <script type="text/javascript">
 $(document).ready(function(){
    $('#sesVideo').bind('contextmenu',function() { return false; });
