@@ -1,7 +1,7 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
-<?php ncUst(_t('menu_application'), 'Hikâyenizi ya da çizimlerinizi bizimle paylaşın', 'yuruyen.png', 'kum'); ?>
+<?php ncUst(_t('menu_application')); ?>
 <div class="kurumsal">
 	<div class="container">
 		<div class="row">

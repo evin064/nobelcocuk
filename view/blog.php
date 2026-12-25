@@ -41,7 +41,7 @@ $vitrinOne = $etiketFiltre === '' ? array_slice($vitrin, 0, 4) : array();
 ?>
 
 <div class="nc-sayfa nc-blog-sayfa">
-	<?php ncUst(_t('menu_blog'), _t('home_blog_sub'), 'cadir.jpg', 'gece', 'kesik'); ?>
+	<?php ncUst(_t('menu_blog')); ?>
 
 	<section class="nc-bolum nc-blog-sayfa__baslik"<?php if ($etiketFiltre === '') echo ' hidden'; ?>>
 		<div class="nc-kap">

@@ -1,14 +1,13 @@
 <?php if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');?>
 	<footer class="nc-footer">
-		<div class="nc-footer__tepeler<?=!empty($ncMahalle) ? ' nc-footer__tepeler--mahalle' : '';?>" aria-hidden="true">
-			<?php if(!empty($ncMahalle)){ ?><img class="nc-footer__mahalle" src="<?=$url;?>templates/images/tema/cizim/mahalle.png" alt="" loading="lazy"><?php } ?>
+		<div class="nc-footer__tepeler<?=!empty($ncMahalle) ? ' nc-footer__tepeler--mahalle' : ' nc-footer__tepeler--kosu';?>" aria-hidden="true">
+			<?php if(!empty($ncMahalle)){ ?><img class="nc-footer__mahalle" src="<?=$url;?>templates/images/tema/cizim/mahalle.png" alt="" loading="lazy"><?php } else { ?><img class="nc-footer__kosu" src="<?=$url;?>templates/images/tema/cizim/top.png" alt="" loading="lazy"><?php } ?>
 			<svg viewBox="0 0 1440 140" preserveAspectRatio="none">
 				<path d="M0 72c150-40 300-52 470-28s300 44 470 14 330-56 500-30v112H0z" fill="#d3dfc3"/>
 				<path d="M0 90c120-50 260-70 400-40s260 60 420 20 300-70 420-40 160 40 200 40v70H0z" fill="#9db99b"/>
 				<path d="M0 110c160-40 300-40 460-10s300 30 460 0 320-40 520 0v40H0z" fill="#47775f"/>
 			</svg>
 			<div class="nc-tabela nc-tabela--footer"><span><?php echo _t('home_badge'); ?></span></div>
-			<div class="nc-not nc-not--footer"><?php echo _t('home_note_world'); ?></div>
 			<?php for ($c = 1; $c <= 8; $c++) { ?>
 			<span class="nc-cicek nc-cicek--<?php echo $c; ?>"><svg viewBox="0 0 30 50"><path d="M15 20v30" stroke="#4f9a3a" stroke-width="2.5"/><path d="M15 38c-6-6-10-4-11 0 4 2 8 2 11 0z" fill="#4f9a3a"/><g fill="currentColor"><circle cx="15" cy="7" r="6"/><circle cx="22" cy="12.5" r="6"/><circle cx="19.5" cy="20.5" r="6"/><circle cx="10.5" cy="20.5" r="6"/><circle cx="8" cy="12.5" r="6"/></g><circle cx="15" cy="15" r="4.5" fill="#ffd45e"/></svg></span>
 			<?php } ?>

@@ -33,16 +33,15 @@ function ncKitapKarti($Rs, $sira){
 	$link = $url.$Rs['seoUrl'].'_'.$Rs['id'].'.html';
 	$baslik = urunBaslik($Rs);
 	$yas = ncYasRozeti($Rs['kategoriAdi']);
-	$renkler = array('yesil', 'turuncu', 'mor', 'pembe', 'mavi');
 	$resim = urunResim($Rs['seoUrl'], $Rs['id'], true);
 	?>
 	<div class="nc-kitap">
 		<?php echo kitapYoutubeIkon($Rs['video']); ?>
-		<a class="nc-kitap__kapak" href="<?php echo ncE($link); ?>">
+		<a class="nc-kitap__kapak" href="<?php echo ncE($link); ?>" style="--kapak:url('<?php echo ncE($resim); ?>')">
 			<img src="<?php echo ncE($resim); ?>" alt="<?php echo ncE($baslik); ?>" loading="lazy">
-			<?php if ($yas !== '') { ?><span class="nc-rozet nc-rozet--<?php echo $renkler[$sira % count($renkler)]; ?>"><?php echo ncE($yas); ?></span><?php } ?>
 		</a>
 		<div class="nc-kitap__govde">
+			<span class="nc-kitap__yas"><?php echo $yas !== '' ? ncE($Rs['kategoriAdi']) : '&nbsp;'; ?></span>
 			<a class="nc-kitap__baslik" href="<?php echo ncE($link); ?>"><?php echo ncE($baslik); ?></a>
 		</div>
 	</div>
@@ -147,7 +146,7 @@ _dbSorgu($Db, ncKitapSorgusu("yeni='1'", 20));
 if (mysqli_num_rows($Db) > 0) {
 ?>
 <section class="nc-bolum nc-bant nc-vitrin">
-	<?php ncYuruyus(array(array('ev.png', 'calc(100% - var(--h) * 1.042 * var(--olcek))', 320, 26, 0))); ?>
+	<?php ncYuruyus(array(array('ev.png', 'calc(100% - var(--h) * 1.042 * var(--olcek))', 165, 24, 0))); ?>
 	<div class="nc-kap nc-vitrin__ic">
 		<div class="nc-vitrin__giris">
 			<span class="nc-etiket"><?php echo _t('home_new_releases'); ?></span>
@@ -253,10 +252,7 @@ if ($RsV) {
 			<p><?php echo ncE(ncDuzMetin($RsV['aciklama'], 220)); ?></p>
 			<a class="nc-dugme" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer"><?php echo _t('home_watch_video'); ?> <i class="fas fa-arrow-right"></i></a>
 		</div>
-		<div class="nc-not nc-not--video" aria-hidden="true">
-			<span class="nc-ucak nc-ucak--kucuk"><?php echo $ucakSvg; ?></span>
-			<?php echo _t('home_note_dream'); ?>
-		</div>
+		<img class="nc-video__cizim" src="<?=$url;?>templates/images/tema/cizim/lizzy.jpg" alt="" aria-hidden="true" loading="lazy">
 	</div>
 </section>
 <?php } ?>
@@ -292,7 +288,6 @@ if (mysqli_num_rows($DB) > 0) {
 				</li>
 				<?php } ?>
 			</ul>
-			<div class="nc-not nc-not--bulut" aria-hidden="true"><?php echo _t('home_note_world'); ?> <i class="far fa-heart"></i></div>
 		</div>
 	</div>
 </section>

@@ -156,7 +156,6 @@ $resimSayisi=mysqli_num_rows($DbResim);
 
 </div>
 <div class="kitap-detay nc-urun">
-	<div class="nc-urun__manzara" aria-hidden="true"></div>
 	<div class="nc-urun__kap">
 		<nav class="nc-urun__yol" aria-label="breadcrumb">
 			<a href="<?=$url;?>"><i class="fas fa-home" aria-hidden="true"></i> <?php echo _t('menu_home'); ?></a>
@@ -258,27 +257,27 @@ $resimSayisi=mysqli_num_rows($DbResim);
 						?>
 					</ul>
 				</div>
+
+				<section class="nc-urun__hakkinda">
+					<div class="kitap-aciklamasi">
+						<div class="row">
+							<div class="col aciklama"><h2 class="nc-urun__bolum-baslik nc-urun__bolum-baslik--hakkinda"><i class="fas fa-book-open" aria-hidden="true"></i><?php echo _t('product_description'); ?></h2></div>
+							<div class="col dugmeKitaptan" style="display:none;">
+								<div><?php echo _t('product_from_book'); ?></div>
+							</div>
+						</div>
+					</div>
+					<div class="kitap-açıklama">
+						<?=$aciklama?>
+					</div>
+					<?php if(!empty($Rs['kitaptan'])){ ?>
+					<div class="kitaptan" style="display:none;">
+						<iframe src="https://docs.google.com/viewer?url=<?=$url?>/pdf/kitaptan/<?=$Rs['id']?>.pdf&amp;embedded=true" frameborder="0"></iframe>
+					</div>
+					<?php } ?>
+				</section>
 			</div>
 		</div>
-
-		<section class="nc-urun__hakkinda">
-			<div class="kitap-aciklamasi">
-				<div class="row">
-					<div class="col aciklama"><h2 class="nc-urun__bolum-baslik nc-urun__bolum-baslik--hakkinda"><i class="fas fa-book-open" aria-hidden="true"></i><?php echo _t('product_description'); ?></h2></div>
-					<div class="col dugmeKitaptan" style="display:none;">
-						<div><?php echo _t('product_from_book'); ?></div>
-					</div>
-				</div>
-			</div>
-			<div class="kitap-açıklama">
-				<?=$aciklama?>
-			</div>
-			<?php if(!empty($Rs['kitaptan'])){ ?>
-			<div class="kitaptan" style="display:none;">
-				<iframe src="https://docs.google.com/viewer?url=<?=$url?>/pdf/kitaptan/<?=$Rs['id']?>.pdf&amp;embedded=true" frameborder="0"></iframe>
-			</div>
-			<?php } ?>
-		</section>
 
 		<?php
 		$yazarlar=explode(",",$Rs['yazarlar']);
@@ -334,7 +333,7 @@ $resimSayisi=mysqli_num_rows($DbResim);
 			?>
 				<div class="row yazar-kitap">
 					<div class="col">
-						<div class="yazar-kitap-resim">
+						<div class="yazar-kitap-resim" style="--kapak:url('<?php echo $kapakResim; ?>')">
 							<div class="kitap-kapak-sarmal">
 								<a href="<?php echo $benzerKitapUrl; ?>" class="yazar-kitap-gorsel-link" title="<?php echo $benzerBaslik; ?>">
 									<img src="<?php echo $kapakResim; ?>" alt="<?php echo $benzerBaslik; ?>">
