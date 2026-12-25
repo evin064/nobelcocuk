@@ -99,7 +99,7 @@ function menuAktif($grup){
         <script src="<?php echo $url;?>templates/js/uikit-icons.min.js"></script>
 		<link rel="stylesheet" type="text/css" href="<?php echo $url;?>templates/css/style.css?v=043">
 		<link rel="stylesheet" type="text/css" href="<?php echo $url;?>templates/css/responsive.css?v=013">
-		<link rel="stylesheet" type="text/css" href="<?php echo $url;?>templates/css/tema.css?v=109">
+		<link rel="stylesheet" type="text/css" href="<?php echo $url;?>templates/css/tema.css?v=110">
 		<script type="text/javascript" src="<?php echo $url;?>js/jquery-3.4.1.min.js"></script>
 		<script type="text/javascript" src="<?php echo $url;?>js/jquery.mask.js"></script>
 		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">

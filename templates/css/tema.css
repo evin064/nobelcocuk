@@ -3767,7 +3767,7 @@ body.nc-tema .nc-urun__yol{ width: fit-content; max-width: 100%; box-sizing: bor
 	-webkit-mask: var(--dalga-ust) top / 100% 40px no-repeat, var(--dalga-alt) bottom / 100% 40px no-repeat, linear-gradient(#000, #000) center / 100% calc(100% - 78px) no-repeat;
 	mask: var(--dalga-ust) top / 100% 40px no-repeat, var(--dalga-alt) bottom / 100% 40px no-repeat, linear-gradient(#000, #000) center / 100% calc(100% - 78px) no-repeat;
 }
-.nc-bant.nc-vitrin{ --bant: url(../images/tema/cizim/manzara.jpg) center bottom / auto 100% repeat-x #a8c39e; padding: 96px 0; }
+.nc-bant.nc-vitrin{ --bant: #9cb99b; padding: 96px 0; }
 .nc-bant.nc-vitrin--ters{ --bant: url(../images/tema/cizim/manzara-kum.jpg) center bottom / auto 100% repeat-x #e2d5c6; }
 .nc-bant .nc-vitrin__giris p{ color: var(--nc-metin); }
 .nc-vitrin__cizim{
@@ -4056,17 +4056,6 @@ body.nc-tema .kurumsal .kurumsal-aciklama,
 body.nc-tema .kurumsal .row .col .kurumsal-aciklama{ border: 0; border-radius: 16px; box-shadow: 0 1px 2px rgba(67, 41, 90, .08), 0 6px 18px rgba(67, 41, 90, .07); }
 body.nc-tema .kurumsal .row{ min-width: 0; max-width: min(1200px, 100%); }
 
-/* Ev, kategorilerdeki gibi yeşil bir lekenin üstünde durur */
-.nc-yuruyus:after{
-	content: '';
-	position: absolute;
-	right: -50px;
-	bottom: -52px;
-	width: 270px;
-	height: 44px;
-	background: #c3d6bd;
-	border-radius: 58% 42% 46% 54% / 62% 56% 44% 38%;
-}
 body.nc-tema .kurumsal > *{ max-width: 100%; box-sizing: border-box; }
 
 /* =========================================================
@@ -4124,4 +4113,20 @@ body.nc-tema .kurumsal > *{ max-width: 100%; box-sizing: border-box; }
 @media (max-width: 760px){
 	.nc-video .nc-video__ic{ grid-template-columns: minmax(0, 1fr); gap: 24px; }
 	.nc-video__cizim{ height: 300px; }
+}
+
+/* Ana sayfa "Yeni Çıkanlar": düz yeşil zeminde beyaz kartlar */
+.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap{ border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(67, 41, 90, .08), 0 6px 18px rgba(67, 41, 90, .07); overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap:hover{ transform: translateY(-4px); box-shadow: 0 2px 4px rgba(67, 41, 90, .08), 0 14px 28px rgba(67, 41, 90, .13); }
+.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap__kapak{ aspect-ratio: 1 / 1.16; padding: 48px 22px 6px; }
+.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap .nc-kitap__kapak:before{ content: none; }
+.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap__kapak img{ border-radius: 5px; box-shadow: 0 1px 3px rgba(67, 41, 90, .2), 0 4px 10px rgba(67, 41, 90, .12); }
+.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap:hover .nc-kitap__kapak img{ translate: none; }
+.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap__govde{ align-items: center; min-height: 70px; padding: 12px 14px 14px; }
+.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap__kapak .nc-rozet{ top: 12px; bottom: auto; left: 12px; transform: none; }
+body.nc-tema .nc-vitrin:not(.nc-vitrin--ters) .nc-kitap .kitap-youtube-ikon{ top: 10px; right: 10px; bottom: auto; align-self: start; }
+@media (max-width: 640px){
+	.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap__kapak{ padding: 44px 14px 6px; }
+	.nc-vitrin:not(.nc-vitrin--ters) .nc-kitap__kapak .nc-rozet{ top: 9px; left: 9px; }
+	body.nc-tema .nc-vitrin:not(.nc-vitrin--ters) .nc-kitap .kitap-youtube-ikon{ top: 7px; right: 7px; }
 }
