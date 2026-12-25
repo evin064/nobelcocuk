@@ -220,6 +220,34 @@ if (mysqli_num_rows($Db) > 0) {
 <?php } ?>
 
 <?php
+// VİDEO
+_dbSorgu($DBV, "Select * from video where id='1'");
+$RsV = mysqli_fetch_assoc($DBV);
+if ($RsV) {
+	if ($RsV['gorsel'] == "." || empty($RsV['gorsel'])) {
+		$Ylink = str_replace("https://www.youtube.com/watch?v=", "", $RsV['adres']);
+		$youtubeGorsel = 'https://i.ytimg.com/vi/'.$Ylink.'/hqdefault.jpg';
+	} else {
+		$youtubeGorsel = $url.'images/video/'.$RsV['gorsel'];
+	}
+?>
+<section class="nc-bolum nc-bant nc-video">
+	<div class="nc-kap nc-video__ic">
+		<a class="nc-video__gorsel" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer" style="background-image:url('<?php echo ncE($youtubeGorsel); ?>');">
+			<span class="nc-video__oynat" aria-hidden="true"><i class="fas fa-play"></i></span>
+		</a>
+		<div class="nc-video__metin">
+			<span class="nc-etiket"><?php echo _t('home_story_tag'); ?></span>
+			<h2 class="nc-renkli"><?php echo ncE($RsV['baslik']); ?></h2>
+			<p><?php echo ncE(ncDuzMetin($RsV['aciklama'], 220)); ?></p>
+			<a class="nc-dugme" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer"><?php echo _t('home_watch_video'); ?> <i class="fas fa-arrow-right"></i></a>
+		</div>
+		<img class="nc-video__cizim" src="<?=$url;?>templates/images/tema/cizim/lizzy.jpg" alt="" aria-hidden="true" loading="lazy">
+	</div>
+</section>
+<?php } ?>
+
+<?php
 // BLOG
 _dbSorgu2($DB, "select * from blog_yazilar where durum='1' order by id desc LIMIT 4");
 if (mysqli_num_rows($DB) > 0) {
@@ -250,34 +278,6 @@ if (mysqli_num_rows($DB) > 0) {
 				<?php } ?>
 			</ul>
 		</div>
-	</div>
-</section>
-<?php } ?>
-
-<?php
-// VİDEO
-_dbSorgu($DBV, "Select * from video where id='1'");
-$RsV = mysqli_fetch_assoc($DBV);
-if ($RsV) {
-	if ($RsV['gorsel'] == "." || empty($RsV['gorsel'])) {
-		$Ylink = str_replace("https://www.youtube.com/watch?v=", "", $RsV['adres']);
-		$youtubeGorsel = 'https://i.ytimg.com/vi/'.$Ylink.'/hqdefault.jpg';
-	} else {
-		$youtubeGorsel = $url.'images/video/'.$RsV['gorsel'];
-	}
-?>
-<section class="nc-bolum nc-bant nc-video">
-	<div class="nc-kap nc-video__ic">
-		<a class="nc-video__gorsel" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer" style="background-image:url('<?php echo ncE($youtubeGorsel); ?>');">
-			<span class="nc-video__oynat" aria-hidden="true"><i class="fas fa-play"></i></span>
-		</a>
-		<div class="nc-video__metin">
-			<span class="nc-etiket"><?php echo _t('home_story_tag'); ?></span>
-			<h2 class="nc-renkli"><?php echo ncE($RsV['baslik']); ?></h2>
-			<p><?php echo ncE(ncDuzMetin($RsV['aciklama'], 220)); ?></p>
-			<a class="nc-dugme" href="<?php echo ncE($RsV['adres']); ?>" target="_blank" rel="noopener noreferrer"><?php echo _t('home_watch_video'); ?> <i class="fas fa-arrow-right"></i></a>
-		</div>
-		<img class="nc-video__cizim" src="<?=$url;?>templates/images/tema/cizim/lizzy.jpg" alt="" aria-hidden="true" loading="lazy">
 	</div>
 </section>
 <?php } ?>

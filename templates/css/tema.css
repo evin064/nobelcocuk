@@ -4125,3 +4125,7 @@ body.nc-tema .kitap-detay .urunSepeteEkle{ padding: 12px 24px; font-size: 15px; 
 	.nc-hero .nc-noktalar{ bottom: -28px; }
 	.nc-etiket{ font-size: 14px; }
 }
+
+/* Yakında ve Hikâyemiz arka arkaya: mavi dalga doğrudan kum renginin üstünden başlar */
+.nc-vitrin--ters + .nc-video{ margin-top: -80px; }
+.nc-bolum.nc-bant.nc-vitrin--ters:has(+ .nc-video){ padding-bottom: 140px; }
