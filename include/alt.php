@@ -8,7 +8,6 @@
 				<path d="M0 110c160-40 300-40 460-10s300 30 460 0 320-40 520 0v40H0z" fill="#47775f"/>
 			</svg>
 			<div class="nc-tabela nc-tabela--footer"><span><?php echo _t('home_badge'); ?></span></div>
-			<div class="nc-not nc-not--footer"><?php echo _t('home_note_world'); ?></div>
 			<?php for ($c = 1; $c <= 8; $c++) { ?>
 			<span class="nc-cicek nc-cicek--<?php echo $c; ?>"><svg viewBox="0 0 30 50"><path d="M15 20v30" stroke="#4f9a3a" stroke-width="2.5"/><path d="M15 38c-6-6-10-4-11 0 4 2 8 2 11 0z" fill="#4f9a3a"/><g fill="currentColor"><circle cx="15" cy="7" r="6"/><circle cx="22" cy="12.5" r="6"/><circle cx="19.5" cy="20.5" r="6"/><circle cx="10.5" cy="20.5" r="6"/><circle cx="8" cy="12.5" r="6"/></g><circle cx="15" cy="15" r="4.5" fill="#ffd45e"/></svg></span>
 			<?php } ?>

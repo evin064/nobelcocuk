@@ -3737,7 +3737,11 @@ body.nc-tema .nc-urun__yol{ width: fit-content; max-width: 100%; box-sizing: bor
 .nc-bolum.nc-bant.nc-vitrin{ overflow: visible; }
 
 /* Gökkuşağı sayfanın sağ kenarından gelir */
-.nc-tek-boynuz{ position: absolute; top: 0; right: 0; width: min(20vw, 400px); height: auto; pointer-events: none; }
+.nc-tek-boynuz{ position: absolute; top: 14px; right: 0; width: min(18vw, 290px); height: auto; pointer-events: none; }
+@media (min-width: 901px){
+	/* At, kartların üstündeki boşlukta başlıkla aynı hizada durur */
+	.nc-bolum.nc-blog{ padding-top: 84px; }
+}
 @media (max-width: 900px){
 	.nc-tek-boynuz{ position: static; display: block; margin: 0 0 10px auto; width: 230px; }
 }
