@@ -3891,11 +3891,8 @@ body.nc-tema .icerikDis.kategoriler .filtreler li a{ color: var(--nc-metin) !imp
 }
 .nc-bolum.nc-yol{ padding-bottom: 90px; }
 /* Köşedeki ev yalnızca kategorilerin yanında yer varsa görünür */
-@media (max-width: 1839px){
+@media (max-width: 1599px){
 	.nc-yuruyus .nc-genis{ display: none; }
-}
-@media (min-width: 1840px){
-	.nc-bolum.nc-yol{ padding-bottom: 130px; }
 }
 
 /* =========================================================

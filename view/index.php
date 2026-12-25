@@ -147,7 +147,7 @@ _dbSorgu($Db, ncKitapSorgusu("yeni='1'", 20));
 if (mysqli_num_rows($Db) > 0) {
 ?>
 <section class="nc-bolum nc-bant nc-vitrin">
-	<?php ncYuruyus(array(array('ev.png', 'calc(100% - var(--h) * 1.042 * var(--olcek))', 320, 26, 0))); ?>
+	<?php ncYuruyus(array(array('ev.png', 'calc(100% - var(--h) * 1.042 * var(--olcek))', 165, 24, 0))); ?>
 	<div class="nc-kap nc-vitrin__ic">
 		<div class="nc-vitrin__giris">
 			<span class="nc-etiket"><?php echo _t('home_new_releases'); ?></span>
