@@ -213,19 +213,16 @@ function ucretsizKargoLimit($Deger){
 	else
 		return $kargoUcreti;
 }
-// Kitaplardan çizimler (templates/images/tema/cizim/).
-// .jpg dosyaları dolu sahnedir: sayfa kenarından başlar, suluboya gibi zemine karışır.
-// .png dosyaları zemini silinmiş karakterlerdir.
+// Kitaplardan çizimler: templates/images/tema/cizim/ (.png dosyalarının zemini silinmiştir)
 
-// Sayfa kenarları. Her öğe: array(dosya, 'sol' | 'sag', üstten uzaklık)
-function ncCizimler($cizimler){
+// Sayfa başlığı bandı: solda başlık, sağda kitaplardan bir çizim.
+// $renk: yesil | kum | deniz | gece   $durus: tam (ayakları görünen) | kesik (alttan bandın dalgası keser)
+function ncUst($baslik, $alt, $cizim, $renk = 'yesil', $durus = 'tam'){
 	global $url;
-	echo '<div class="nc-cizimler" aria-hidden="true">';
-	foreach($cizimler as $c){
-		$tur = substr($c[0], -4) == '.jpg' ? 'sahne' : 'figur';
-		echo '<img class="nc-cizim nc-cizim--'.$tur.' nc-cizim--'.$c[1].'" style="--ust:'.$c[2].'" src="'.$url.'templates/images/tema/cizim/'.$c[0].'" alt="" loading="lazy">';
-	}
-	echo '</div>';
+	$ad = substr($cizim, 0, strrpos($cizim, '.'));
+	echo '<section class="nc-ust nc-ust--'.$renk.'"><div class="nc-ust__ic"><div class="nc-ust__yazi"><h1>'.htmlspecialchars($baslik, ENT_QUOTES, 'UTF-8').'</h1>';
+	if ($alt !== '') echo '<p>'.htmlspecialchars($alt, ENT_QUOTES, 'UTF-8').'</p>';
+	echo '</div><img class="nc-ust__cizim nc-ust__cizim--'.$durus.' nc-ust__cizim--'.$ad.'" src="'.$url.'templates/images/tema/cizim/'.$cizim.'" alt="" aria-hidden="true"></div></section>';
 }
 
 // Renkli bandın üst dalgasında duran karakterler.

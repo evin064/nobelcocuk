@@ -1,8 +1,8 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst(_t('menu_about'), 'Nobel Çocuk Yayınları', 'mahalle.png', 'yesil', 'kesik'); ?>
 <div class="kurumsal">
-<?php ncCizimler(array(array('harita.jpg', 'sag', '90px'))); ?>
 	<div class="container">
 		<div class="row">
 			<div class="col">

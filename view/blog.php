@@ -41,14 +41,10 @@ $vitrinOne = $etiketFiltre === '' ? array_slice($vitrin, 0, 4) : array();
 ?>
 
 <div class="nc-sayfa nc-blog-sayfa">
-	<?php ncCizimler(array(array('cadir.jpg', 'sol', '8%'), array('kar.jpg', 'sag', '52%'))); ?>
+	<?php ncUst(_t('menu_blog'), _t('home_blog_sub'), 'cadir.jpg', 'gece', 'kesik'); ?>
 
-	<section class="nc-bolum nc-blog-sayfa__baslik">
+	<section class="nc-bolum nc-blog-sayfa__baslik"<?php if ($etiketFiltre === '') echo ' hidden'; ?>>
 		<div class="nc-kap">
-			<div class="nc-baslik nc-baslik--orta">
-				<h1><span class="nc-yaprak" aria-hidden="true"></span><span class="nc-renkli"><?php echo _t('menu_blog'); ?></span><span class="nc-yaprak nc-yaprak--ters" aria-hidden="true"></span></h1>
-				<p><?php echo _t('home_blog_sub'); ?></p>
-			</div>
 			<?php if ($etiketFiltre !== '') { ?>
 			<div class="nc-blog-filtre">
 				<span><?php echo _t('blog_tag'); ?>:</span>

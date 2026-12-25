@@ -1,8 +1,8 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst('Değerlendirme', '', 'at.png', 'kum'); ?>
 <div class="kurumsal">
-<?php ncCizimler(array(array('boy.jpg', 'sag', '90px'))); ?>
 	<div class="container">
 		<div class="row">
 			<div class="col">

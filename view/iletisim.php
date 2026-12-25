@@ -1,8 +1,8 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst(_t('menu_contact'), 'Bize yazın, arayın ya da uğrayın', 'kedi.png', 'yesil'); ?>
 <div class="kurumsal">
-<?php ncCizimler(array(array('kedi.png', 'sag', '90px'))); ?>
 	<div class="container">
 		<div class="row">
 			<div class="iletisimSol">

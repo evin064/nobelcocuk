@@ -1,8 +1,8 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst('Gizlilik Politikası', '', 'ev.png', 'yesil', 'kesik'); ?>
 <div class="kurumsal">
-<?php ncCizimler(array(array('cati.jpg', 'sag', '90px'))); ?>
 	<div class="container">
 		<div class="row">
 			<div class="col">

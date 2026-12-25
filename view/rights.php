@@ -28,14 +28,10 @@ if ($sayfaNo > $toplamSayfa) $sayfaNo = $toplamSayfa;
 _dbSorgu($DB, "select id, seoUrl, baslik, rights_baslik, video from urunler where ".$kosul." order by coalesce(nullif(rights_baslik, ''), baslik) LIMIT ".(($sayfaNo - 1) * $sayfaBoyu).",".$sayfaBoyu);
 ?>
 <div class="nc-sayfa nc-rights-sayfa">
-	<?php ncCizimler(array(array('harita.jpg', 'sag', '9%'), array('selam.jpg', 'sol', '52%'))); ?>
+	<?php ncUst('Rights', 'If you are a publishing company interested in licensing translation rights for any of our products, please feel free to contact our rights department.', 'harita.png', 'kum'); ?>
 
 	<section class="nc-bolum nc-rights__ust">
 		<div class="nc-kap">
-			<div class="nc-baslik nc-baslik--orta">
-				<h1><span class="nc-yaprak" aria-hidden="true"></span><span class="nc-renkli">Rights</span><span class="nc-yaprak nc-yaprak--ters" aria-hidden="true"></span></h1>
-				<p>If you are a publishing company interested in licensing translation rights for any of our products, please feel free to contact our rights department.</p>
-			</div>
 
 			<div class="nc-rights__kartlar">
 				<a class="nc-rights__kart nc-rights__kart--mor" href="mailto:nobelkids@nobelyayin.com">

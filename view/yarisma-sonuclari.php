@@ -1,8 +1,8 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst(_t('menu_contests'), '', 'dans.png', 'kum'); ?>
 <div class="kurumsal">
-<?php ncCizimler(array(array('orman-araba.jpg', 'sag', '90px'))); ?>
 	<div class="container">
 		<div class="row">
 			<div class="col">

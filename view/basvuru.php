@@ -1,8 +1,8 @@
 <?php
 if (!isset($IncludeSecurity)) die('Sayfa Bulunamadı!');
 ?>
+<?php ncUst(_t('menu_application'), 'Hikâyenizi ya da çizimlerinizi bizimle paylaşın', 'yuruyen.png', 'kum'); ?>
 <div class="kurumsal">
-<?php ncCizimler(array(array('ressam.jpg', 'sag', '90px'))); ?>
 	<div class="container">
 		<div class="row">
 			<div class="col">
