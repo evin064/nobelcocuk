@@ -107,7 +107,7 @@ UPDATE urunler SET kategori=2, ozellikler='[1=Aile,Duygular]', satisFiyati=96 WH
 UPDATE urunler SET kategori=3, ozellikler='[1=Arkadaşlık,Oyun]', satisFiyati=121 WHERE id=19;
 -- Fiziksel bilgiler (hayalîdir): cilt türü, sayfa sayısı, ebat. 18 ve 19 bilerek boş: bilgisi girilmemiş kitap
 -- Canlıda numaralar farklı olabilir; config/book3d.php özellikleri adıyla eşleştirir.
-INSERT INTO ozellikler (id, ozellik, deger) VALUES (2, 'Cilt', ''), (3, 'Sayfa Sayısı', ''), (4, 'Ebat', '');
+INSERT INTO ozellikler (id, ozellik, deger) VALUES (2, 'Kapak', ''), (3, 'Sayfa Sayısı', ''), (4, 'Ebatı', '');
 UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltli][3=32][4=22x29]') WHERE id=1;
 UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltli][3=14][4=18x16,5]') WHERE id=2;
 UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=32][4=21x27]') WHERE id=3;

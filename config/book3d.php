@@ -30,18 +30,19 @@ function book3dCiltTuru($metin){
 
 // "19,5x27,5", "19x24x1,2 cm", "195 x 275 mm" -> array(en, boy, kalınlık) cm; okunamazsa sıfırlar
 function book3dOlculer($metin){
-	if (!preg_match('/(\d+(?:[.,]\d+)?)\s*(?:cm|mm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?)\s*(?:(?:cm|mm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?))?/iu', (string)$metin, $m))
+	$metin = preg_replace('/(\d)\s*[.,]\s*(\d)/u', '$1.$2', (string)$metin); // "21, 5x27, 5" -> "21.5x27.5"
+	if (!preg_match('/(\d+(?:[.,]\d+)?)\s*(?:cm|mm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?)\s*(?:(?:cm|mm)?\s*[x×*]\s*(\d+(?:[.,]\d+)?))?/iu', $metin, $m))
 		return array(0, 0, 0);
 	$olcu = array();
 	for ($i = 1; $i <= 3; $i++)
-		$olcu[] = isset($m[$i]) ? (float)str_replace(',', '.', $m[$i]) : 0;
+		$olcu[] = isset($m[$i]) ? (float)$m[$i] : 0;
 	if (max($olcu[0], $olcu[1]) > 60)
 		foreach ($olcu as $i => $deger) $olcu[$i] = $deger / 10;
 	return $olcu;
 }
 
 // Cilt türü, sayfa sayısı ve ebat urunler.ozellikler alanındaki "[özellikId=değer]" kayıtlarından gelir.
-// Özellikler numarayla değil adıyla eşleştirilir (ozellikler.ozellik: "Cilt", "Sayfa Sayısı", "Ebat"...).
+// Özellikler numarayla değil adıyla eşleştirilir (canlıda ozellikler.ozellik: "Kapak", "Sayfa Sayısı", "Ebatı").
 function kitapFizikselBilgi($Rs){
 	static $adlar = null;
 	if ($adlar === null) {
