@@ -8,6 +8,7 @@ include('config/ayarlar.php');
 include('config/veritabani.php');
 include('config/fonksiyon.php');
 include('config/dil.php');
+include('config/book3d.php');
 //include('config/guvenlik.php');
 include('config/ipKontrol.php');
 

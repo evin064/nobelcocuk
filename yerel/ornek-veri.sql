@@ -105,6 +105,25 @@ UPDATE urunler SET kategori=5, ozellikler='[1=Bilim,Doğa]', satisFiyati=143 WHE
 UPDATE urunler SET kategori=4, ozellikler='[1=Macera,Masal]', satisFiyati=109 WHERE id=17;
 UPDATE urunler SET kategori=2, ozellikler='[1=Aile,Duygular]', satisFiyati=96 WHERE id=18;
 UPDATE urunler SET kategori=3, ozellikler='[1=Arkadaşlık,Oyun]', satisFiyati=121 WHERE id=19;
+-- Fiziksel bilgiler (hayalîdir): cilt türü, sayfa sayısı, ebat. 18 ve 19 bilerek boş: bilgisi girilmemiş kitap
+-- Canlıda numaralar farklı olabilir; config/book3d.php özellikleri adıyla eşleştirir.
+INSERT INTO ozellikler (id, ozellik, deger) VALUES (2, 'Kapak', ''), (3, 'Sayfa Sayısı', ''), (4, 'Ebatı', '');
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltli][3=32][4=22x29]') WHERE id=1;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltli][3=14][4=18x16,5]') WHERE id=2;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=32][4=21x27]') WHERE id=3;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltli][3=48][4=21x27]') WHERE id=4;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=250][4=15x23,5]') WHERE id=5;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=32][4=24x24]') WHERE id=7;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=100][4=22x22]') WHERE id=8;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltli][3=128][4=17x25]') WHERE id=9;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=40][4=23x24]') WHERE id=10;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltli][3=32][4=29x21]') WHERE id=11;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=36][4=22x22]') WHERE id=12;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=24][4=16,5x16,5]') WHERE id=13;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=160][4=17x23]') WHERE id=14;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltli][3=250][4=22x23]') WHERE id=15;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltsiz][3=64][4=19x27]') WHERE id=16;
+UPDATE urunler SET ozellikler=CONCAT(ozellikler, '[2=Ciltli][3=40][4=24x24]') WHERE id=17;
 -- Arama için: başlığın tiresiz seo hali (controller/aramaYap.php bu sütunda arar)
 UPDATE urunler SET arama=REPLACE(seoUrl, '-', '');
 

@@ -65,7 +65,7 @@ $videoId = youtubeId($videoAdres);
 		<div class="kitap-icerik nc-urun__ust">
 			<div class="nc-urun__galeri">
 				<div class="kitap-resmi nc-urun__kapak">
-					<img src="<?php echo ncRightsDE($ResimUrl); ?>" alt="<?php echo ncRightsDE($baslik); ?>">
+					<?php echo urunBook3D($Rs, $ResimUrl, $baslik, 'detay', false); ?>
 					<span class="nc-urun__buyut" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
 				</div>
 			</div>
@@ -135,6 +135,7 @@ $(".kitap-resmi img").click(function(){ $(".gorselBuyuk").fadeIn(); });
 var simdikiGorsel = 0;
 $(".tadımlık-görüntüler img").click(function(){
 	simdikiGorsel = $(this).index();
+	$(".kitap-resmi .book3d").toggleClass("book3d--duz", simdikiGorsel !== 0);
 	$(".kitap-resmi img").attr("src", $(this).attr("src"));
 	$(".gorselBuyuk .gorsel").css("background-image", "url(" + $(this).attr("src") + ")");
 	$(".tadımlık-görüntüler img").removeClass("is-secili");

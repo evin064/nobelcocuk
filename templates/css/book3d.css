@@ -1,0 +1,190 @@
+/* Book3D: ortak üç boyutlu kitap (config/book3d.php).
+   Ölçüler sahne genişliğinin yüzdesidir (cqw); kitap bulunduğu alana göre kendiliğinden ölçeklenir.
+   cqw desteklenmeyen tarayıcıda ve .book3d--duz durumunda temanın düz kapak görünümü geçerlidir. */
+.book3d i{ font-style: normal; }
+.book3d--duz i{ display: none; }
+
+@supports (width: 1cqw){
+.book3d:not(.book3d--duz){
+	--b3-renk: #f1eee9;           /* sırt ve kapak kenarı; js/book3d.js kapağın sol kenarından alır */
+	--b3-karton: calc(var(--b3-w) * .02);  /* sert kapağın mukavva kalınlığı */
+	--b3-tasma: calc(var(--b3-w) * .011);  /* sert kapağın sayfalardan taşması */
+	display: block;
+	position: relative;
+	width: 100%;
+	aspect-ratio: var(--b3-oran);
+	margin: 0 auto;
+	container-type: inline-size;
+	content-visibility: auto;     /* ekranda olmayan kitap çizilmez */
+}
+.book3d:not(.book3d--duz) .book3d__sahne{
+	position: absolute;
+	inset: 0;
+	display: block;
+	perspective: var(--b3-p);
+	perspective-origin: var(--b3-x) var(--b3-g);
+}
+.book3d:not(.book3d--duz) .book3d__govde{
+	position: absolute;
+	left: var(--b3-x);
+	top: var(--b3-y);
+	width: 0;
+	height: 0;
+	transform-style: preserve-3d;
+	transform: rotateX(calc(var(--b3-egim) * -1)) rotateY(var(--b3-donus));
+	transition: transform .4s ease;
+}
+/* Bütün yüzeyler kitabın merkezine ortalanır, sonra yerine taşınır */
+.book3d:not(.book3d--duz) .book3d__on,
+.book3d:not(.book3d--duz) .book3d__govde > *{
+	--gen: var(--b3-w);
+	--yuk: var(--b3-d);
+	position: absolute;
+	display: block;
+	width: var(--gen);
+	height: var(--yuk);
+	left: calc(var(--gen) / -2);
+	top: calc(var(--yuk) / -2);
+	backface-visibility: hidden;
+}
+
+/* Ön kapak: görsel olduğu gibi, kendi oranında */
+.book3d:not(.book3d--duz) .book3d__on{
+	--yuk: var(--b3-h);
+	background: var(--b3-renk);
+	transform: translateZ(calc(var(--b3-d) / 2));
+}
+body .book3d:not(.book3d--duz) .book3d__on img{
+	position: static !important;
+	display: block !important;
+	width: 100% !important;
+	height: 100% !important;
+	max-width: none !important;
+	max-height: none !important;
+	margin: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+	opacity: 1 !important;
+	translate: none !important;
+	transform: none !important;
+	transition: none !important;
+}
+/* Menteşe payı: sert kapakta belirgin oluk, karton kapakta ince kat izi */
+.book3d:not(.book3d--duz) .book3d__on::after{
+	content: "";
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 7%;
+	pointer-events: none;
+	background: linear-gradient(90deg, rgba(255,255,255,.22) 0, rgba(255,255,255,0) 22%, rgba(30,20,40,0) 48%, rgba(30,20,40,.17) 66%, rgba(255,255,255,.2) 84%, rgba(255,255,255,0) 100%);
+}
+.book3d--ciltsiz:not(.book3d--duz) .book3d__on::after{
+	width: 4%;
+	background: linear-gradient(90deg, rgba(30,20,40,0) 58%, rgba(30,20,40,.12) 74%, rgba(255,255,255,.12) 88%, rgba(255,255,255,0) 100%);
+}
+
+/* İç dolgu: kitabın ortasında durur, yüzeylerin birleştiği kıl payı aralıktan arka plan sızmaz */
+.book3d:not(.book3d--duz) .b3-ic{
+	--gen: calc(var(--b3-w) - .3cqw);
+	--yuk: calc(var(--b3-h) - .3cqw);
+	background: var(--b3-renk);
+}
+.book3d--ciltli:not(.book3d--duz) .b3-ic{
+	--gen: calc(var(--b3-w) + var(--b3-d) * .16 - .6cqw);
+	--yuk: calc(var(--b3-h) - var(--b3-tasma) * 2 - .3cqw);
+	transform: translateX(calc(var(--b3-d) * -.08));
+}
+
+/* Sayfa bloğu (üstten) */
+.book3d:not(.book3d--duz) .b3-sayfa{
+	background: linear-gradient(90deg, rgba(70,55,40,.24) 0, rgba(70,55,40,0) 9%), linear-gradient(0deg, #f1ece2, #fffdf8 30%, #f6f2ea);
+	transform: translateY(calc(var(--b3-h) / -2)) rotateX(90deg);
+}
+/* Tek tek sayfa çizgileri ve kıl kadar ince karton kenarı yalnız seçilebilecekleri büyüklükte çizilir */
+@container (min-width: 320px){
+	.book3d:not(.book3d--duz) .b3-sayfa{
+		--kagit: max(calc(var(--b3-w) * .0055), 2.5px);
+		background:
+			linear-gradient(90deg, rgba(70,55,40,.24) 0, rgba(70,55,40,0) 9%),
+			repeating-linear-gradient(0deg, #fffdf8 0, #fffdf8 calc(var(--kagit) * .6), #e6e0d5 calc(var(--kagit) * .8), #fffdf8 var(--kagit));
+	}
+	.book3d--ciltsiz:not(.book3d--duz) .b3-sayfa{
+		box-sizing: border-box;
+		border: solid var(--b3-renk);
+		border-width: 1.5px 0 0 1.5px;
+	}
+}
+/* Sert kapak: blok kapaklardan içeride ve aşağıda */
+.book3d--ciltli:not(.book3d--duz) .b3-sayfa{
+	--gen: calc(var(--b3-w) - var(--b3-tasma));
+	--yuk: calc(var(--b3-d) - var(--b3-karton) * 2);
+	transform: translate3d(calc(var(--b3-tasma) / -2), calc(var(--b3-h) / -2 + var(--b3-tasma)), 0) rotateX(90deg);
+}
+.book3d--ciltli:not(.book3d--duz) .b3-arka-ic{
+	--yuk: var(--b3-tasma);
+	background: #ebe6dc;
+	transform: translate3d(0, calc((var(--b3-h) - var(--b3-tasma)) / -2), calc(var(--b3-d) / -2 + var(--b3-karton)));
+}
+/* Mukavva kapakların üst kenarı */
+.book3d--ciltli:not(.book3d--duz) .b3-on-kenar,
+.book3d--ciltli:not(.book3d--duz) .b3-arka-kenar{
+	--yuk: var(--b3-karton);
+	background: linear-gradient(rgba(255,255,255,.34), rgba(255,255,255,.34)), var(--b3-renk);
+	transform: translate3d(0, calc(var(--b3-h) / -2), calc((var(--b3-d) - var(--b3-karton)) / 2)) rotateX(90deg);
+}
+.book3d--ciltli:not(.book3d--duz) .b3-arka-kenar{
+	transform: translate3d(0, calc(var(--b3-h) / -2), calc((var(--b3-d) - var(--b3-karton)) / -2)) rotateX(90deg);
+}
+
+/* Karton kapak sırtı: düz ve ince */
+.book3d:not(.book3d--duz) .b3-sirt{
+	--gen: var(--b3-d);
+	--yuk: var(--b3-h);
+	background: linear-gradient(90deg, rgba(30,20,40,.26), rgba(30,20,40,.1) 80%, rgba(30,20,40,.04)), var(--b3-renk);
+	transform: translateX(calc(var(--b3-w) / -2)) rotateY(-90deg);
+}
+/* Sert kapak sırtı: üç dilimle yuvarlatılmış (bombe = kalınlığın %16'sı, config/book3d.php ile aynı).
+   Yan dilim: boy = √(1/3² + .16²) = .3697, açı = atan(.16 × 3) = 25.64° */
+.book3d--ciltli:not(.book3d--duz) .b3-sirt--1{
+	--gen: calc(var(--b3-d) * .3697);
+	background: linear-gradient(90deg, rgba(255,255,255,.12), rgba(30,20,40,.02) 55%, rgba(30,20,40,.2)), var(--b3-renk);
+	transform: translate3d(calc(var(--b3-w) / -2 - var(--b3-d) * .08), 0, calc(var(--b3-d) / 3)) rotateY(-64.36deg);
+}
+.book3d--ciltli:not(.book3d--duz) .b3-sirt--2{
+	--gen: calc(var(--b3-d) / 3 + .4cqw);
+	background: linear-gradient(90deg, rgba(30,20,40,.16), rgba(255,255,255,.12)), var(--b3-renk);
+	transform: translateX(calc(var(--b3-w) / -2 - var(--b3-d) * .16)) rotateY(-90deg);
+}
+.book3d--ciltli:not(.book3d--duz) .b3-sirt--3{
+	--gen: calc(var(--b3-d) * .3697 + .4cqw);
+	background: linear-gradient(90deg, rgba(30,20,40,.32), rgba(30,20,40,.16)), var(--b3-renk);
+	transform: translate3d(calc(var(--b3-w) / -2 - var(--b3-d) * .08), 0, calc(var(--b3-d) / -3)) rotateY(-115.64deg);
+}
+.book3d--ciltli:not(.book3d--duz) .b3-sirt-tepe{
+	--gen: calc(var(--b3-d) * .16 + var(--b3-karton));
+	background: linear-gradient(rgba(255,255,255,.26), rgba(255,255,255,.26)), var(--b3-renk);
+	clip-path: polygon(calc(var(--b3-d) * .16) 0, 100% 0, 100% 100%, calc(var(--b3-d) * .16) 100%, 0 66.67%, 0 33.33%);
+	transform: translate3d(calc((var(--b3-w) * -1 - var(--b3-d) * .16 + var(--b3-karton)) / 2), calc(var(--b3-h) / -2), 0) rotateX(90deg);
+}
+
+/* Yerdeki yumuşak gölge: kitabın oturduğu düzlemde, sola ve arkaya düşer */
+.book3d:not(.book3d--duz) .b3-golge{
+	--gen: calc(var(--b3-w) * 1.12);
+	--yuk: calc(var(--b3-d) + var(--b3-w) * .34);
+	background: radial-gradient(closest-side, rgba(52,34,62,.5), rgba(52,34,62,.3) 45%, rgba(52,34,62,.1) 75%, rgba(52,34,62,0));
+	transform: translate3d(calc(var(--b3-w) * -.02), calc(var(--b3-h) / 2), calc(var(--b3-w) * -.02)) rotateX(90deg);
+}
+.book3d--ciltsiz:not(.book3d--duz) .b3-golge{ opacity: .75; }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference){
+	a:hover > .book3d:not(.book3d--duz) .book3d__govde,
+	.nc-urun__kapak:hover > .book3d:not(.book3d--duz) .book3d__govde{
+		transform: rotateX(calc(var(--b3-egim) * -1)) rotateY(calc(var(--b3-donus) - 5deg));
+	}
+}
+@media (prefers-reduced-motion: reduce){
+	.book3d:not(.book3d--duz) .book3d__govde{ transition: none; }
+}
+/* Kitap sayfası: kapağa tıklayınca büyütme açılır */
+.nc-urun__kapak > .book3d{ cursor: zoom-in; }
+}

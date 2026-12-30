@@ -377,7 +377,7 @@ if($RsFiltre['cins']=="checkbox"){
 									<div class="yazar-kitap-resim" style="--kapak:url('<?php echo $kapakResim; ?>')">
 										<div class="kitap-kapak-sarmal">
 										<a href="<?php echo $url.$Rs['seoUrl'].'_'.$Rs['id'];?>.html" class="yazar-kitap-gorsel-link" title="<?php echo htmlspecialchars(urunBaslik($Rs), ENT_QUOTES, 'UTF-8'); ?>">
-										<img src="<?php echo $kapakResim; ?>" alt="<?php echo htmlspecialchars(urunBaslik($Rs), ENT_QUOTES, 'UTF-8'); ?>">
+										<?php echo urunBook3D($Rs, urunResim('',$Rs['id'],true,'default'), urunBaslik($Rs)); ?>
 										</a>
 										<?php echo kitapYoutubeIkon($Rs['video']); ?>
 										</div>
