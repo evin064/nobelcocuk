@@ -98,7 +98,7 @@ return array(
 	'home_blog_sub' => 'For those who love reading, discovering and learning...',
 	'home_note_dream' => 'Dream and start watching!',
 	'home_note_world' => 'Books, for a better world...',
-	'home_badge' => 'Dream Discover Read',
+	'home_badge' => "Dream\nDiscover\nRead",
 	'footer_categories' => 'CATEGORIES',
 	'footer_blog' => 'BLOG',
 	'footer_see_all' => 'See All',

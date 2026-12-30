@@ -98,7 +98,7 @@ return array(
 	'home_blog_sub' => 'Okumayı, keşfetmeyi, öğrenmeyi sevenler için...',
 	'home_note_dream' => 'Hayal kur ve izlemeye başla!',
 	'home_note_world' => 'Kitaplar, daha güzel bir dünya için...',
-	'home_badge' => 'Hayal et Keşfet Oku',
+	'home_badge' => "Hayal et\nKeşfet\nOku",
 	'footer_categories' => 'KATEGORİLER',
 	'footer_blog' => 'BLOG',
 	'footer_see_all' => 'Tümünü Gör',

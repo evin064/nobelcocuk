@@ -37,10 +37,14 @@ function ncKitapKarti($Rs, $sira){
 	$resim = urunResim($Rs['seoUrl'], $Rs['id'], true);
 	?>
 	<div class="nc-kitap">
-		<?php echo kitapYoutubeIkon($Rs['video']); ?>
-		<a class="nc-kitap__kapak" href="<?php echo ncE($link); ?>" style="--kapak:url('<?php echo ncE($resim); ?>')">
-			<img src="<?php echo ncE($resim); ?>" alt="<?php echo ncE($baslik); ?>" loading="lazy">
-		</a>
+		<div class="nc-kitap__sahne">
+			<div class="kitap-kapak-sarmal">
+				<a class="nc-kitap__kapak" href="<?php echo ncE($link); ?>">
+					<img src="<?php echo ncE($resim); ?>" alt="<?php echo ncE($baslik); ?>" loading="lazy">
+				</a>
+				<?php echo kitapYoutubeIkon($Rs['video']); ?>
+			</div>
+		</div>
 		<div class="nc-kitap__govde">
 			<span class="nc-kitap__yas"><?php echo $yas !== '' ? ncE($Rs['kategoriAdi']) : '&nbsp;'; ?></span>
 			<a class="nc-kitap__baslik" href="<?php echo ncE($link); ?>"><?php echo ncE($baslik); ?></a>

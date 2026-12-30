@@ -544,8 +544,7 @@ function kampanyaOranMetni(){
 
 // Kitabın gösterilecek fiyatları.
 // liste: taban fiyat (veritabanındaki liste fiyatı; yoksa satış fiyatı)
-// satis: ödenecek fiyat. Kampanya varsa taban fiyattan kampanya oranı düşülür; kitabın kendi
-//        satış fiyatı zaten daha düşükse o kullanılır (indirim üst üste binmez).
+// satis: ödenecek fiyat. Kampanya varsa taban fiyattan kampanya oranı düşülür.
 // indirimli: liste fiyatı üstü çizili gösterilmeli mi
 function kitapFiyatlari($Rs){
 	global $kampanyaOrani;
@@ -557,9 +556,7 @@ function kitapFiyatlari($Rs){
 	$taban = max($liste, $satis);
 	$oran = isset($kampanyaOrani) ? (int)$kampanyaOrani : 0;
 	if ($oran > 0 && $oran < 100 && $satis > 0) {
-		$kampanyali = round($taban * (1 - $oran / 100), 2);
-		if ($kampanyali < $satis)
-			$satis = $kampanyali;
+		$satis = round($taban * (1 - $oran / 100), 2);
 	}
 	return array(
 		'liste' => $taban,

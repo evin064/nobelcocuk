@@ -29,9 +29,9 @@ $ucretsizKargoLimiti="50.00";
 $kargoUcreti="7.00";
 $kapidaOdemeUcreti="6.00";
 $guvenlikDuzeyi=0;
-// Tüm kitaplarda geçerli indirim kampanyası (%). Kitaplar listesinde bant ve rozet, kitap sayfasında
-// fiyat kutusunda gösterilir. 0 yapılırsa kampanya yazıları gizlenir. Fiyat hesabını değiştirmez.
-$kampanyaOrani=30;
+// Tüm kitaplarda geçerli indirim kampanyası (%). Kitaplar listesinde rozet, kitap sayfasında
+// fiyat kutusunda gösterilir. Satış fiyatı liste fiyatından bu oranda düşülür. 0 yapılırsa kampanya kapanır.
+$kampanyaOrani=40;
 //$siparisDurumlar= array("","Onay Bekliyor","Tedarik Ediliyor","Paket Aşamasında","Teslimatta","İade Aşamasında","İade Edildi","İptal Edildi","Teslim Edildi");
 $siparisDurumlar= array("","Onay Bekliyor","Tedarik Ediliyor","Paket Aşamasında","Çıkış Biriminde","Kargoya Verildi","İade Aşamasında","İade Edildi","İptal Edildi","Teslim Edildi");
 $array;

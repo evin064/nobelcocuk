@@ -87,7 +87,7 @@
 	<script type="text/javascript">var website="<?=$url;?>";var tamWebSite="<?php echo str_replace('///','/',($url.'/'.$_SERVER['REQUEST_URI']));?>";var aramaHataMetni=<?php echo json_encode(_t('search_error'), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG); ?>;</script>
 	<script type="text/javascript" src="<?php url();?>js/java.js?v=011"></script>
 <script type="text/javascript" src="<?php echo $url;?>js/sliders.js?v=2"></script>
-<script type="text/javascript" src="<?php echo $url;?>templates/js/tema.js?v=009"></script>
+<script type="text/javascript" src="<?php echo $url;?>templates/js/tema.js?v=010"></script>
 <script type="text/javascript">
 $(document).ready(function(){
    $('#sesVideo').bind('contextmenu',function() { return false; });

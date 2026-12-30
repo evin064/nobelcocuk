@@ -258,9 +258,10 @@ body.nc-tema a.nc-ok:hover{ background: var(--nc-mor); color: #fff; }
 	font-family: var(--nc-el-font);
 	font-weight: 700;
 	font-size: 19px;
-	line-height: 1;
+	line-height: 1.12;
 	color: var(--nc-mor-koyu);
-	padding: 0 10px;
+	padding: 0 8px;
+	white-space: pre-line;
 }
 .nc-tabela:after{
 	content: '';
@@ -1057,36 +1058,37 @@ body.nc-tema .aramaSonucBos{ padding: 18px 12px; text-align: center; color: var(
 }
 .nc-kitap__kapak{
 	position: relative;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	aspect-ratio: 4 / 5;
-	padding: 16px;
+	display: block;
+	width: 100%;
+	height: auto;
+	padding: 0;
 	box-sizing: border-box;
-	border-radius: 16px;
-	background: var(--nc-kapak-cerceve);
-	overflow: hidden;
+	aspect-ratio: auto;
+	border-radius: 0;
+	background: none;
+	overflow: visible;
 }
 .nc-kitap__kapak img{
 	position: relative;
 	z-index: 1;
 	display: block;
-	width: auto;
+	width: 100%;
 	height: auto;
 	max-width: 100%;
-	max-height: 100%;
+	max-height: none;
 	object-fit: contain;
-	border-radius: 8px;
-	box-shadow: 0 10px 20px rgba(60, 30, 90, .18);
-	transition: translate .35s cubic-bezier(.34, 1.56, .64, 1);
+	border-radius: 2px;
+	box-shadow: 1px 0 0 rgba(40, 20, 50, .1), 3px 8px 16px rgba(67, 41, 90, .16);
+	transition: transform .25s ease, box-shadow .25s ease;
 }
 .nc-kitap:hover .nc-kitap__kapak img{ translate: 0 -4px; }
 .nc-kitap__govde{
-	flex: 1;
+	flex: 0 0 auto;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	min-height: 58px;
+	min-height: 0;
+	margin-top: auto;
 	padding: 12px 4px 2px;
 	box-sizing: border-box;
 	text-align: center;
@@ -1214,7 +1216,7 @@ body.nc-tema .kitaplarımız .kitaplar-grid .yazar-kitap-aciklama span.kitap-fiy
 	font-weight: 800;
 	color: var(--nc-mor);
 }
-body.nc-tema .kitaplarımız .kitaplar-grid{ gap: 26px 18px; padding-top: 6px; }
+body.nc-tema .kitaplarımız .kitaplar-grid{ gap: 40px 32px; padding-top: 6px; }
 body.nc-tema .kitaplarımız .baslik.kitaplar-sayfa-baslik strong{ font-family: var(--nc-baslik-font); color: var(--nc-mor-koyu); }
 body.nc-tema .kitaplarımız .kitaplar-liste-ust{ border-bottom: 2px dashed #e8dfd2; }
 
@@ -1420,6 +1422,14 @@ body.nc-tema .icerikDis.kategoriler > .kitaplarımız{ position: relative; z-ind
 		linear-gradient(180deg, var(--nc-mor-acik) 0%, var(--nc-krem) 100%);
 }
 .nc-oneri .uk-slider-container{ padding: 26px 8px 20px; margin: 0 -8px; }
+.nc-oneri .uk-slider-items.uk-grid-small,
+.nc-vitrin .uk-slider-items.uk-grid-small{
+	margin-left: -32px;
+}
+.nc-oneri .uk-slider-items.uk-grid-small > *,
+.nc-vitrin .uk-slider-items.uk-grid-small > *{
+	padding-left: 32px;
+}
 
 /* =========================================================
    VİDEO
@@ -2246,7 +2256,7 @@ body.nc-tema footer.nc-footer{
 }
 .nc-footer__tepeler{ position: relative; height: 120px; }
 .nc-footer__tepeler svg{ position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; display: block; }
-.nc-tabela--footer{ left: 7%; bottom: 46px; width: 84px; height: 84px; z-index: 2; transform-origin: 50% 140%; animation: nc-sallan 4s ease-in-out infinite; }
+.nc-tabela--footer{ left: 7%; bottom: 46px; width: 96px; height: 96px; z-index: 2; transform-origin: 50% 140%; animation: nc-sallan 4s ease-in-out infinite; }
 .nc-cicek{
 	position: absolute;
 	z-index: 1;
@@ -2266,7 +2276,7 @@ body.nc-tema footer.nc-footer{
 .nc-cicek--7{ left: 74%; color: #5db3e4; animation-delay: -.8s; }
 /* Sağdaki notun altında kalmasın diye en sola alındı */
 .nc-cicek--8{ left: 3%; width: 18px; color: #8a6a93; animation-delay: -1.8s; }
-.nc-tabela--footer span{ font-size: 17px; }
+.nc-tabela--footer span{ font-size: 14px; line-height: 1.15; }
 .nc-footer__govde{
 	position: relative;
 	z-index: 2;
@@ -2474,8 +2484,8 @@ body.nc-tema .devaminiOku{ color: var(--nc-mor); font-family: var(--nc-baslik-fo
 	.nc-footer__blog, .nc-footer__iletisim{ grid-column: 1 / -1; }
 	.nc-not--footer{ display: none; }
 	.nc-cicek--7, .nc-cicek--8{ display: none; }
-	.nc-tabela--footer{ width: 70px; height: 70px; bottom: 36px; }
-	.nc-tabela--footer span{ font-size: 14px; }
+	.nc-tabela--footer{ width: 82px; height: 82px; bottom: 36px; }
+	.nc-tabela--footer span{ font-size: 12px; line-height: 1.12; }
 }
 
 @media (max-width: 560px){
@@ -2487,8 +2497,8 @@ body.nc-tema .devaminiOku{ color: var(--nc-mor); font-family: var(--nc-baslik-fo
 	.nc-blog-liste--sayfa{ grid-template-columns: 1fr; }
 	.nc-ortak{ height: 80px; margin: 5px; padding: 0 2px; border-radius: 20px; }
 	.nc-ortak img{ width: 66px; }
-	.nc-kitap{ padding: 8px 8px 10px; border-radius: 20px; }
-	.nc-kitap__kapak{ padding: 11px; border-radius: 13px; }
+	.nc-kitap{ padding: 0; border-radius: 0; }
+	.nc-kitap__kapak{ padding: 0; border-radius: 0; }
 	.nc-kitap__govde{ min-height: 50px; padding-top: 10px; }
 	.nc-kitap__baslik{ font-size: 14px; }
 	.nc-footer__ic{ grid-template-columns: 1fr; text-align: center; }
@@ -2508,7 +2518,7 @@ body.nc-tema .devaminiOku{ color: var(--nc-mor); font-family: var(--nc-baslik-fo
 }
 @media (max-width: 900px){
 	body.nc-tema .kitaplarımız .container{ width: auto; max-width: 100%; padding: 0 16px; box-sizing: border-box; }
-	body.nc-tema .kitaplarımız .kitaplar-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+	body.nc-tema .kitaplarımız .kitaplar-grid{ grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
 	body.nc-tema .kitaplarımız .kitaplar-liste-ust{ align-items: center; }
 	body.nc-tema .kitaplarımız .listeUst{ flex: 1 1 100%; margin-left: 0; }
 	body.nc-tema .kitaplarımız .baslik.kitaplar-sayfa-baslik strong{ font-size: 24px; }
@@ -3806,9 +3816,8 @@ body.nc-tema .icerikDis.kategoriler .filtreler li a{ color: var(--nc-metin) !imp
 .nc-bolum.nc-yol{ padding-bottom: 90px; }
 /* Köşedeki ev yalnızca kategorilerin yanında yer varsa görünür */
 /* =========================================================
-   KİTAP KARTLARI: sitenin her yerinde aynı kart. Kapak alanı
-   hep aynı boyda; kapak sığmadığı yerde boşluğu kapağın kendi
-   bulanık hâli doldurur (--kapak, kart HTML'inde verilir).
+   KİTAP KARTLARI: kapak kendi oranı (yatay/dikey), arkasında
+   bulanık zemin yok.
    ========================================================= */
 .nc-kitap,
 body.nc-tema .row.yazar-kitap,
@@ -3828,61 +3837,134 @@ body.nc-tema .kitaplarımız .kitaplar-grid .row.yazar-kitap:hover{
 .nc-kitap{ rotate: 0deg; }
 .nc-kitap:before{ content: none; }
 body.nc-tema .row.yazar-kitap > .col{ padding: 0; margin: 0; }
-.nc-kitap__kapak,
+body.nc-tema .nc-oneri .uk-slider-items,
+body.nc-tema .nc-vitrin .uk-slider-items{
+	display: flex;
+	align-items: stretch;
+}
+body.nc-tema .nc-oneri .uk-slider-items > li,
+body.nc-tema .nc-vitrin .uk-slider-items > li{
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	align-self: stretch;
+	height: auto;
+}
+body.nc-tema .nc-oneri .uk-slider-items > li .nc-kitap,
+body.nc-tema .nc-vitrin .uk-slider-items > li .nc-kitap{
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	width: 100%;
+	min-height: 100%;
+	height: auto;
+	align-self: stretch;
+}
+body.nc-tema .nc-oneri .nc-kitap__sahne,
+body.nc-tema .nc-vitrin .nc-kitap__sahne{
+	flex: 1 1 auto;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+body.nc-tema .nc-oneri .nc-kitap__govde,
+body.nc-tema .nc-vitrin .nc-kitap__govde{
+	flex: 0 0 auto;
+	margin-top: auto;
+}
+.nc-kitap,
+body.nc-tema .row.yazar-kitap,
+body.nc-tema .kitaplarımız .kitaplar-grid .row.yazar-kitap{
+	display: flex;
+	flex-direction: column;
+	align-self: stretch;
+	height: auto;
+}
+body.nc-tema .row.yazar-kitap > .col{
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	height: auto;
+	min-height: 0;
+}
+.nc-kitap__sahne,
 body.nc-tema .row.yazar-kitap .yazar-kitap-resim{
 	position: relative;
 	isolation: isolate;
+	flex: 1 1 auto;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	aspect-ratio: 4 / 5;
+	aspect-ratio: auto;
+	width: 100%;
 	min-height: 0;
 	margin: 0;
 	padding: 0;
-	border-radius: 18px;
-	background: #e6ddcf;
-	box-shadow: 0 6px 18px rgba(67, 41, 90, .14);
-	overflow: hidden;
-	transition: transform .25s ease, box-shadow .25s ease;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
+	overflow: visible;
+	transition: none;
+}
+.nc-kitap__kapak{
+	display: block;
+	width: 100%;
+	height: auto;
+	margin: 0;
+	padding: 0;
+	aspect-ratio: auto;
+	overflow: visible;
+	border-radius: 0;
+	background: none;
+	box-shadow: none;
 }
 .nc-kitap__kapak:before,
 body.nc-tema .row.yazar-kitap .yazar-kitap-resim:before{
-	content: '';
-	position: absolute;
-	inset: -24px;
-	z-index: -1;
-	background: var(--kapak) center / cover no-repeat;
-	filter: blur(16px) saturate(.9);
+	content: none;
+	display: none;
 }
 .nc-kitap:hover .nc-kitap__kapak,
-body.nc-tema .row.yazar-kitap:hover .yazar-kitap-resim{ transform: translateY(-5px); box-shadow: 0 14px 28px rgba(67, 41, 90, .2); }
+body.nc-tema .row.yazar-kitap:hover .yazar-kitap-resim{ transform: none; box-shadow: none; }
+.nc-kitap .kitap-kapak-sarmal,
 body.nc-tema .row.yazar-kitap .kitap-kapak-sarmal,
 body.nc-tema .row.yazar-kitap .yazar-kitap-gorsel-link,
 body.nc-tema .row.yazar-kitap .nc-kapak-link{
-	position: static;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	position: relative;
+	display: block;
 	width: 100%;
-	height: 100%;
+	height: auto;
 	margin: 0;
 	padding: 0;
 }
 .nc-kitap__kapak img,
 body.nc-tema .row.yazar-kitap .yazar-kitap-resim img{
+	display: block;
 	width: 100%;
-	height: 100%;
+	height: auto;
 	max-width: 100%;
-	max-height: 100%;
+	max-height: none;
 	margin: 0;
 	object-fit: contain;
-	border-radius: 0;
-	box-shadow: none;
+	object-position: center;
+	border-radius: 2px;
+	box-shadow: 1px 0 0 rgba(40, 20, 50, .1), 3px 8px 16px rgba(67, 41, 90, .16);
+	background: none;
+	transition: transform .25s ease, box-shadow .25s ease;
 }
 .nc-kitap:hover .nc-kitap__kapak img,
-body.nc-tema .row.yazar-kitap:hover .yazar-kitap-resim img{ translate: none; }
+body.nc-tema .row.yazar-kitap:hover .yazar-kitap-resim img{
+	translate: none;
+	transform: translateY(-5px);
+	box-shadow: 1px 0 0 rgba(40, 20, 50, .12), 6px 14px 24px rgba(67, 41, 90, .2);
+}
 .nc-kitap__govde,
-body.nc-tema .row.yazar-kitap .yazar-kitap-aciklama{ align-items: flex-start; min-height: 0; padding: 14px 4px 4px; box-sizing: border-box; }
+body.nc-tema .row.yazar-kitap .yazar-kitap-aciklama{
+	flex: 0 0 auto;
+	align-items: flex-start;
+	min-height: 0;
+	padding: 14px 4px 4px;
+	box-sizing: border-box;
+}
 body.nc-tema .kitaplarımız .kitaplar-grid .yazar-kitap-aciklama{ align-items: center; gap: 4px; padding-bottom: 10px; }
 body.nc-tema .kitaplarımız .kitaplar-grid .yazar-kitap-aciklama span.kitap-fiyat--indirimli{ flex-direction: row; justify-content: center; align-items: baseline; gap: 8px; color: var(--nc-pembe); }
 /* Yaş adın üstünde, indirim fiyatın yanında; kapağın üstünde yalnız video düğmesi */
@@ -3913,17 +3995,17 @@ body.nc-tema .nc-kitap .kitap-youtube-ikon,
 body.nc-tema .row.yazar-kitap .kitap-youtube-ikon{ position: absolute; top: auto; right: 10px; left: auto; bottom: 10px; z-index: 3; width: 28px; height: 28px; font-size: 14px; box-shadow: none; }
 @media (max-width: 640px){
 	.nc-kitap__kapak,
-	body.nc-tema .row.yazar-kitap .yazar-kitap-resim{ padding: 0; border-radius: 14px; }
+	body.nc-tema .row.yazar-kitap .yazar-kitap-resim{ padding: 0; border-radius: 0; background: none; }
+	.nc-kitap__kapak img,
+	body.nc-tema .row.yazar-kitap .yazar-kitap-resim img{ border-radius: 2px; }
 	body.nc-tema .kitaplarımız .kitaplar-grid .yazar-kitap-aciklama span.kitap-fiyat--indirimli{ gap: 5px; }
 	.nc-kampanya-rozet{ padding: 2px 5px; font-size: 11px; }
 	body.nc-tema .nc-kitap .kitap-youtube-ikon,
 	body.nc-tema .row.yazar-kitap .kitap-youtube-ikon{ right: 7px; bottom: 7px; }
 }
 
-body.nc-tema .nc-kitap .kitap-youtube-ikon{ position: relative; right: auto; bottom: auto; grid-area: 1 / 1; align-self: end; justify-self: end; margin: 0 10px 10px 0; }
-.nc-kitap{ display: grid; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 1fr); }
-.nc-kitap__kapak{ grid-area: 1 / 1; }
-.nc-kitap__govde{ grid-area: 2 / 1; }
+body.nc-tema .nc-kitap .kitap-youtube-ikon{ position: absolute; right: 10px; bottom: 10px; margin: 0; }
+.nc-kitap__govde{ margin-top: auto; }
 /* İki satırlık adlar yanındaki kartı kaydırmasın */
 body.nc-tema .row.yazar-kitap .yazar-kitap-aciklama{ min-height: 62px; }
 
@@ -4124,4 +4206,2672 @@ body.nc-tema .kitap-detay .urunSepeteEkle{ padding: 12px 24px; font-size: 15px; 
 	.nc-hero .uk-slider-container{ border-radius: 0 0 22px 22px; }
 	.nc-hero .nc-noktalar{ bottom: -28px; }
 	.nc-etiket{ font-size: 14px; }
+}
+
+/* Kitap sayfası: kapak görselinden alınan tonlar */
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk{
+	background: var(--kapak-zemin);
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__yol a,
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__kisiler a{
+	color: var(--kapak-ana);
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__yol a:hover,
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__kisiler a:hover{
+	color: var(--kapak-koyu);
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__rozet{
+	background: var(--kapak-ana);
+	color: #fff;
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__baslik,
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__satin .fiyat,
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__satin--indirimli .fiyat,
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__bolum-baslik{
+	color: var(--kapak-koyu);
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__satin-satir{
+	background: var(--kapak-yumusak) !important;
+	box-shadow: 0 8px 24px rgba(40, 32, 28, .1);
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__indirim-rozet,
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__indirim-rozet--fiyat-karti{
+	background: var(--kapak-ana);
+	box-shadow: none;
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .urunSepeteEkle,
+body.nc-tema .kitap-detay.nc-kapak-renk .urunSepeteEkle--yakinda{
+	background: var(--kapak-ana);
+	box-shadow: 0 3px 10px rgba(40, 32, 28, .16);
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .urunSepeteEkle:hover,
+body.nc-tema .kitap-detay.nc-kapak-renk .urunSepeteEkle--yakinda:hover{
+	background: var(--kapak-koyu);
+	box-shadow: 0 8px 20px rgba(40, 32, 28, .2);
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__ozellikler .kitapBilgiler > li{
+	border-bottom-color: var(--kapak-cizgi);
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__ozellikler .kitapBilgiler > li > span:first-of-type i,
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__ozellikler .kitapBilgiler > li > span:last-of-type a{
+	color: var(--kapak-ana);
+	opacity: 1;
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__bolum-baslik > i,
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__kucukler .nc-urun__bolum-baslik > i,
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__bolum-baslik--hakkinda > i{
+	background: var(--kapak-ana);
+}
+body.nc-tema .kitap-detay.nc-kapak-renk .nc-urun__kapak img{
+	box-shadow: 0 14px 34px rgba(40, 32, 28, .22);
+}
+
+/* Kaptan Homini ve Denizci Şahin Göz: kitap çizimleriyle arka plan */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--homini,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--homini{
+	background: #fdf4f2;
+}
+body.nc-tema .nc-homini-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-homini-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-homini-arka__tekne{
+	right: 8px;
+	top: 108px;
+	width: min(360px, 26vw);
+	opacity: .94;
+	-webkit-mask-image: radial-gradient(ellipse at 58% 46%, #000 54%, transparent 80%);
+	mask-image: radial-gradient(ellipse at 58% 46%, #000 54%, transparent 80%);
+}
+body.nc-tema .nc-urun--homini .nc-urun__kap{
+	z-index: 1;
+}
+body.nc-tema .nc-urun--homini .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1280px){
+	body.nc-tema .nc-homini-arka__tekne{ width: 220px; right: -48px; top: 130px; opacity: .66; }
+}
+@media (max-width: 700px){
+	body.nc-tema .nc-homini-arka__tekne{ width: 150px; right: -28px; top: 42px; opacity: .55; }
+}
+
+/* Ziyaret: tilki çizimi, kenarlar yumuşak */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ziyaret,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ziyaret{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ziyaret-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ziyaret-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ziyaret-arka__orman{
+	right: 8px;
+	top: 48px;
+	width: 340px;
+	mix-blend-mode: multiply;
+	opacity: .96;
+	-webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 48%, #000 48%, transparent 86%);
+	mask-image: radial-gradient(ellipse 76% 74% at 50% 48%, #000 48%, transparent 86%);
+}
+body.nc-tema .nc-urun--ziyaret .nc-urun__kap,
+body.nc-tema .nc-urun--ziyaret .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ziyaret-arka__orman{ width: 250px; right: 6px; top: 64px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ziyaret-arka{ display: none; }
+}
+
+/* Defolu Beşli: ev çizimi sayfa zeminine yumuşak geçişle oturur */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--defolu,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--defolu{
+	background: #f8f4ea;
+}
+body.nc-tema .nc-defolu-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-defolu-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-defolu-arka__ev{
+	right: 16px;
+	top: 16px;
+	width: min(380px, 24vw);
+	opacity: .98;
+}
+body.nc-tema .nc-urun--defolu .nc-urun__kap,
+body.nc-tema .nc-urun--defolu .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1280px){
+	body.nc-tema .nc-defolu-arka__ev{ width: 230px; right: -18px; top: 64px; opacity: .74; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-defolu-arka{ display: none; }
+}
+
+/* Pantolonlu Kedi: üç çizim sağ kenarda yumuşak geçişle durur */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--kedi,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--kedi{
+	background: #f7f4f1;
+}
+body.nc-tema .nc-kedi-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-kedi-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-kedi-arka__kosu{ right: 64px; top: 64px; width: 248px; }
+body.nc-tema .nc-kedi-arka__uyku{ right: 72px; top: 292px; width: 236px; }
+body.nc-tema .nc-kedi-arka__dusme{ right: 58px; top: 492px; width: 228px; }
+body.nc-tema .nc-urun--kedi .nc-urun__kap,
+body.nc-tema .nc-urun--kedi .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-kedi-arka__kosu{ width: 128px; right: 10px; top: 48px; opacity: .92; }
+	body.nc-tema .nc-kedi-arka__uyku{ width: 122px; right: 14px; top: 164px; opacity: .92; }
+	body.nc-tema .nc-kedi-arka__dusme{ width: 120px; right: 8px; top: 262px; opacity: .92; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-kedi-arka{ display: none; }
+}
+
+/* Kırmızı Çiçeklerimiz: çiçekli kız, kenarlar yumuşak */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--cicek,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--cicek{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-cicek-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-cicek-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-cicek-arka__okuyan{
+	right: 12px;
+	top: 36px;
+	width: 300px;
+	mix-blend-mode: multiply;
+	opacity: .96;
+	-webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 46%, #000 50%, transparent 88%);
+	mask-image: radial-gradient(ellipse 78% 76% at 50% 46%, #000 50%, transparent 88%);
+}
+body.nc-tema .nc-urun--cicek .nc-urun__kap,
+body.nc-tema .nc-urun--cicek .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-cicek-arka__okuyan{ width: 220px; right: 8px; top: 52px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-cicek-arka{ display: none; }
+}
+
+/* Son Bir Mektup: iskele çizimi sayfa zeminine yumuşak geçişle oturur */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--mektup,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--mektup{
+	background: #f4f7f7;
+}
+body.nc-tema .nc-mektup-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-mektup-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-mektup-arka__iskele{
+	right: 20px;
+	top: 44px;
+	width: 470px;
+}
+body.nc-tema .nc-urun--mektup .nc-urun__kap,
+body.nc-tema .nc-urun--mektup .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-mektup-arka__iskele{ width: 240px; right: 8px; top: 52px; opacity: .92; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-mektup-arka{ display: none; }
+}
+
+/* Geceyarısı Panayırı: mavi hayvan çizimleri, kenarlar yumuşak */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--panayir,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--panayir{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-panayir-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-panayir-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-panayir-arka__atli{
+	right: 4px;
+	top: 48px;
+	width: 440px;
+	mix-blend-mode: multiply;
+	opacity: .96;
+	-webkit-mask-image: radial-gradient(ellipse 76% 72% at 52% 48%, #000 46%, transparent 86%);
+	mask-image: radial-gradient(ellipse 76% 72% at 52% 48%, #000 46%, transparent 86%);
+}
+body.nc-tema .nc-urun--panayir .nc-urun__kap,
+body.nc-tema .nc-urun--panayir .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-panayir-arka__atli{ width: 300px; right: 4px; top: 64px; opacity: .92; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-panayir-arka{ display: none; }
+}
+
+/* Lizzy ve Bulut: bulut tutan çocuk, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--lizzy,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--lizzy{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-lizzy-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-lizzy-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-lizzy-arka__kiz{
+	right: 4px;
+	top: 16px;
+	width: 380px;
+	opacity: .96;
+	-webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 46%, #000 46%, transparent 86%);
+	mask-image: radial-gradient(ellipse 78% 72% at 50% 46%, #000 46%, transparent 86%);
+}
+body.nc-tema .nc-urun--lizzy .nc-urun__kap,
+body.nc-tema .nc-urun--lizzy .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-lizzy-arka__kiz{ width: 270px; right: 0; top: 40px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-lizzy-arka{ display: none; }
+}
+
+/* Pera'nın Sihirli Operası: yalnızca sarı yıldızlar ve el, mavi zemin yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--pera,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--pera{
+	background: #fdfaee;
+}
+body.nc-tema .nc-pera-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-pera-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-pera-arka__yildiz{
+	right: 8px;
+	top: 36px;
+	width: 420px;
+	opacity: .96;
+}
+body.nc-tema .nc-urun--pera .nc-urun__kap,
+body.nc-tema .nc-urun--pera .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-pera-arka__yildiz{ width: 280px; right: 6px; top: 52px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-pera-arka{ display: none; }
+}
+
+/* Ringo Dünyayı Kurtarıyor: banjolu kaz, sokak sahnesi yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ringo,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ringo{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ringo-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ringo-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ringo-arka__kaz{
+	right: 18px;
+	top: 52px;
+	width: 280px;
+	opacity: .96;
+}
+body.nc-tema .nc-urun--ringo .nc-urun__kap,
+body.nc-tema .nc-urun--ringo .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ringo-arka__kaz{ width: 190px; right: 10px; top: 72px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ringo-arka{ display: none; }
+}
+
+/* Toprak - Elementlerle Oynuyorum: çocuk çizimi, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--toprak,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--toprak{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-toprak-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-toprak-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-toprak-arka__cocuk{
+	right: 28px;
+	top: 72px;
+	width: 230px;
+	mix-blend-mode: multiply;
+	opacity: .92;
+}
+body.nc-tema .nc-urun--toprak .nc-urun__kap,
+body.nc-tema .nc-urun--toprak .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-toprak-arka__cocuk{ width: 160px; right: 12px; top: 88px; opacity: .88; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-toprak-arka{ display: none; }
+}
+
+/* Gece Bahçıvanı: bisikletli kız, ağaç sahnesi yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--gece,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--gece{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-gece-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-gece-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-gece-arka__cocuk{
+	right: 12px;
+	top: 40px;
+	width: 270px;
+	opacity: .96;
+}
+body.nc-tema .nc-urun--gece .nc-urun__kap,
+body.nc-tema .nc-urun--gece .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-gece-arka__cocuk{ width: 190px; right: 8px; top: 56px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-gece-arka{ display: none; }
+}
+
+/* Gökyüzünden Düşen: örümcek, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--gokyuzu,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--gokyuzu{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-gokyuzu-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-gokyuzu-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-gokyuzu-arka__orumcek{
+	right: 4px;
+	top: 48px;
+	width: 440px;
+	opacity: .94;
+	-webkit-mask-image: radial-gradient(ellipse 72% 70% at 52% 50%, #000 38%, transparent 78%);
+	mask-image: radial-gradient(ellipse 72% 70% at 52% 50%, #000 38%, transparent 78%);
+}
+body.nc-tema .nc-urun--gokyuzu .nc-urun__kap,
+body.nc-tema .nc-urun--gokyuzu .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-gokyuzu-arka__orumcek{ width: 300px; right: 4px; top: 64px; opacity: .9; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-gokyuzu-arka{ display: none; }
+}
+
+/* Beş Duyu: fırçalı kız, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--duyu,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--duyu{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-duyu-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-duyu-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-duyu-arka__kiz{
+	right: 12px;
+	top: 64px;
+	width: 320px;
+	mix-blend-mode: multiply;
+	opacity: .94;
+}
+body.nc-tema .nc-urun--duyu .nc-urun__kap,
+body.nc-tema .nc-urun--duyu .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-duyu-arka__kiz{ width: 230px; right: 8px; top: 80px; opacity: .9; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-duyu-arka{ display: none; }
+}
+
+/* İlk Kar: pembe çiçekler, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ilkkar,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ilkkar{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ilkkar-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ilkkar-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ilkkar-arka__cicek{
+	right: -8px;
+	top: 48px;
+	width: 460px;
+	mix-blend-mode: multiply;
+	opacity: .94;
+	-webkit-mask-image: radial-gradient(ellipse 72% 78% at 62% 52%, #000 42%, transparent 82%);
+	mask-image: radial-gradient(ellipse 72% 78% at 62% 52%, #000 42%, transparent 82%);
+}
+body.nc-tema .nc-urun--ilkkar .nc-urun__kap,
+body.nc-tema .nc-urun--ilkkar .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ilkkar-arka__cicek{ width: 320px; right: 0; top: 64px; opacity: .9; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ilkkar-arka{ display: none; }
+}
+
+/* Aramak: uzanan çocuk, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--aramak,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--aramak{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-aramak-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-aramak-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-aramak-arka__cocuk{
+	right: -4px;
+	top: 48px;
+	width: 440px;
+	opacity: .96;
+	-webkit-mask-image: radial-gradient(ellipse 74% 72% at 58% 50%, #000 40%, transparent 80%);
+	mask-image: radial-gradient(ellipse 74% 72% at 58% 50%, #000 40%, transparent 80%);
+}
+body.nc-tema .nc-urun--aramak .nc-urun__kap,
+body.nc-tema .nc-urun--aramak .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-aramak-arka__cocuk{ width: 300px; right: 0; top: 64px; opacity: .92; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-aramak-arka{ display: none; }
+}
+
+/* Gülmeyi Herkese Öğreten Çocuk: sandalyedeki çocuk, kenarlar yumuşak */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--gulme,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--gulme{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-gulme-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-gulme-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-gulme-arka__cocuk{
+	right: 16px;
+	top: 36px;
+	width: 280px;
+	mix-blend-mode: multiply;
+	opacity: .96;
+	-webkit-mask-image: radial-gradient(ellipse 76% 74% at 50% 48%, #000 48%, transparent 86%);
+	mask-image: radial-gradient(ellipse 76% 74% at 50% 48%, #000 48%, transparent 86%);
+}
+body.nc-tema .nc-urun--gulme .nc-urun__kap,
+body.nc-tema .nc-urun--gulme .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-gulme-arka__cocuk{ width: 210px; right: 10px; top: 52px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-gulme-arka{ display: none; }
+}
+
+/* Sen Gelmeden Önce: aile çizimi, iç sayfa taramasından daha küçük */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--sengelmeden,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--sengelmeden{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-sengelmeden-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-sengelmeden-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-sengelmeden-arka__aile{
+	right: 8px;
+	top: 48px;
+	width: 360px;
+	mix-blend-mode: multiply;
+	opacity: .94;
+}
+body.nc-tema .nc-urun--sengelmeden .nc-urun__kap,
+body.nc-tema .nc-urun--sengelmeden .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-sengelmeden-arka__aile{ width: 260px; right: 6px; top: 64px; opacity: .9; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-sengelmeden-arka{ display: none; }
+}
+
+/* Ağaçtaki Top: koşan çocuk, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--agac,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--agac{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-agac-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-agac-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-agac-arka__cocuk{
+	right: 16px;
+	top: 80px;
+	width: 320px;
+	opacity: .96;
+}
+body.nc-tema .nc-urun--agac .nc-urun__kap,
+body.nc-tema .nc-urun--agac .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-agac-arka__cocuk{ width: 260px; right: 6px; top: 84px; opacity: .9; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-agac-arka{ display: none; }
+}
+
+/* Uykusuz Fare: kıvrılmış fare, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--fare,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--fare{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-fare-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-fare-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-fare-arka__fare{
+	right: 4px;
+	top: 56px;
+	width: 400px;
+	opacity: .96;
+	-webkit-mask-image: radial-gradient(ellipse 72% 70% at 52% 48%, #000 40%, transparent 80%);
+	mask-image: radial-gradient(ellipse 72% 70% at 52% 48%, #000 40%, transparent 80%);
+}
+body.nc-tema .nc-urun--fare .nc-urun__kap,
+body.nc-tema .nc-urun--fare .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-fare-arka__fare{ width: 280px; right: 4px; top: 72px; opacity: .92; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-fare-arka{ display: none; }
+}
+
+/* Üşüyen Ejderha: turuncu ejderha, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ejderha,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ejderha{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ejderha-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ejderha-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ejderha-arka__ejderha{
+	right: 18px;
+	top: 36px;
+	width: 250px;
+	opacity: .96;
+}
+body.nc-tema .nc-urun--ejderha .nc-urun__kap,
+body.nc-tema .nc-urun--ejderha .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ejderha-arka__ejderha{ width: 180px; right: 10px; top: 52px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ejderha-arka{ display: none; }
+}
+
+/* Renklerin İzinde: sallanan sandalyedeki tavşan, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--renk,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--renk{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-renk-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-renk-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-renk-arka__tavsan{
+	right: 16px;
+	top: 40px;
+	width: 260px;
+	opacity: .96;
+}
+body.nc-tema .nc-urun--renk .nc-urun__kap,
+body.nc-tema .nc-urun--renk .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-renk-arka__tavsan{ width: 190px; right: 8px; top: 56px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-renk-arka{ display: none; }
+}
+
+/* Çocuk Nedir: şemsiye tutan kız, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--cocuknedir,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--cocuknedir{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-cocuknedir-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-cocuknedir-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-cocuknedir-arka__kiz{
+	right: 8px;
+	top: 36px;
+	width: 280px;
+	mix-blend-mode: multiply;
+	opacity: .96;
+	-webkit-mask-image: radial-gradient(ellipse 76% 72% at 50% 46%, #000 48%, transparent 86%);
+	mask-image: radial-gradient(ellipse 76% 72% at 50% 46%, #000 48%, transparent 86%);
+}
+body.nc-tema .nc-urun--cocuknedir .nc-urun__kap,
+body.nc-tema .nc-urun--cocuknedir .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-cocuknedir-arka__kiz{ width: 200px; right: 6px; top: 52px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-cocuknedir-arka{ display: none; }
+}
+
+/* Daha Neler: kartal çizimi sayfa zeminine yumuşak geçişle oturur */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--neler,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--neler{
+	background: #f4f7fb;
+}
+body.nc-tema .nc-neler-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-neler-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-neler-arka__kartal{
+	right: 6px;
+	top: 6px;
+	width: 420px;
+}
+body.nc-tema .nc-urun--neler .nc-urun__kap,
+body.nc-tema .nc-urun--neler .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-neler-arka__kartal{ width: 280px; right: 6px; top: 18px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-neler-arka{ display: none; }
+}
+
+/* O Gün: kuş çizimi sayfa zeminine yumuşak geçişle oturur */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ogun,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ogun{
+	background: #f5f8fb;
+}
+body.nc-tema .nc-ogun-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ogun-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ogun-arka__kus{
+	right: 18px;
+	top: 18px;
+	width: 360px;
+}
+body.nc-tema .nc-urun--ogun .nc-urun__kap,
+body.nc-tema .nc-urun--ogun .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ogun-arka__kus{ width: 240px; right: 8px; top: 28px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ogun-arka{ display: none; }
+}
+
+/* Okyanus Gökyüzüyle Buluştuğunda: tekne, kabuk adası yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--okyanus,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--okyanus{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-okyanus-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-okyanus-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-okyanus-arka__tekne{
+	right: 8px;
+	top: 70px;
+	width: 360px;
+	opacity: .94;
+	-webkit-mask-image: radial-gradient(ellipse 72% 70% at 52% 52%, #000 36%, transparent 78%);
+	mask-image: radial-gradient(ellipse 72% 70% at 52% 52%, #000 36%, transparent 78%);
+}
+body.nc-tema .nc-urun--okyanus .nc-urun__kap,
+body.nc-tema .nc-urun--okyanus .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-okyanus-arka__tekne{ width: 240px; right: 6px; top: 80px; opacity: .9; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-okyanus-arka{ display: none; }
+}
+
+/* Güneşi Beklerken: leopar çizimi sayfa zeminine yumuşak geçişle oturur */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--gunes,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--gunes{
+	background: #f6f7f1;
+}
+body.nc-tema .nc-gunes-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-gunes-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-gunes-arka__leopar{
+	right: 8px;
+	top: 10px;
+	width: 500px;
+}
+body.nc-tema .nc-urun--gunes .nc-urun__kap,
+body.nc-tema .nc-urun--gunes .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-gunes-arka__leopar{ width: 290px; right: 6px; top: 22px; opacity: .94; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-gunes-arka{ display: none; }
+}
+
+/* Ahşap 24 Yaratıcı El İşi: yalnızca oturan kız, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ahsap,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ahsap{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ahsap-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ahsap-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ahsap-arka__kiz{
+	right: 28px;
+	top: 88px;
+	width: 250px;
+	mix-blend-mode: multiply;
+	opacity: .92;
+}
+body.nc-tema .nc-urun--ahsap .nc-urun__kap,
+body.nc-tema .nc-urun--ahsap .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ahsap-arka__kiz{ width: 170px; right: 10px; top: 96px; opacity: .88; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ahsap-arka{ display: none; }
+}
+
+/* Su - Elementlerle Oynuyorum: kız ve sal çizimi, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--su,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--su{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-su-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-su-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-su-arka__kiz{
+	right: 24px;
+	top: 72px;
+	width: 270px;
+	mix-blend-mode: multiply;
+	opacity: .92;
+}
+body.nc-tema .nc-urun--su .nc-urun__kap,
+body.nc-tema .nc-urun--su .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-su-arka__kiz{ width: 180px; right: 10px; top: 88px; opacity: .88; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-su-arka{ display: none; }
+}
+
+/* Mine ve Maksi: zıplayan köpek, iç sayfa taraması yok */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--maksi,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--maksi{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-maksi-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-maksi-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-maksi-arka__kopek{
+	right: 72px;
+	top: 58px;
+	width: 310px;
+	opacity: .96;
+	-webkit-mask-image: radial-gradient(ellipse 66% 70% at 54% 44%, #000 28%, transparent 74%);
+	mask-image: radial-gradient(ellipse 66% 70% at 54% 44%, #000 28%, transparent 74%);
+}
+body.nc-tema .nc-urun--maksi .nc-urun__kap,
+body.nc-tema .nc-urun--maksi .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-maksi-arka__kopek{ width: 200px; right: 28px; top: 80px; opacity: .92; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-maksi-arka{ display: none; }
+}
+
+/* Diğer görselleri olan kitaplar: seçilen iç sayfa çizimi sağ üstte, yazıların arkasında durur */
+body.nc-tema .nc-galeri-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-galeri-arka img{
+	position: absolute;
+	right: -8px;
+	top: 4px;
+	display: block;
+	width: 520px;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	opacity: .94;
+	-webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 14%, #000 34%);
+	mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.45) 14%, #000 34%);
+}
+body.nc-tema .nc-urun--galeri .nc-urun__kap,
+body.nc-tema .nc-urun--galeri .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-galeri-arka img{
+		right: -4px;
+		top: 8px;
+		width: 360px;
+		opacity: .9;
+	}
+}
+@media (max-width: 1100px){
+	body.nc-tema .nc-galeri-arka img{
+		width: 280px;
+		opacity: .82;
+	}
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-galeri-arka{ display: none; }
+}
+
+/* Zamanın Aktığı Yer: tren çizimi, zemin sayfa kremiyle aynı, çapraz */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--zaman,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--zaman{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-zaman-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-zaman-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-zaman-arka__tren{
+	right: -8px;
+	top: 86px;
+	width: 500px;
+	opacity: .98;
+	transform: rotate(-16deg);
+	transform-origin: center center;
+	-webkit-mask-image: radial-gradient(ellipse 90% 82% at 52% 50%, #000 62%, transparent 94%);
+	mask-image: radial-gradient(ellipse 90% 82% at 52% 50%, #000 62%, transparent 94%);
+}
+body.nc-tema .nc-urun--zaman .nc-urun__kap,
+body.nc-tema .nc-urun--zaman .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-zaman-arka__tren{ width: 340px; right: -16px; top: 104px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-zaman-arka{ display: none; }
+}
+
+/* Bukalemunun Rüyaları: araba çizimi, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--bukalemun,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--bukalemun{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-bukalemun-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-bukalemun-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-bukalemun-arka__araba{
+	right: 8px;
+	top: 118px;
+	width: 380px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 82% at 52% 50%, #000 62%, transparent 94%);
+	mask-image: radial-gradient(ellipse 90% 82% at 52% 50%, #000 62%, transparent 94%);
+}
+body.nc-tema .nc-urun--bukalemun .nc-urun__kap,
+body.nc-tema .nc-urun--bukalemun .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-bukalemun-arka__araba{ width: 280px; right: 6px; top: 128px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-bukalemun-arka{ display: none; }
+}
+
+/* 1 Numaralı Yarış Arabası: araba çizimi, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--yaris,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--yaris{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-yaris-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-yaris-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-yaris-arka__araba{
+	right: 4px;
+	top: 36px;
+	width: 340px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 82% 80% at 52% 48%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 82% 80% at 52% 48%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--yaris .nc-urun__kap,
+body.nc-tema .nc-urun--yaris .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-yaris-arka__araba{ width: 250px; right: 4px; top: 52px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-yaris-arka{ display: none; }
+}
+
+/* İspinoz Kuşu Nasıl Renklendi: renkli kuşlar, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ispinoz,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ispinoz{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ispinoz-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ispinoz-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ispinoz-arka__kuslar{
+	right: 18px;
+	top: 28px;
+	width: 300px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 84% 82% at 54% 48%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 84% 82% at 54% 48%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--ispinoz .nc-urun__kap,
+body.nc-tema .nc-urun--ispinoz .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ispinoz-arka__kuslar{ width: 220px; right: 12px; top: 48px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ispinoz-arka{ display: none; }
+}
+
+/* Sesimiz Bağırmak İçin Değildir: parmak kuklaları, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--sesimiz,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--sesimiz{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-sesimiz-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-sesimiz-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-sesimiz-arka__kukla{
+	right: 4px;
+	top: 88px;
+	width: 400px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 84% at 52% 48%, #000 60%, transparent 94%);
+	mask-image: radial-gradient(ellipse 90% 84% at 52% 48%, #000 60%, transparent 94%);
+}
+body.nc-tema .nc-urun--sesimiz .nc-urun__kap,
+body.nc-tema .nc-urun--sesimiz .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-sesimiz-arka__kukla{ width: 280px; right: 4px; top: 108px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-sesimiz-arka{ display: none; }
+}
+
+/* Güle Güle Emzikler: baloncuk üfleyen çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--emzik,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--emzik{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-emzik-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-emzik-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-emzik-arka__cocuk{
+	right: 12px;
+	top: 36px;
+	width: 280px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 82% 80% at 52% 48%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 82% 80% at 52% 48%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--emzik .nc-urun__kap,
+body.nc-tema .nc-urun--emzik .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-emzik-arka__cocuk{ width: 210px; right: 8px; top: 52px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-emzik-arka{ display: none; }
+}
+
+/* Dişler Isırmak İçin Değildir: sarılan çocuklar, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--disler,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--disler{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-disler-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-disler-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-disler-arka__sarilma{
+	right: 8px;
+	top: 48px;
+	width: 310px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 84% 82% at 54% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 84% 82% at 54% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--disler .nc-urun__kap,
+body.nc-tema .nc-urun--disler .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-disler-arka__sarilma{ width: 230px; right: 6px; top: 64px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-disler-arka{ display: none; }
+}
+
+/* Kelimeler İncitmek İçin Değildir: kedi çizimi, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--kelime,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--kelime{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-kelime-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-kelime-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-kelime-arka__kedi{
+	right: 4px;
+	top: 96px;
+	width: 380px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 84% at 52% 50%, #000 60%, transparent 94%);
+	mask-image: radial-gradient(ellipse 90% 84% at 52% 50%, #000 60%, transparent 94%);
+}
+body.nc-tema .nc-urun--kelime .nc-urun__kap,
+body.nc-tema .nc-urun--kelime .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-kelime-arka__kedi{ width: 270px; right: 4px; top: 112px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-kelime-arka{ display: none; }
+}
+
+/* Mikroplar Paylaşmak İçin Değildir: el sallayan kız, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--mikrop,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--mikrop{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-mikrop-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-mikrop-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-mikrop-arka__kiz{
+	right: 16px;
+	top: 36px;
+	width: 240px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 82% 80% at 52% 46%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 82% 80% at 52% 46%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--mikrop .nc-urun__kap,
+body.nc-tema .nc-urun--mikrop .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-mikrop-arka__kiz{ width: 180px; right: 10px; top: 52px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-mikrop-arka{ display: none; }
+}
+
+/* Eller Vurmak İçin Değildir: kalkan eller, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--eller,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--eller{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-eller-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-eller-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-eller-arka__kalkan{
+	right: 4px;
+	top: 48px;
+	width: 340px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 86% 82% at 54% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 86% 82% at 54% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--eller .nc-urun__kap,
+body.nc-tema .nc-urun--eller .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-eller-arka__kalkan{ width: 250px; right: 4px; top: 64px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-eller-arka{ display: none; }
+}
+
+/* Sakinleşme Zamanı: sakinleşen çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--sakinlesme,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--sakinlesme{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-sakinlesme-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-sakinlesme-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-sakinlesme-arka__cocuk{
+	right: 8px;
+	top: 28px;
+	width: 300px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 84% 82% at 52% 48%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 84% 82% at 52% 48%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--sakinlesme .nc-urun__kap,
+body.nc-tema .nc-urun--sakinlesme .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-sakinlesme-arka__cocuk{ width: 220px; right: 6px; top: 48px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-sakinlesme-arka{ display: none; }
+}
+
+/* Güle Güle Bezler: bezli çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--bezler,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--bezler{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-bezler-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-bezler-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-bezler-arka__cocuk{
+	right: 10px;
+	top: 20px;
+	width: 240px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 82% 84% at 50% 48%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 82% 84% at 50% 48%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--bezler .nc-urun__kap,
+body.nc-tema .nc-urun--bezler .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-bezler-arka__cocuk{ width: 180px; right: 6px; top: 40px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-bezler-arka{ display: none; }
+}
+
+/* Ayaklar Tekmelemek İçin Değildir: tutulan ayaklar, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ayaklar,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ayaklar{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ayaklar-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ayaklar-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ayaklar-arka__ayak{
+	right: -8px;
+	top: 36px;
+	width: 360px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 86% 82% at 56% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 86% 82% at 56% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--ayaklar .nc-urun__kap,
+body.nc-tema .nc-urun--ayaklar .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ayaklar-arka__ayak{ width: 160px; right: -24px; top: 44px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ayaklar-arka{ display: none; }
+}
+
+/* 1-2-3 Sihirli Sözcükler: suluboya evler, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--sihirli,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--sihirli{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-sihirli-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-sihirli-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-sihirli-arka__evler{
+	right: 4px;
+	top: 36px;
+	width: 340px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 86% 82% at 54% 50%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 86% 82% at 54% 50%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--sihirli .nc-urun__kap,
+body.nc-tema .nc-urun--sihirli .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-sihirli-arka__evler{ width: 230px; right: 2px; top: 52px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-sihirli-arka{ display: none; }
+}
+
+/* Renkleri Kurtar: renkli böcek, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--kurtar,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--kurtar{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-kurtar-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-kurtar-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-kurtar-arka__bocek{
+	right: -6px;
+	top: 28px;
+	width: 400px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 88% 84% at 56% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 88% 84% at 56% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--kurtar .nc-urun__kap,
+body.nc-tema .nc-urun--kurtar .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-kurtar-arka__bocek{ width: 280px; right: -8px; top: 48px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-kurtar-arka{ display: none; }
+}
+
+/* 80 Doğa Etkinliği: sincap, kuş ve tırtıl, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--doga,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--doga{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-doga-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-doga-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-doga-arka__canlilar{
+	right: -4px;
+	top: 28px;
+	width: 420px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 60%, transparent 94%);
+	mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 60%, transparent 94%);
+}
+body.nc-tema .nc-urun--doga .nc-urun__kap,
+body.nc-tema .nc-urun--doga .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-doga-arka__canlilar{ width: 290px; right: -6px; top: 48px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-doga-arka{ display: none; }
+}
+
+/* Sayıları Kurtar: üç böcek, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--sayilar,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--sayilar{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-sayilar-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-sayilar-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-sayilar-arka__bocek{
+	right: -4px;
+	top: 48px;
+	width: 440px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 84% at 54% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 90% 84% at 54% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--sayilar .nc-urun__kap,
+body.nc-tema .nc-urun--sayilar .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-sayilar-arka__bocek{ width: 300px; right: -6px; top: 64px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-sayilar-arka{ display: none; }
+}
+
+/* Orman Hepimizin: kulübe ve oduncu, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--orman,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--orman{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-orman-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-orman-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-orman-arka__kulube{
+	right: -8px;
+	top: 36px;
+	width: 440px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 86% at 54% 52%, #000 60%, transparent 94%);
+	mask-image: radial-gradient(ellipse 90% 86% at 54% 52%, #000 60%, transparent 94%);
+}
+body.nc-tema .nc-urun--orman .nc-urun__kap,
+body.nc-tema .nc-urun--orman .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-orman-arka__kulube{ width: 300px; right: -10px; top: 52px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-orman-arka{ display: none; }
+}
+
+/* Kırpık Annesinden Ayrılmaktan Korktuğunda: iki koyun, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--kirpik,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--kirpik{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-kirpik-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-kirpik-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-kirpik-arka__koyun{
+	right: -4px;
+	top: 36px;
+	width: 380px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--kirpik .nc-urun__kap,
+body.nc-tema .nc-urun--kirpik .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-kirpik-arka__koyun{ width: 190px; right: -16px; top: 48px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-kirpik-arka{ display: none; }
+}
+
+/* Yapmalısın Hippo: hipopotam ve kuş, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--hippo,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--hippo{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-hippo-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-hippo-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-hippo-arka__kus{
+	right: -8px;
+	top: 36px;
+	width: 470px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--hippo .nc-urun__kap,
+body.nc-tema .nc-urun--hippo .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-hippo-arka__kus{ width: 280px; right: -16px; top: 52px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-hippo-arka{ display: none; }
+}
+
+/* Ölçüler: kaplumbağa ve araba, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--olcu,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--olcu{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-olcu-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-olcu-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-olcu-arka__kaplumbaga{
+	right: -6px;
+	top: 72px;
+	width: 360px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 92% 88% at 56% 50%, #000 60%, transparent 94%);
+	mask-image: radial-gradient(ellipse 92% 88% at 56% 50%, #000 60%, transparent 94%);
+}
+body.nc-tema .nc-urun--olcu .nc-urun__kap,
+body.nc-tema .nc-urun--olcu .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-olcu-arka__kaplumbaga{ width: 250px; right: -10px; top: 348px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-olcu-arka{ display: none; }
+}
+
+/* Zach Kızgın Hissediyor: telefonlu çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--zach,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--zach{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-zach-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-zach-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-zach-arka__telefon{
+	right: -4px;
+	top: 28px;
+	width: 380px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 86% at 54% 48%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 90% 86% at 54% 48%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--zach .nc-urun__kap,
+body.nc-tema .nc-urun--zach .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-zach-arka__telefon{ width: 230px; right: -12px; top: 44px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-zach-arka{ display: none; }
+}
+
+/* Zach Özür Diliyor: iki çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ozur,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ozur{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ozur-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ozur-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ozur-arka__cocuklar{
+	right: -6px;
+	top: 48px;
+	width: 460px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--ozur .nc-urun__kap,
+body.nc-tema .nc-urun--ozur .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ozur-arka__cocuklar{ width: 280px; right: -12px; top: 64px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ozur-arka{ display: none; }
+}
+
+/* Azimli Zach: iki çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--azimli,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--azimli{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-azimli-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-azimli-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-azimli-arka__cocuklar{
+	right: -6px;
+	top: 44px;
+	width: 470px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 90% 86% at 54% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--azimli .nc-urun__kap,
+body.nc-tema .nc-urun--azimli .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-azimli-arka__cocuklar{ width: 280px; right: -12px; top: 60px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-azimli-arka{ display: none; }
+}
+
+/* Çocuk ve Deniz: denizkızı, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--deniz,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--deniz{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-deniz-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-deniz-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-deniz-arka__kiz{
+	right: -8px;
+	top: 40px;
+	width: 480px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 86% at 56% 50%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 90% 86% at 56% 50%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--deniz .nc-urun__kap,
+body.nc-tema .nc-urun--deniz .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-deniz-arka__kiz{ width: 290px; right: -14px; top: 56px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-deniz-arka{ display: none; }
+}
+
+/* Ay ve Ben: megafonlu çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ay,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ay{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ay-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ay-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ay-arka__megafon{
+	right: -8px;
+	top: 48px;
+	width: 490px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 92% 88% at 56% 50%, #000 60%, transparent 94%);
+	mask-image: radial-gradient(ellipse 92% 88% at 56% 50%, #000 60%, transparent 94%);
+}
+body.nc-tema .nc-urun--ay .nc-urun__kap,
+body.nc-tema .nc-urun--ay .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ay-arka__megafon{ width: 300px; right: -14px; top: 64px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ay-arka{ display: none; }
+}
+
+/* What is Wrong With Me: köpek, arı ve ördekler, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--wrong,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--wrong{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-wrong-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-wrong-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-wrong-arka__hayvanlar{
+	right: -4px;
+	top: 56px;
+	width: 470px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 86% 80% at 54% 50%, #000 48%, transparent 88%);
+	mask-image: radial-gradient(ellipse 86% 80% at 54% 50%, #000 48%, transparent 88%);
+}
+body.nc-tema .nc-urun--wrong .nc-urun__kap,
+body.nc-tema .nc-urun--wrong .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-wrong-arka__hayvanlar{ width: 280px; right: -12px; top: 72px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-wrong-arka{ display: none; }
+}
+
+/* Unicorn ve At: unicorn ve at, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--unicorn,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--unicorn{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-unicorn-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-unicorn-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-unicorn-arka__cift{
+	right: 8px;
+	top: 36px;
+	width: 310px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 58%, transparent 92%);
+	mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 58%, transparent 92%);
+}
+body.nc-tema .nc-urun--unicorn .nc-urun__kap,
+body.nc-tema .nc-urun--unicorn .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-unicorn-arka__cift{ width: 230px; right: -6px; top: 52px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-unicorn-arka{ display: none; }
+}
+
+/* Uzun Kulak Doktorda: tavşan, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--kulak,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--kulak{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-kulak-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-kulak-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-kulak-arka__tavsan{
+	right: 4px;
+	top: 28px;
+	width: 330px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--kulak .nc-urun__kap,
+body.nc-tema .nc-urun--kulak .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-kulak-arka__tavsan{ width: 240px; right: -8px; top: 48px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-kulak-arka{ display: none; }
+}
+
+/* The Little I Who Lost His Dot: saat ve harfler, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--dot,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--dot{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-dot-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-dot-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-dot-arka__saat{
+	right: -6px;
+	top: 52px;
+	width: 430px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 88% at 54% 50%, #000 58%, transparent 93%);
+	mask-image: radial-gradient(ellipse 90% 88% at 54% 50%, #000 58%, transparent 93%);
+}
+body.nc-tema .nc-urun--dot .nc-urun__kap,
+body.nc-tema .nc-urun--dot .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-dot-arka__saat{ width: 250px; right: -10px; top: 64px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-dot-arka{ display: none; }
+}
+
+/* Yavrular ve Yavrular: karakter, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--yavru,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--yavru{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-yavru-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-yavru-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-yavru-arka__karakter{
+	right: -8px;
+	top: 40px;
+	width: 460px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 90% 88% at 54% 50%, #000 58%, transparent 93%);
+	mask-image: radial-gradient(ellipse 90% 88% at 54% 50%, #000 58%, transparent 93%);
+}
+body.nc-tema .nc-urun--yavru .nc-urun__kap,
+body.nc-tema .nc-urun--yavru .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-yavru-arka__karakter{ width: 280px; right: -14px; top: 64px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-yavru-arka{ display: none; }
+}
+
+/* Anlaşabiliriz: iki çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--anlas,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--anlas{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-anlas-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-anlas-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-anlas-arka__cocuklar{
+	right: 8px;
+	top: 28px;
+	width: 340px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--anlas .nc-urun__kap,
+body.nc-tema .nc-urun--anlas .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-anlas-arka__cocuklar{ width: 240px; right: -6px; top: 48px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-anlas-arka{ display: none; }
+}
+
+/* Annem Marangoz Olursa: kedi, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--marangoz,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--marangoz{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-marangoz-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-marangoz-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-marangoz-arka__kedi{
+	right: -4px;
+	top: 36px;
+	width: 400px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--marangoz .nc-urun__kap,
+body.nc-tema .nc-urun--marangoz .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-marangoz-arka__kedi{ width: 250px; right: -10px; top: 56px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-marangoz-arka{ display: none; }
+}
+
+/* Ay'ı Seven Çocuk: hilal ve çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--ayseven,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--ayseven{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-ayseven-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-ayseven-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-ayseven-arka__ay{
+	right: -18px;
+	top: 18px;
+	width: 460px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--ayseven .nc-urun__kap,
+body.nc-tema .nc-urun--ayseven .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-ayseven-arka__ay{ width: 280px; right: -16px; top: 42px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-ayseven-arka{ display: none; }
+}
+
+/* Babam Pastacı Olursa: pasta, çocuklar ve kedi, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--pastaci,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--pastaci{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-pastaci-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-pastaci-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-pastaci-arka__sahne{
+	right: -8px;
+	top: 22px;
+	width: 430px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 96% 96% at 38% 58%, #000 72%, transparent 98%);
+	mask-image: radial-gradient(ellipse 96% 96% at 38% 58%, #000 72%, transparent 98%);
+}
+body.nc-tema .nc-urun--pastaci .nc-urun__kap,
+body.nc-tema .nc-urun--pastaci .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-pastaci-arka__sahne{ width: 290px; right: -10px; top: 48px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-pastaci-arka{ display: none; }
+}
+
+/* Bahse Girerim Bunları Bilmiyorsun: sarı saçlı çocuk, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--bahse,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--bahse{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-bahse-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-bahse-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-bahse-arka__cocuk{
+	right: -10px;
+	top: 20px;
+	width: 400px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+	mask-image: radial-gradient(ellipse 88% 90% at 52% 48%, #000 56%, transparent 92%);
+}
+body.nc-tema .nc-urun--bahse .nc-urun__kap,
+body.nc-tema .nc-urun--bahse .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-bahse-arka__cocuk{ width: 240px; right: -12px; top: 48px; opacity: .96; }
+}
+@media (max-width: 1320px){
+	body.nc-tema .nc-bahse-arka__cocuk{ width: 200px; right: -6px; top: 210px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-bahse-arka{ display: none; }
+}
+
+/* Bir Dahaki Sefer Ay'ı Gördüğünde: hilal, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--gordugunde,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--gordugunde{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-gordugunde-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-gordugunde-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-gordugunde-arka__ay{
+	right: 36px;
+	top: 42px;
+	width: 250px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 74%, transparent 100%);
+	mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 74%, transparent 100%);
+}
+body.nc-tema .nc-urun--gordugunde .nc-urun__kap,
+body.nc-tema .nc-urun--gordugunde .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-gordugunde-arka__ay{ width: 180px; right: 18px; top: 56px; opacity: .96; }
+}
+@media (max-width: 1360px){
+	body.nc-tema .nc-gordugunde-arka__ay{ width: 160px; right: 16px; top: 210px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-gordugunde-arka{ display: none; }
+}
+
+/* Balina Hope: balina, zemin sayfa kremiyle aynı */
+body.nc-tema .kitap-detay.nc-urun.nc-urun--balina,
+body.nc-tema .kitap-detay.nc-urun.nc-kapak-renk.nc-urun--balina{
+	background: #fbf7ec;
+}
+body.nc-tema .nc-balina-arka{
+	position: absolute;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+body.nc-tema .nc-balina-arka img{
+	position: absolute;
+	display: block;
+	height: auto;
+	max-width: none;
+}
+body.nc-tema .nc-balina-arka__balina{
+	right: -6px;
+	top: 18px;
+	width: 360px;
+	opacity: .98;
+	-webkit-mask-image: radial-gradient(ellipse 92% 94% at 54% 50%, #000 62%, transparent 96%);
+	mask-image: radial-gradient(ellipse 92% 94% at 54% 50%, #000 62%, transparent 96%);
+}
+body.nc-tema .nc-urun--balina .nc-urun__kap,
+body.nc-tema .nc-urun--balina .nc-urun__benzer{
+	position: relative;
+	z-index: 1;
+}
+@media (max-width: 1500px){
+	body.nc-tema .nc-balina-arka__balina{ width: 240px; right: -8px; top: 36px; opacity: .96; }
+}
+@media (max-width: 900px){
+	body.nc-tema .nc-balina-arka{ display: none; }
 }

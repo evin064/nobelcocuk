@@ -146,6 +146,10 @@ $satisVar=!($Rs['yakinda']==1 || round((float)$Rs['satisFiyati'])==0);
 $disLink=trim((string)$Rs['disLink']);
 $disHedef=($disLink!=='' && $disLink!=='#') ? ' target="_blank" rel="noopener"' : '';
 $resimSayisi=mysqli_num_rows($DbResim);
+$ncUrunId=(int)$Rs['id'];
+$ncOzelArka=in_array($ncUrunId, array(472,471,470,469,468,467,464,460,459,458,457,456,454,446,445,444,443,442,436,434,373,364,363,312,301,299,283,278,248,246,222,211,210,209,208,207,205,204,198,196,194,183,179,296,297,289,321,293,343,360,329,354,356,450,355,347,348,379,371,349,244,200,170,201,172,166,157,330), true);
+$ncGaleriArkaKapali=in_array($ncUrunId, array(156,155,154,151,171,167,148,158,169,149,150,264,263,265,338,237,161,274,276,199,239,164,339,310,202,295,168,165,192), true);
+$ncGaleriArka=(!$ncOzelArka && !$ncGaleriArkaKapali && $resimSayisi>=2 && file_exists('templates/images/tema/kitap/galeri/'.$ncUrunId.'.png'));
 ?>
 
 <div class="gorselBuyuk">
@@ -155,7 +159,354 @@ $resimSayisi=mysqli_num_rows($DbResim);
 <div class="gorsel" style="background-image:url('<?=$ResimUrl;?>');"></div>
 
 </div>
-<div class="kitap-detay nc-urun">
+<div class="kitap-detay nc-urun<?php if((int)$Rs['id']===472) echo ' nc-urun--homini'; if((int)$Rs['id']===471) echo ' nc-urun--ziyaret'; if((int)$Rs['id']===470) echo ' nc-urun--defolu'; if((int)$Rs['id']===469) echo ' nc-urun--kedi'; if((int)$Rs['id']===468) echo ' nc-urun--cicek'; if((int)$Rs['id']===467) echo ' nc-urun--mektup'; if((int)$Rs['id']===464) echo ' nc-urun--panayir'; if((int)$Rs['id']===456) echo ' nc-urun--lizzy'; if((int)$Rs['id']===454) echo ' nc-urun--pera'; if((int)$Rs['id']===436) echo ' nc-urun--neler'; if((int)$Rs['id']===434) echo ' nc-urun--ogun'; if((int)$Rs['id']===373) echo ' nc-urun--okyanus'; if((int)$Rs['id']===364) echo ' nc-urun--gunes'; if((int)$Rs['id']===296) echo ' nc-urun--ahsap'; if((int)$Rs['id']===297) echo ' nc-urun--su'; if((int)$Rs['id']===289) echo ' nc-urun--maksi'; if((int)$Rs['id']===321) echo ' nc-urun--ringo'; if((int)$Rs['id']===293) echo ' nc-urun--toprak'; if((int)$Rs['id']===343) echo ' nc-urun--gece'; if((int)$Rs['id']===360) echo ' nc-urun--gokyuzu'; if((int)$Rs['id']===329) echo ' nc-urun--duyu'; if((int)$Rs['id']===354) echo ' nc-urun--ilkkar'; if((int)$Rs['id']===356) echo ' nc-urun--aramak'; if((int)$Rs['id']===450) echo ' nc-urun--gulme'; if((int)$Rs['id']===355) echo ' nc-urun--sengelmeden'; if((int)$Rs['id']===347) echo ' nc-urun--agac'; if((int)$Rs['id']===348) echo ' nc-urun--fare'; if((int)$Rs['id']===379) echo ' nc-urun--ejderha'; if((int)$Rs['id']===371) echo ' nc-urun--renk'; if((int)$Rs['id']===349) echo ' nc-urun--cocuknedir'; if((int)$Rs['id']===363) echo ' nc-urun--zaman'; if((int)$Rs['id']===301) echo ' nc-urun--bukalemun'; if((int)$Rs['id']===194) echo ' nc-urun--yaris'; if((int)$Rs['id']===179) echo ' nc-urun--ispinoz'; if((int)$Rs['id']===460) echo ' nc-urun--sesimiz'; if((int)$Rs['id']===446) echo ' nc-urun--emzik'; if((int)$Rs['id']===443) echo ' nc-urun--disler'; if((int)$Rs['id']===457) echo ' nc-urun--kelime'; if((int)$Rs['id']===459) echo ' nc-urun--mikrop'; if((int)$Rs['id']===458) echo ' nc-urun--eller'; if((int)$Rs['id']===444) echo ' nc-urun--sakinlesme'; if((int)$Rs['id']===445) echo ' nc-urun--bezler'; if((int)$Rs['id']===442) echo ' nc-urun--ayaklar'; if((int)$Rs['id']===244) echo ' nc-urun--sihirli'; if((int)$Rs['id']===200) echo ' nc-urun--kurtar'; if((int)$Rs['id']===299) echo ' nc-urun--doga'; if((int)$Rs['id']===207) echo ' nc-urun--sayilar'; if((int)$Rs['id']===278) echo ' nc-urun--orman'; if((int)$Rs['id']===222) echo ' nc-urun--kirpik'; if((int)$Rs['id']===183) echo ' nc-urun--hippo'; if((int)$Rs['id']===248) echo ' nc-urun--olcu'; if((int)$Rs['id']===209) echo ' nc-urun--zach'; if((int)$Rs['id']===208) echo ' nc-urun--ozur'; if((int)$Rs['id']===210) echo ' nc-urun--azimli'; if((int)$Rs['id']===283) echo ' nc-urun--deniz'; if((int)$Rs['id']===312) echo ' nc-urun--ay'; if((int)$Rs['id']===246) echo ' nc-urun--wrong'; if((int)$Rs['id']===211) echo ' nc-urun--unicorn'; if((int)$Rs['id']===205) echo ' nc-urun--kulak'; if((int)$Rs['id']===198) echo ' nc-urun--dot'; if((int)$Rs['id']===196) echo ' nc-urun--yavru'; if((int)$Rs['id']===204) echo ' nc-urun--anlas'; if((int)$Rs['id']===170) echo ' nc-urun--marangoz'; if((int)$Rs['id']===201) echo ' nc-urun--ayseven'; if((int)$Rs['id']===172) echo ' nc-urun--pastaci'; if((int)$Rs['id']===166) echo ' nc-urun--bahse'; if((int)$Rs['id']===157) echo ' nc-urun--gordugunde'; if((int)$Rs['id']===330) echo ' nc-urun--balina'; if($ncGaleriArka) echo ' nc-urun--galeri'; ?>">
+	<?php if((int)$Rs['id']===472){ ?>
+	<div class="nc-homini-arka" aria-hidden="true">
+		<img class="nc-homini-arka__tekne" src="<?=$url;?>templates/images/tema/kitap/kaptan-homini-tekne.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===471){ ?>
+	<div class="nc-ziyaret-arka" aria-hidden="true">
+		<img class="nc-ziyaret-arka__orman" src="<?=$url;?>templates/images/tema/kitap/ziyaret-tilki.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===470){ ?>
+	<div class="nc-defolu-arka" aria-hidden="true">
+		<img class="nc-defolu-arka__ev" src="<?=$url;?>templates/images/tema/kitap/defolu-besli-arka.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===469){ ?>
+	<div class="nc-kedi-arka" aria-hidden="true">
+		<img class="nc-kedi-arka__kosu" src="<?=$url;?>templates/images/tema/kitap/pantolonlu-kedi-kosu.png" alt="">
+		<img class="nc-kedi-arka__uyku" src="<?=$url;?>templates/images/tema/kitap/pantolonlu-kedi-uyku.png" alt="">
+		<img class="nc-kedi-arka__dusme" src="<?=$url;?>templates/images/tema/kitap/pantolonlu-kedi-dusme.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===468){ ?>
+	<div class="nc-cicek-arka" aria-hidden="true">
+		<img class="nc-cicek-arka__okuyan" src="<?=$url;?>templates/images/tema/kitap/kirmizi-cicek-kiz.jpg" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===467){ ?>
+	<div class="nc-mektup-arka" aria-hidden="true">
+		<img class="nc-mektup-arka__iskele" src="<?=$url;?>templates/images/tema/kitap/son-bir-mektup-iskele.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===464){ ?>
+	<div class="nc-panayir-arka" aria-hidden="true">
+		<img class="nc-panayir-arka__atli" src="<?=$url;?>templates/images/tema/kitap/geceyarisi-panayiri-hayvanlar.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===456){ ?>
+	<div class="nc-lizzy-arka" aria-hidden="true">
+		<img class="nc-lizzy-arka__kiz" src="<?=$url;?>templates/images/tema/kitap/lizzy-bulut-cocuk.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===454){ ?>
+	<div class="nc-pera-arka" aria-hidden="true">
+		<img class="nc-pera-arka__yildiz" src="<?=$url;?>templates/images/tema/kitap/pera-yildiz-el.png?v=2" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===436){ ?>
+	<div class="nc-neler-arka" aria-hidden="true">
+		<img class="nc-neler-arka__kartal" src="<?=$url;?>templates/images/tema/kitap/daha-neler-kartal.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===434){ ?>
+	<div class="nc-ogun-arka" aria-hidden="true">
+		<img class="nc-ogun-arka__kus" src="<?=$url;?>templates/images/tema/kitap/o-gun-kus.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===373){ ?>
+	<div class="nc-okyanus-arka" aria-hidden="true">
+		<img class="nc-okyanus-arka__tekne" src="<?=$url;?>templates/images/tema/kitap/okyanus-tekne.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===364){ ?>
+	<div class="nc-gunes-arka" aria-hidden="true">
+		<img class="nc-gunes-arka__leopar" src="<?=$url;?>templates/images/tema/kitap/gunesi-beklerken-leopar.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===296){ ?>
+	<div class="nc-ahsap-arka" aria-hidden="true">
+		<img class="nc-ahsap-arka__kiz" src="<?=$url;?>templates/images/tema/kitap/ahsap-kiz.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===297){ ?>
+	<div class="nc-su-arka" aria-hidden="true">
+		<img class="nc-su-arka__kiz" src="<?=$url;?>templates/images/tema/kitap/su-kiz.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===289){ ?>
+	<div class="nc-maksi-arka" aria-hidden="true">
+		<img class="nc-maksi-arka__kopek" src="<?=$url;?>templates/images/tema/kitap/mine-maksi-kopek.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===321){ ?>
+	<div class="nc-ringo-arka" aria-hidden="true">
+		<img class="nc-ringo-arka__kaz" src="<?=$url;?>templates/images/tema/kitap/ringo-kaz.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===293){ ?>
+	<div class="nc-toprak-arka" aria-hidden="true">
+		<img class="nc-toprak-arka__cocuk" src="<?=$url;?>templates/images/tema/kitap/toprak-cocuk.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===343){ ?>
+	<div class="nc-gece-arka" aria-hidden="true">
+		<img class="nc-gece-arka__cocuk" src="<?=$url;?>templates/images/tema/kitap/gece-bahcivani-kiz.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===360){ ?>
+	<div class="nc-gokyuzu-arka" aria-hidden="true">
+		<img class="nc-gokyuzu-arka__orumcek" src="<?=$url;?>templates/images/tema/kitap/gokyuzunden-orumcek.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===329){ ?>
+	<div class="nc-duyu-arka" aria-hidden="true">
+		<img class="nc-duyu-arka__kiz" src="<?=$url;?>templates/images/tema/kitap/bes-duyu-kiz.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===354){ ?>
+	<div class="nc-ilkkar-arka" aria-hidden="true">
+		<img class="nc-ilkkar-arka__cicek" src="<?=$url;?>templates/images/tema/kitap/ilk-kar-cicek.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===356){ ?>
+	<div class="nc-aramak-arka" aria-hidden="true">
+		<img class="nc-aramak-arka__cocuk" src="<?=$url;?>templates/images/tema/kitap/aramak-uzanan.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===450){ ?>
+	<div class="nc-gulme-arka" aria-hidden="true">
+		<img class="nc-gulme-arka__cocuk" src="<?=$url;?>templates/images/tema/kitap/gulme-sandalye.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===355){ ?>
+	<div class="nc-sengelmeden-arka" aria-hidden="true">
+		<img class="nc-sengelmeden-arka__aile" src="<?=$url;?>templates/images/tema/kitap/sen-gelmeden-aile.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===347){ ?>
+	<div class="nc-agac-arka" aria-hidden="true">
+		<img class="nc-agac-arka__cocuk" src="<?=$url;?>templates/images/tema/kitap/agactaki-top-cocuk.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===348){ ?>
+	<div class="nc-fare-arka" aria-hidden="true">
+		<img class="nc-fare-arka__fare" src="<?=$url;?>templates/images/tema/kitap/uykusuz-fare-kivrik.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===379){ ?>
+	<div class="nc-ejderha-arka" aria-hidden="true">
+		<img class="nc-ejderha-arka__ejderha" src="<?=$url;?>templates/images/tema/kitap/usuyen-ejderha.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===371){ ?>
+	<div class="nc-renk-arka" aria-hidden="true">
+		<img class="nc-renk-arka__tavsan" src="<?=$url;?>templates/images/tema/kitap/renklerin-izinde-tavsan.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===349){ ?>
+	<div class="nc-cocuknedir-arka" aria-hidden="true">
+		<img class="nc-cocuknedir-arka__kiz" src="<?=$url;?>templates/images/tema/kitap/cocuk-nedir-kiz.jpg" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===363){ ?>
+	<div class="nc-zaman-arka" aria-hidden="true">
+		<img class="nc-zaman-arka__tren" src="<?=$url;?>templates/images/tema/kitap/zaman-tren-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===301){ ?>
+	<div class="nc-bukalemun-arka" aria-hidden="true">
+		<img class="nc-bukalemun-arka__araba" src="<?=$url;?>templates/images/tema/kitap/bukalemun-araba-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===194){ ?>
+	<div class="nc-yaris-arka" aria-hidden="true">
+		<img class="nc-yaris-arka__araba" src="<?=$url;?>templates/images/tema/kitap/yaris-arabasi-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===179){ ?>
+	<div class="nc-ispinoz-arka" aria-hidden="true">
+		<img class="nc-ispinoz-arka__kuslar" src="<?=$url;?>templates/images/tema/kitap/ispinoz-kuslar-krem2.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===460){ ?>
+	<div class="nc-sesimiz-arka" aria-hidden="true">
+		<img class="nc-sesimiz-arka__kukla" src="<?=$url;?>templates/images/tema/kitap/sesimiz-kukla-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===446){ ?>
+	<div class="nc-emzik-arka" aria-hidden="true">
+		<img class="nc-emzik-arka__cocuk" src="<?=$url;?>templates/images/tema/kitap/emzik-baloncuk-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===443){ ?>
+	<div class="nc-disler-arka" aria-hidden="true">
+		<img class="nc-disler-arka__sarilma" src="<?=$url;?>templates/images/tema/kitap/disler-sarilma-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===457){ ?>
+	<div class="nc-kelime-arka" aria-hidden="true">
+		<img class="nc-kelime-arka__kedi" src="<?=$url;?>templates/images/tema/kitap/kelime-kedi-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===459){ ?>
+	<div class="nc-mikrop-arka" aria-hidden="true">
+		<img class="nc-mikrop-arka__kiz" src="<?=$url;?>templates/images/tema/kitap/mikrop-kiz-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===458){ ?>
+	<div class="nc-eller-arka" aria-hidden="true">
+		<img class="nc-eller-arka__kalkan" src="<?=$url;?>templates/images/tema/kitap/eller-kalkan-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===444){ ?>
+	<div class="nc-sakinlesme-arka" aria-hidden="true">
+		<img class="nc-sakinlesme-arka__cocuk" src="<?=$url;?>templates/images/tema/kitap/sakinlesme-cocuk-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===445){ ?>
+	<div class="nc-bezler-arka" aria-hidden="true">
+		<img class="nc-bezler-arka__cocuk" src="<?=$url;?>templates/images/tema/kitap/bezler-cocuk-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===442){ ?>
+	<div class="nc-ayaklar-arka" aria-hidden="true">
+		<img class="nc-ayaklar-arka__ayak" src="<?=$url;?>templates/images/tema/kitap/ayaklar-ayak-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===244){ ?>
+	<div class="nc-sihirli-arka" aria-hidden="true">
+		<img class="nc-sihirli-arka__evler" src="<?=$url;?>templates/images/tema/kitap/sihirli-evler-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===200){ ?>
+	<div class="nc-kurtar-arka" aria-hidden="true">
+		<img class="nc-kurtar-arka__bocek" src="<?=$url;?>templates/images/tema/kitap/renkleri-bocek-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===299){ ?>
+	<div class="nc-doga-arka" aria-hidden="true">
+		<img class="nc-doga-arka__canlilar" src="<?=$url;?>templates/images/tema/kitap/doga-canlilar-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===207){ ?>
+	<div class="nc-sayilar-arka" aria-hidden="true">
+		<img class="nc-sayilar-arka__bocek" src="<?=$url;?>templates/images/tema/kitap/sayilar-bocek-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===278){ ?>
+	<div class="nc-orman-arka" aria-hidden="true">
+		<img class="nc-orman-arka__kulube" src="<?=$url;?>templates/images/tema/kitap/orman-kulube-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===222){ ?>
+	<div class="nc-kirpik-arka" aria-hidden="true">
+		<img class="nc-kirpik-arka__koyun" src="<?=$url;?>templates/images/tema/kitap/kirpik-koyun-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===183){ ?>
+	<div class="nc-hippo-arka" aria-hidden="true">
+		<img class="nc-hippo-arka__kus" src="<?=$url;?>templates/images/tema/kitap/hippo-kus-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===248){ ?>
+	<div class="nc-olcu-arka" aria-hidden="true">
+		<img class="nc-olcu-arka__kaplumbaga" src="<?=$url;?>templates/images/tema/kitap/olcu-kaplumbaga-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===209){ ?>
+	<div class="nc-zach-arka" aria-hidden="true">
+		<img class="nc-zach-arka__telefon" src="<?=$url;?>templates/images/tema/kitap/zach-telefon-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===208){ ?>
+	<div class="nc-ozur-arka" aria-hidden="true">
+		<img class="nc-ozur-arka__cocuklar" src="<?=$url;?>templates/images/tema/kitap/ozur-cocuklar-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===210){ ?>
+	<div class="nc-azimli-arka" aria-hidden="true">
+		<img class="nc-azimli-arka__cocuklar" src="<?=$url;?>templates/images/tema/kitap/azimli-cocuklar-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===283){ ?>
+	<div class="nc-deniz-arka" aria-hidden="true">
+		<img class="nc-deniz-arka__kiz" src="<?=$url;?>templates/images/tema/kitap/deniz-kizi-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===312){ ?>
+	<div class="nc-ay-arka" aria-hidden="true">
+		<img class="nc-ay-arka__megafon" src="<?=$url;?>templates/images/tema/kitap/ay-megafon-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===246){ ?>
+	<div class="nc-wrong-arka" aria-hidden="true">
+		<img class="nc-wrong-arka__hayvanlar" src="<?=$url;?>templates/images/tema/kitap/wrong-hayvanlar-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===211){ ?>
+	<div class="nc-unicorn-arka" aria-hidden="true">
+		<img class="nc-unicorn-arka__cift" src="<?=$url;?>templates/images/tema/kitap/unicorn-at-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===205){ ?>
+	<div class="nc-kulak-arka" aria-hidden="true">
+		<img class="nc-kulak-arka__tavsan" src="<?=$url;?>templates/images/tema/kitap/uzun-kulak-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===198){ ?>
+	<div class="nc-dot-arka" aria-hidden="true">
+		<img class="nc-dot-arka__saat" src="<?=$url;?>templates/images/tema/kitap/dot-saat-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===196){ ?>
+	<div class="nc-yavru-arka" aria-hidden="true">
+		<img class="nc-yavru-arka__karakter" src="<?=$url;?>templates/images/tema/kitap/yavru-hayir-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===204){ ?>
+	<div class="nc-anlas-arka" aria-hidden="true">
+		<img class="nc-anlas-arka__cocuklar" src="<?=$url;?>templates/images/tema/kitap/anlas-cocuklar-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===170){ ?>
+	<div class="nc-marangoz-arka" aria-hidden="true">
+		<img class="nc-marangoz-arka__kedi" src="<?=$url;?>templates/images/tema/kitap/marangoz-kedi-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===201){ ?>
+	<div class="nc-ayseven-arka" aria-hidden="true">
+		<img class="nc-ayseven-arka__ay" src="<?=$url;?>templates/images/tema/kitap/ay-seven-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===172){ ?>
+	<div class="nc-pastaci-arka" aria-hidden="true">
+		<img class="nc-pastaci-arka__sahne" src="<?=$url;?>templates/images/tema/kitap/pastaci-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===166){ ?>
+	<div class="nc-bahse-arka" aria-hidden="true">
+		<img class="nc-bahse-arka__cocuk" src="<?=$url;?>templates/images/tema/kitap/bahse-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===157){ ?>
+	<div class="nc-gordugunde-arka" aria-hidden="true">
+		<img class="nc-gordugunde-arka__ay" src="<?=$url;?>templates/images/tema/kitap/gordugunde-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if((int)$Rs['id']===330){ ?>
+	<div class="nc-balina-arka" aria-hidden="true">
+		<img class="nc-balina-arka__balina" src="<?=$url;?>templates/images/tema/kitap/balina-hope-krem.png" alt="">
+	</div>
+	<?php } ?>
+	<?php if($ncGaleriArka){ ?>
+	<div class="nc-galeri-arka" aria-hidden="true">
+		<img src="<?=$url;?>templates/images/tema/kitap/galeri/<?=$ncUrunId;?>.png" alt="">
+	</div>
+	<?php } ?>
 	<div class="nc-urun__kap">
 		<nav class="nc-urun__yol" aria-label="breadcrumb">
 			<a href="<?=$url;?>"><i class="fas fa-home" aria-hidden="true"></i> <?php echo _t('menu_home'); ?></a>
