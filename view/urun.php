@@ -529,7 +529,7 @@ $ncGaleriArka=(!$ncOzelArka && !$ncGaleriArkaKapali && $resimSayisi>=2 && file_e
 		<div class="kitap-icerik nc-urun__ust">
 			<div class="nc-urun__galeri">
 				<div class="kitap-resmi nc-urun__kapak">
-					<img src="<?=$ResimUrl;?>" alt="<?=htmlspecialchars($baslik, ENT_QUOTES, 'UTF-8');?>">
+					<?=urunBook3D($Rs, $ResimUrl, $baslik, 'detay', false);?>
 					<span class="nc-urun__buyut" aria-hidden="true"><i class="fas fa-search-plus"></i></span>
 				</div>
 				<?php if($galeriVar){ ?>
@@ -687,7 +687,7 @@ $ncGaleriArka=(!$ncOzelArka && !$ncGaleriArkaKapali && $resimSayisi>=2 && file_e
 						<div class="yazar-kitap-resim" style="--kapak:url('<?php echo $kapakResim; ?>')">
 							<div class="kitap-kapak-sarmal">
 								<a href="<?php echo $benzerKitapUrl; ?>" class="yazar-kitap-gorsel-link" title="<?php echo $benzerBaslik; ?>">
-									<img src="<?php echo $kapakResim; ?>" alt="<?php echo $benzerBaslik; ?>">
+									<?php echo urunBook3D($RsR, urunResim($RsR['seoUrl'],$RsR['id'],true), urunBaslik($RsR)); ?>
 								</a>
 								<?php echo kitapYoutubeIkon($RsR['video']); ?>
 							</div>
@@ -880,6 +880,8 @@ $(".aciklama").click(function(){
 			simdikiGorsel = $urunKucukGorseller.index($img);
 			if(simdikiGorsel < 0) simdikiGorsel = 0;
 			var src = $img.attr("src");
+			// İlk görsel ön kapaktır (3D kitap); iç sayfalar eskisi gibi düz gösterilir
+			$(".nc-urun .kitap-resmi .book3d").toggleClass("book3d--duz", simdikiGorsel !== 0);
 			$(".nc-urun .kitap-resmi img").attr("src", src);
 			$(".gorselBuyuk .gorsel").css("background-image", "url(" + src + ")");
 			$urunKucukGorseller.removeClass("is-secili");

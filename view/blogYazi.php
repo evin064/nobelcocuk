@@ -114,7 +114,7 @@ $etiketRenkleri = array('mor', 'pembe', 'turuncu', 'yesil', 'mavi');
 								<div class="col">
 									<div class="yazar-kitap-resim" style="--kapak:url('<?php echo $kapakResim; ?>')">
 										<div class="kitap-kapak-sarmal">
-											<a href="<?php echo ncYaziE($kitapLink); ?>" class="yazar-kitap-gorsel-link" title="<?php echo $kitapBaslik; ?>"><img src="<?php echo $kapakResim; ?>" alt="<?php echo $kitapBaslik; ?>" loading="lazy"></a>
+											<a href="<?php echo ncYaziE($kitapLink); ?>" class="yazar-kitap-gorsel-link" title="<?php echo $kitapBaslik; ?>"><?php echo urunBook3D($RsU, urunResim($RsU['seoUrl'], $RsU['id'], true), urunBaslik($RsU)); ?></a>
 											<?php echo kitapYoutubeIkon($RsU['video']); ?>
 										</div>
 									</div>

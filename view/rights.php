@@ -76,7 +76,7 @@ _dbSorgu($DB, "select id, seoUrl, baslik, rights_baslik, video from urunler wher
 					<div class="col">
 						<div class="yazar-kitap-resim" style="--kapak:url('<?php echo $kapakResim; ?>')">
 							<div class="kitap-kapak-sarmal">
-								<a href="<?php echo ncRightsE($rightsLink); ?>" class="yazar-kitap-gorsel-link" title="<?php echo ncRightsE($rightsBaslik); ?>"><img src="<?php echo $kapakResim; ?>" alt="<?php echo ncRightsE($rightsBaslik); ?>" loading="lazy"></a>
+								<a href="<?php echo ncRightsE($rightsLink); ?>" class="yazar-kitap-gorsel-link" title="<?php echo ncRightsE($rightsBaslik); ?>"><?php echo urunBook3D($Rs, urunResim($Rs['seoUrl'], $Rs['id'], true, 'default'), $rightsBaslik); ?></a>
 								<?php echo kitapYoutubeIkon($Rs['video']); ?>
 							</div>
 						</div>

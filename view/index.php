@@ -40,7 +40,7 @@ function ncKitapKarti($Rs, $sira){
 		<div class="nc-kitap__sahne">
 			<div class="kitap-kapak-sarmal">
 				<a class="nc-kitap__kapak" href="<?php echo ncE($link); ?>">
-					<img src="<?php echo ncE($resim); ?>" alt="<?php echo ncE($baslik); ?>" loading="lazy">
+					<?php echo urunBook3D($Rs, $resim, $baslik); ?>
 				</a>
 				<?php echo kitapYoutubeIkon($Rs['video']); ?>
 			</div>

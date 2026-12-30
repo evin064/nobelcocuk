@@ -85,7 +85,7 @@ function ozellikEtiket($turkceAd) {
 }
 
 function urunListeAlanlari() {
-	return 'urunler.id,urunler.seoUrl,urunler.baslik,urunler.rights_baslik,urunler.video,urunler.satisFiyati,urunler.fiyat,urunler.indirimOrani,olculer.yuzde';
+	return 'urunler.id,urunler.seoUrl,urunler.baslik,urunler.rights_baslik,urunler.video,urunler.satisFiyati,urunler.fiyat,urunler.indirimOrani,urunler.ozellikler,olculer.yuzde';
 }
 
 function dilSwitchUrl($kod) {

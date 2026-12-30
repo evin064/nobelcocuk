@@ -100,6 +100,8 @@ function menuAktif($grup){
 		<link rel="stylesheet" type="text/css" href="<?php echo $url;?>templates/css/style.css?v=043">
 		<link rel="stylesheet" type="text/css" href="<?php echo $url;?>templates/css/responsive.css?v=013">
 		<link rel="stylesheet" type="text/css" href="<?php echo $url;?>templates/css/tema.css?v=254">
+		<link rel="stylesheet" type="text/css" href="<?php echo $url;?>templates/css/book3d.css?v=001">
+		<script type="text/javascript" src="<?php echo $url;?>js/book3d.js?v=001"></script>
 		<script type="text/javascript" src="<?php echo $url;?>js/jquery-3.4.1.min.js"></script>
 		<script type="text/javascript" src="<?php echo $url;?>js/jquery.mask.js"></script>
 		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.8.1/css/all.css" integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf" crossorigin="anonymous">

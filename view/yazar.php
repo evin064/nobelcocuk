@@ -48,7 +48,7 @@ if(mysqli_num_rows($DB)==0){
                                                             <div class="yazar-kitap-resim" style="--kapak:url('<?php echo $kapakResim; ?>')">
                                                                 <?php echo kitapYoutubeIkon($Rs['video']); ?>
                                                                 <a class="nc-kapak-link" href="<?php echo $url;?><?php echo $Rs['seoUrl'].'_'.$Rs['id'];?>.html">
-                                                                <img src="<?php echo $kapakResim; ?>">
+                                                                <?php echo urunBook3D($Rs, urunResim($Rs['seoUrl'],$Rs['id'],true,'default'), urunBaslik($Rs)); ?>
                                                                 </a>
                                                             </div>
                                                             <div class="yazar-kitap-aciklama">
